@@ -81,20 +81,41 @@
 </div>
 
 <template id="requestTpl">
-  <article class="card enter p-4">
-    <div class="flex items-center justify-between gap-3">
-      <span class="tnum text-caption font-semibold text-ink-3" data-f="ref"></span>
-      <span class="status status-live"><span class="dot" aria-hidden="true"></span>En attente de confirmation</span>
+  <article class="enter space-y-3">
+    <div class="slip">
+      <div class="slip-head">
+        <span class="slip-title">Bon de prise en charge</span>
+        <span class="slip-ref" data-f="ref"></span>
+      </div>
+      <div class="slip-body">
+        <div class="ledger-line"><span class="ledger-name" data-f="service"></span><span class="leader" aria-hidden="true"></span><span class="ledger-price" data-f="price"></span></div>
+        <dl class="mt-3 space-y-1 text-small">
+          <div class="flex gap-2"><dt class="w-16 shrink-0 text-ink-3">Quand</dt><dd class="font-medium" data-f="slot"></dd></div>
+          <div class="flex gap-2"><dt class="w-16 shrink-0 text-ink-3">Où</dt><dd class="text-ink-2" data-f="address"></dd></div>
+          <div class="flex gap-2"><dt class="w-16 shrink-0 text-ink-3">Voiture</dt><dd class="text-ink-2" data-f="car"></dd></div>
+        </dl>
+      </div>
+      <div class="slip-perf" aria-hidden="true"></div>
+      <div class="slip-foot">
+        <div class="flex items-center justify-between gap-3">
+          <span class="stamp">Envoyée</span>
+          <span class="text-caption text-ink-3" data-f="sentAt"></span>
+        </div>
+        <ol class="track mt-4" aria-label="Étapes">
+          <li class="track-step is-now" aria-current="step">Envoyée</li>
+          <li class="track-step">Confirmée</li>
+          <li class="track-step">En route</li>
+          <li class="track-step">Rendue</li>
+        </ol>
+      </div>
     </div>
-    <p class="mt-2 text-head font-semibold" data-f="service"></p>
-    <span class="mini-rail" aria-hidden="true"><span class="is-now"></span><span></span><span></span><span></span></span>
-    <dl class="mt-3 space-y-1 text-small">
-      <div class="flex gap-2"><dt class="w-16 shrink-0 text-ink-3">Quand</dt><dd class="font-medium" data-f="slot"></dd></div>
-      <div class="flex gap-2"><dt class="w-16 shrink-0 text-ink-3">Où</dt><dd class="text-ink-2" data-f="address"></dd></div>
-      <div class="flex gap-2"><dt class="w-16 shrink-0 text-ink-3">Voiture</dt><dd class="text-ink-2" data-f="car"></dd></div>
-    </dl>
-    <p class="mt-3 text-caption text-ink-3">Amzil vous confirme le créneau sur WhatsApp.</p>
-    <div class="mt-3 grid grid-cols-2 gap-2">
+
+    <div class="px-1">
+      <p class="wa-meta"><span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">chat</span>Prochain message d'Amzil sur WhatsApp</p>
+      <p class="wa-msg" data-f="next"></p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
       <a class="btn btn-secondary" data-f="nudge" target="_blank" rel="noopener noreferrer">Relancer</a>
       <button class="btn btn-quiet" type="button" data-f="cancel">Annuler</button>
     </div>
@@ -121,8 +142,12 @@ document.addEventListener('DOMContentLoaded', function () {
     requests.forEach(function (r) {
       var node = tpl.content.cloneNode(true);
       function f(name) { return node.querySelector('[data-f="' + name + '"]'); }
-      f('ref').textContent = '#' + r.ref;
-      f('service').textContent = AmzilUX.labelFor(r.service) + ' · ' + r.price;
+      f('ref').textContent = 'N° ' + r.ref;
+      f('service').textContent = AmzilUX.labelFor(r.service);
+      f('price').textContent = r.price;
+      var sent = new Date(r.sentAt);
+      f('sentAt').textContent = 'le ' + sent.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + sent.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      f('next').textContent = 'Bonjour ' + r.name.split(' ')[0] + ', c\'est Amzil. C\'est noté pour votre ' + r.car + ', ' + AmzilUX.formatSlot(r) + '. Le chauffeur vous écrit 15 minutes avant d\'arriver.';
       f('slot').textContent = AmzilUX.formatSlot(r).replace(/^./, function (c) { return c.toUpperCase(); });
       f('address').textContent = r.address + ', ' + r.city;
       f('car').textContent = r.car + (r.plate ? ' · ' + AmzilUX.plate(r.plate) : '');

@@ -13,9 +13,37 @@ What this rules out (all present in the old build, all removed):
 - Two type families (Fraunces + Plus Jakarta Sans on one page, Inter on the others).
 - Ripple effects, scale-on-press on every card, gradient buttons.
 
-## Signature moment: « Le fil de mission »
+## Where the category looks the same (research, Dec 2026)
 
-One piece of high craft worth a screenshot: the live mission thread on `suivi.html`.
+Amzil's clients already have these apps on their phone. In Morocco, inDrive is used by almost all ride-app users (96 % in a 2025 L'Économiste–Sunergia survey), Glovo leads delivery, and Yassir and Careem are the other names. Abroad, the car-care-at-your-door apps (Spiffy, Yoshi, Wrench) follow the same playbook. This is a read of their public store screenshots, not a pixel-level token extraction.
+
+| App | Genre | What they share |
+|---|---|---|
+| inDrive | Quiet / map-first | Full-screen map, bottom sheet, lime accent on dark, rounded pill buttons |
+| Glovo | Character-lite | Saturated yellow, cartoon illustrations, rounded category tiles |
+| Yassir, Careem | Quiet / map-first | One saturated brand colour (purple, green), map, rounded cards, star ratings |
+| Spiffy, Yoshi, Wrench | Quiet / friendly | Bright blue or orange, rounded white cards, van or mascot illustrations, chat bubbles |
+
+**The sameness:** every one of them is map-first, uses one loud saturated colour, rounded pill buttons, white rounded cards with icon tiles, stock-style illustrations and anonymous drivers with star ratings. They feel like logistics: a dot moving on a map.
+
+**The gap Amzil takes:** none of them feels like handing your keys to someone you trust. Amzil is a private concierge, so it borrows from the paper world every Moroccan driver knows instead of from ride-hailing: the **licence plate**, the **carte grise**, the **tariff card**, the **rubber stamp** on a receipt, the **WhatsApp message** from a person you know. No map on the main path, no saturated colour, no mascots.
+
+## Identity: « le carnet »
+
+The app behaves like a well-kept service booklet:
+
+- **Wordmark: a Moroccan plate.** `AMZIL | أ` drawn as a plate outline (`.wordmark`). The client's own plate becomes their identity on Compte (`.plate-xl`).
+- **Tariffs read like a printed price card** (`.ledger`): name, dotted leader, price. No icon tiles, no cards per service.
+- **Every booking is a pickup slip** (`.slip`, « Bon de prise en charge »): numbered, perforated, with a brass **rubber stamp** (`.stamp`) for the current step.
+- **Sharp, document-like corners** (4/6/8px), not app bubbles.
+- **Real people, real photos.** Drivers, cars at the client's door, the real logo. No stock, no illustration, no AI imagery. Until Amzil provides photos, the app uses none.
+- **Sentence case everywhere.** No uppercase tracked eyebrows; the only uppercase word in the app is the text inside a stamp.
+
+## Signature moments
+
+**Pilot: « Le bon de prise en charge »** on `missions.html`. The client's booking appears as a slip: N° and service with a dotted price leader, when/where/car, a perforation, then the stamp « Envoyée » landing with a short settle (320ms) on a 4-step track (Envoyée → Confirmée → En route → Rendue). Under it, the next WhatsApp message Amzil will send, written out in full. This is what a client screenshots and forwards.
+
+**After the pilot: « Le fil de mission »**, the live thread on `suivi.html`.
 
 - A vertical rail where the **completed part is drawn in the accent** and the remaining part stays a hairline, so progress reads at a glance without a number.
 - Past steps: small ink checkmark, time in tabular figures in a fixed left column.
@@ -37,7 +65,7 @@ One brand accent. Status colors exist only to say *ok / watch out / broken*, nev
 | `--ink` | `#14171D` | Primary text, primary button |
 | `--ink-2` | `#5A5F69` | Secondary text |
 | `--ink-3` | `#6E737C` | Labels and meta (still AA on white) |
-| `--accent` | `#7D5F26` | **Laiton** — the only brand color: selection, live state, active tab, links, the fil |
+| `--accent` | `#7D5F26` | **Laiton** (brass, like a key ring) — the only brand color: selection, stamps, active tab, links, the fil |
 | `--accent-soft` | `#F3ECDF` | Background behind accent content |
 | `--ok` / `--ok-soft` | `#2D7A4F` / `#E8F2EC` | Status: conforme, réglé, validé |
 | `--warn` / `--warn-soft` | `#A35A00` / `#FBF0E1` | Status: observation, défaut mineur |
@@ -51,7 +79,7 @@ Rules:
 
 ## Typography
 
-One family: **Plus Jakarta Sans** (400, 500, 600, 700). Numbers that change or line up (times, prices, km) use tabular figures (`.tnum`).
+One family: **Schibsted Grotesk** (400, 500, 600, 700): sturdy and newspaper-like, not one of the fonts every AI generator picks (Plus Jakarta Sans, Inter, Bricolage Grotesque). Numbers that change or line up (times, prices, km) use tabular figures (`.tnum`).
 
 The Tailwind config in `theme.js` **replaces** the default size scale, so only these exist:
 
@@ -63,7 +91,7 @@ The Tailwind config in `theme.js` **replaces** the default size scale, so only t
 | `text-body` | 14 / 20 | 400–600 | Body, buttons |
 | `text-small` | 13 / 18 | 400–500 | Supporting copy |
 | `text-caption` | 12 / 16 | 400–500 | Meta, timestamps |
-| `text-label` | 11 / 16, +0.08em, uppercase | 600 | Eyebrow labels above values |
+| `.label` | 12 / 16, sentence case | 500 | Small label above a value, in `--ink-3` |
 
 Hierarchy comes from size and weight first, then from `--ink` → `--ink-2` → `--ink-3`. Never from color.
 
@@ -74,7 +102,8 @@ One library: **Material Symbols Outlined**, weight 400, optical size 24, unfille
 ## Spacing, radius, elevation
 
 - Spacing: 4px base (Tailwind default scale). Screen gutter 20px (`px-5`), gap between cards 12px (`space-y-3`), inside cards 16px (`p-4`).
-- Radius (replaced Tailwind scale): `rounded-sm` 8px (chips, plate, small wells), `rounded` / `rounded-md` 12px (buttons, inner wells, list rows), `rounded-lg` 16px (cards, sheets), `rounded-full` (pills, avatars, icon buttons).
+- Radius (replaced Tailwind scale): `rounded-sm` 4px (stamps, skeletons), `rounded` / `rounded-md` 6px (buttons, inputs, chips, wells), `rounded-lg` 8px (cards, slips, sheets), `rounded-full` only for avatars and round icon buttons.
+- Prefer lists between hairlines over stacks of cards. A card is for a thing the client holds (a slip, a report), not for every group.
 - Elevation: cards are flat with a 1px `--line` border. Only sticky bars and the bottom sheet over the map get a shadow (`--shadow-bar`).
 - Touch targets: 44px minimum, always.
 
@@ -83,7 +112,7 @@ One library: **Material Symbols Outlined**, weight 400, optical size 24, unfille
 - One easing for everything: `cubic-bezier(0.2, 0, 0, 1)` (settled, no overshoot).
 - Durations: 120ms for press feedback, 200ms for state changes, 320ms for things entering the screen.
 - Press feedback is a background change, not a scale bounce.
-- The only looping animation in the app is the live halo on the current step of the fil. Everything else is still.
+- The only looping animation is the live halo on the current step of the fil. The stamp lands once. Everything else is still.
 - `prefers-reduced-motion` turns all of it off.
 
 ## Voice and tone
@@ -123,6 +152,18 @@ Notification triggers (sent on WhatsApp today, push later), written as the conci
 | Car returned | « Votre Duster est garé devant chez vous. Clés remises à 17:15. » |
 | Échéance in 30 days | « Votre vignette expire le 31 janvier. On s'en occupe ? » |
 
+### WhatsApp scripts for the pilot (Amzil sends these by hand)
+
+During the pilot, WhatsApp *is* the notification layer. One message per step, first name, the car by name, one clear next action:
+
+| Step | Message |
+|---|---|
+| Confirmée | « Bonjour Karim, c'est Amzil. C'est noté pour votre Peugeot 208, demain entre 12h et 16h. Le chauffeur vous écrit 15 minutes avant d'arriver. » |
+| En route vers vous | « Youssef arrive dans 15 minutes. Gardez les clés et la carte grise à portée de main. » |
+| Prise en charge | « Votre Peugeot est avec Youssef. Voici les photos de départ : carrosserie, jantes, compteur. » |
+| Travail fait | « C'est fait : visite technique validée, vignette posée. Retour vers vous, arrivée vers 16h30. » |
+| Rendue | « Votre Peugeot est garée devant chez vous, clés remises. Total : 350 MAD. Merci de votre confiance. » |
+
 ## Forms
 
 Fields are `.field` > `.field-label` + `.input` + `.field-error`. Inputs are 48px tall with 16px text (stops iOS zoom), a 1px `--line` border and an accent focus ring. Choices with fewer than four options are `.chip` buttons, not selects. Errors appear under the field only after the client tries to send, in `--danger`, worded as the question the driver would ask (« Où la voiture est-elle garée ? »), and clear as soon as the field is fixed.
@@ -132,14 +173,14 @@ Fields are `.field` > `.field-label` + `.input` + `.field-error`. Inputs are 48p
 The pilot is WhatsApp-first with no backend:
 
 - `mission.html` is the booking form. Sending builds one complete WhatsApp message to Amzil and stores the request and the client's details in `localStorage` on their phone.
-- `missions.html` lists the client's own requests as « En attente de confirmation », with « Relancer » and « Annuler » (both go through WhatsApp).
+- `missions.html` shows each request as a pickup slip stamped « Envoyée », the next WhatsApp message Amzil will send, and « Relancer » / « Annuler » (both through WhatsApp).
 - `suivi.html`, `etat-des-lieux.html` and `restitution.html` are design references with demo data. Nothing in the pilot links to them. They come back once missions can be updated from Amzil's side.
 - Contact numbers live only in `CONFIG` at the top of `ux.js`. Links use `data-contact="tel"` or `data-contact="wa"`.
 
 ## Files
 
 - `theme.js` — the Tailwind config (locked scales). Loaded right after the Tailwind CDN script on every page.
-- `amzil.css` — tokens as CSS variables plus the shared components (`.card`, `.btn`, `.tabbar`, `.fil`, `.live-pill`, `.plate`, `.skeleton`, `.empty`, `.toast`…).
+- `amzil.css` — tokens as CSS variables plus the shared components (`.wordmark`, `.ledger`, `.slip`, `.stamp`, `.wa-msg`, `.plate-xl`, `.card`, `.btn`, `.tabbar`, `.fil`, `.skeleton`, `.empty`, `.toast`…).
 - `ux.js` — toast, booking storage, offline banner.
 
 Do not add page-level `<style>` blocks that introduce new colors, fonts or radii. If a page needs a new component, add it to `amzil.css` and document it here.

@@ -78,19 +78,17 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 8px;
 }
 .well {
   background: var(--well);
-  border-radius: 12px;
+  border-radius: 6px;
 }
 .divide > * + * { border-top: 1px solid var(--line); }
 .label {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-3);
 }
 
@@ -105,7 +103,7 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
   gap: 8px;
   min-height: 48px;
   padding: 0 20px;
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
@@ -164,7 +162,7 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
   padding: 12px 14px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 8px;
   transition: background-color var(--t-press) var(--ease);
 }
 .live-pill:active { background: var(--well); }
@@ -378,7 +376,7 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
   align-items: center;
   min-height: 36px;
   padding: 0 14px;
-  border-radius: 9999px;
+  border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
@@ -391,7 +389,7 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
 
 /* ---------- Edge states ---------- */
 .skeleton {
-  border-radius: 8px;
+  border-radius: 4px;
   background: linear-gradient(90deg, var(--well) 0%, #F7F5F1 50%, var(--well) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.6s var(--ease) infinite;
@@ -427,7 +425,7 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--danger-soft);
   color: var(--danger);
   border: 1px solid rgba(179, 38, 30, 0.2);
@@ -477,7 +475,7 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
   max-width: 20rem;
   width: max-content;
   padding: 10px 16px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--ink);
   color: #fff;
   font-size: 13px;
@@ -524,7 +522,7 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -607,3 +605,102 @@ textarea.input { min-height: 76px; resize: vertical; }
   color: var(--accent);
 }
 .steps strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Le bon de prise en charge (signature) ---------- */
+.slip {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.slip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  border-bottom: 1.5px solid var(--ink);
+  margin: 0 16px;
+  padding-left: 0;
+  padding-right: 0;
+}
+.slip-title { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); }
+.slip-ref { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.slip-body { padding: 12px 16px 14px; }
+.slip-perf {
+  position: relative;
+  height: 0;
+  border-top: 1.5px dashed var(--line);
+  margin: 0 12px;
+}
+.slip-perf::before, .slip-perf::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.slip-perf::before { left: -21px; clip-path: inset(0 0 0 50%); }
+.slip-perf::after { right: -21px; clip-path: inset(0 50% 0 0); }
+.slip-foot { padding: 14px 16px 16px; }
+
+/* Step track with a rubber stamp on the current step */
+.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.track-step { position: relative; padding-top: 10px; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.track-step::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 2px; background: var(--line); }
+.track-step.is-done { color: var(--ink-2); }
+.track-step.is-done::before, .track-step.is-now::before { background: var(--accent); }
+.track-step.is-now { color: var(--accent); font-weight: 600; }
+.stamp {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: rotate(-4deg);
+  opacity: 0.9;
+  animation: stampIn 320ms var(--ease) both;
+}
+@keyframes stampIn {
+  from { transform: rotate(-4deg) scale(1.25); opacity: 0; }
+  to { transform: rotate(-4deg) scale(1); opacity: 0.9; }
+}
+
+/* WhatsApp message preview */
+.wa-msg {
+  position: relative;
+  max-width: 92%;
+  padding: 10px 12px 8px;
+  border-radius: 2px 8px 8px 8px;
+  background: var(--well);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+}
+.wa-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.wa-time { display: block; margin-top: 4px; text-align: right; font-size: 11px; line-height: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* Big plate (account identity) */
+.plate-xl {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.plate-xl .sep { width: 2.5px; height: 28px; background: var(--ink); }

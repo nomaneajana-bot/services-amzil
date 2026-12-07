@@ -36,10 +36,10 @@ tailwind.config = {
     },
     borderRadius: {
       none: '0',
-      sm: '8px',
-      DEFAULT: '12px',
-      md: '12px',
-      lg: '16px',
+      sm: '4px',
+      DEFAULT: '6px',
+      md: '6px',
+      lg: '8px',
       full: '9999px'
     },
     extend: {

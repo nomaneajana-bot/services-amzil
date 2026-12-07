@@ -166,7 +166,7 @@
     if (last) {
       document.getElementById('lrTitle').textContent = AmzilUX.labelFor(last.service);
       document.getElementById('lrRef').textContent = last.ref;
-      document.getElementById('lrMeta').textContent = AmzilUX.formatSlot(last).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · envoyée, en attente';
+      document.getElementById('lrMeta').textContent = AmzilUX.formatSlot(last).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · à confirmer';
       document.getElementById('lastRequest').classList.remove('is-hidden');
     }
   });

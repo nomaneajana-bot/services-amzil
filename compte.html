@@ -27,7 +27,13 @@
 </header>
 
 <main class="mx-auto max-w-lg space-y-3 px-5 pb-28 pt-5">
-  <section class="card flex items-center gap-4 p-4">
+  <section class="is-hidden pb-4 pt-2 text-center" id="plateHero">
+    <span class="plate-xl" dir="ltr" id="plateXl"></span>
+    <p class="mt-4 text-head font-semibold" id="heroCar"></p>
+    <p class="mt-0.5 text-small text-ink-2" id="heroName"></p>
+  </section>
+
+  <section class="card flex items-center gap-4 p-4" id="profileCard">
     <span class="avatar h-14 w-14 text-head" id="pInitials"><span class="material-symbols-outlined" aria-hidden="true">person</span></span>
     <div class="min-w-0">
       <p class="truncate text-head font-semibold" id="pName">Bienvenue</p>
@@ -77,6 +83,26 @@ document.addEventListener('DOMContentLoaded', function () {
     var plate = document.getElementById('pPlate');
     plate.textContent = AmzilUX.plate(p.plate);
     plate.classList.remove('is-hidden');
+  }
+  if (p.plate) {
+    var parts = p.plate.split(/\s*[|\-]\s*/).filter(Boolean);
+    var xl = document.getElementById('plateXl');
+    parts.forEach(function (part, i) {
+      if (i) { var sep = document.createElement('span'); sep.className = 'sep'; sep.setAttribute('aria-hidden', 'true'); xl.appendChild(sep); }
+      var el = document.createElement(/[\u0600-\u06FF]/.test(part) ? 'bdi' : 'span');
+      el.textContent = part;
+      xl.appendChild(el);
+    });
+    xl.setAttribute('aria-label', 'Immatriculation ' + p.plate);
+    document.getElementById('heroCar').textContent = p.car;
+    document.getElementById('heroName').textContent = p.name + ' · ' + p.city;
+    document.getElementById('plateHero').classList.remove('is-hidden');
+    document.getElementById('profileCard').classList.add('is-hidden');
+    document.getElementById('pCarRow').querySelector('.flex').classList.add('is-hidden');
+    document.querySelector('#pCarRow .label').textContent = 'Adresse habituelle';
+    var addr = document.getElementById('pAddress');
+    addr.textContent = p.address + ', ' + p.city;
+    addr.className = 'mt-1 text-body text-ink';
   }
   var forget = document.getElementById('forget');
   forget.classList.remove('is-hidden');
