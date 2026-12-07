@@ -3,127 +3,122 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#F5F3EF"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<title>Services Amzil • Conciergerie automobile privée</title>
-<meta name="claude:search" content="A phone-sized preview of a French-language car concierge app for Casablanca and Rabat. Clients pick a service from a tariff list with dotted price leaders, fill a short pickup form and send the booking over WhatsApp. Quiet warm-paper design with a licence-plate wordmark, bottom tab bar, missions and account screens."/>
+<meta name="theme-color" content="#F3EFE6"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232B3FE0'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='17' font-family='sans-serif' fill='%23FFC83D' font-weight='900'%3EA%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
 <link href="amzil.css" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="theme.js"></script>
+<link href="majorelle.css" rel="stylesheet"/>
 <script src="ux.js" defer></script>
+<script src="art.js" defer></script>
+<title>Services Amzil • On prend votre voiture, on la ramène le jour même</title>
+<meta name="description" content="Conciergerie automobile à Casablanca et Rabat : visite technique, batterie, freins. On récupère votre voiture et on vous la ramène le jour même."/>
+<meta name="claude:search" content="A phone-sized preview of a French-language car concierge app for Casablanca and Rabat. A Majorelle-blue hero with a drawn car driving in, service tiles with custom icons, a dark booking dock with a saffron button, a pickup form with a live licence plate and a key-handover moment, and mission tickets with a little car on a road."/>
 </head>
-<body class="min-h-screen">
+<body class="m">
 
-<header class="mx-auto max-w-lg px-5">
-  <div class="safe-top flex items-center justify-between pb-2">
-    <a href="index.html" class="wordmark" dir="ltr" aria-label="Services Amzil, accueil"><span>AMZIL</span><span class="sep" aria-hidden="true"></span><bdi>أ</bdi></a>
-    <a class="inline-flex min-h-11 items-center gap-1.5 text-small font-semibold" href="tel:+212522000000" data-contact="tel">
-      <span class="material-symbols-outlined" aria-hidden="true">call</span>Appeler
-    </a>
-  </div>
-</header>
+<div class="m-wrap pad-dock">
+  <header class="m-top">
+    <a href="index.html" class="mark" dir="ltr" aria-label="Services Amzil, accueil"><span>AMZIL</span><bdi>أ</bdi></a>
+    <a class="round" href="tel:+212522000000" data-contact="tel" aria-label="Appeler Amzil"><span class="ms" aria-hidden="true">call</span></a>
+  </header>
 
-<main class="mx-auto max-w-lg px-5 pb-60 pt-6">
-  <h1 class="enter text-title font-semibold">Visite technique, batterie, freins&nbsp;: on récupère votre voiture et on vous la ramène le jour même.</h1>
-  <p class="enter mt-3 text-small text-ink-2">Casablanca et Rabat, 7 jours sur 7. Vous payez au retour.</p>
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <span class="kick"><span class="dot" aria-hidden="true"></span>Casablanca et Rabat, 7 jours sur 7</span>
+      <h1 id="heroTitle">On prend votre voiture. On la ramène <em>le jour même.</em></h1>
+      <div class="trust">
+        <span><span class="ms" aria-hidden="true">payments</span>Payé au retour</span>
+        <span><span class="ms" aria-hidden="true">verified_user</span>Assurée AXA</span>
+      </div>
+      <div class="road" aria-hidden="true"><span class="car-slot" data-art="car"></span></div>
+    </section>
 
-  <a class="live-pill enter mt-6 is-hidden" id="lastRequest" href="missions.html">
-    <span class="live-beacon" aria-hidden="true"></span>
-    <span class="min-w-0 flex-1">
-      <span class="flex items-center justify-between gap-2">
-        <span class="truncate text-body font-semibold" id="lrTitle">Demande envoyée</span>
-        <span class="tnum shrink-0 text-caption font-semibold text-accent" id="lrRef"></span>
+    <a class="live is-hidden" id="lastRequest" href="missions.html">
+      <span class="pulse" aria-hidden="true"><span class="ms" style="color:#8A5A00">schedule</span></span>
+      <span style="min-width:0;flex:1">
+        <b id="lrTitle">Demande envoyée</b>
+        <small id="lrMeta"></small>
       </span>
-      <span class="mt-0.5 block truncate text-caption text-ink-2" id="lrMeta"></span>
+      <span class="ms" aria-hidden="true" style="color:var(--ink-3)">chevron_right</span>
+    </a>
+
+    <section class="sec" aria-labelledby="pickTitle">
+      <div class="sec-h">
+        <h2 id="pickTitle">Qu'est-ce qu'on fait&nbsp;?</h2>
+        <small>Prix fixes</small>
+      </div>
+      <div class="tiles" role="radiogroup" aria-labelledby="pickTitle" id="servicesGroup">
+        <button class="tile" style="--i:0" type="button" role="radio" aria-checked="true" data-service="Visite Technique VIP" data-price="350 MAD" data-icon="visite">
+          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
+          <span class="icon-disc" data-art="icon" data-name="visite"></span>
+          <span class="nm">Visite technique</span>
+          <span class="ds">Aller-retour au centre, vignette posée</span>
+          <span class="pr tnum">350 MAD</span>
+        </button>
+        <button class="tile" style="--i:1" type="button" role="radio" aria-checked="false" data-service="Remplacement Batterie" data-price="Dès 690 MAD" data-icon="battery">
+          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
+          <span class="icon-disc" data-art="icon" data-name="battery"></span>
+          <span class="nm">Batterie</span>
+          <span class="ds">Testée et posée sur place en 45 min</span>
+          <span class="pr tnum">Dès 690 MAD</span>
+        </button>
+        <button class="tile" style="--i:2" type="button" role="radio" aria-checked="false" data-service="Plaquettes de frein" data-price="Sur devis" data-icon="brakes">
+          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
+          <span class="icon-disc" data-art="icon" data-name="brakes"></span>
+          <span class="nm">Freins</span>
+          <span class="ds">Pièces d'origine, disques contrôlés</span>
+          <span class="pr">Sur devis</span>
+        </button>
+        <button class="tile" style="--i:3" type="button" role="radio" aria-checked="false" data-service="Balais d&#39;essuie-glaces" data-price="190 MAD" data-icon="wipers">
+          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
+          <span class="icon-disc" data-art="icon" data-name="wipers"></span>
+          <span class="nm">Essuie-glaces</span>
+          <span class="ds">Bosch Aerotwin, posés où elle est garée</span>
+          <span class="pr tnum">190 MAD</span>
+        </button>
+        <button class="tile" style="--i:4" type="button" role="radio" aria-checked="false" data-service="Vitrage &amp; Pare-brise" data-price="0 MAD avancé" data-icon="glass">
+          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
+          <span class="icon-disc" data-art="icon" data-name="glass"></span>
+          <span class="nm">Pare-brise</span>
+          <span class="ds">On monte le dossier avec votre assureur</span>
+          <span class="pr tnum">0 MAD avancé</span>
+        </button>
+        <button class="tile" style="--i:5" type="button" role="radio" aria-checked="false" data-service="Veille Vignette &amp; Échéances" data-price="Inclus" data-icon="reminders">
+          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
+          <span class="icon-disc" data-art="icon" data-name="reminders"></span>
+          <span class="nm">Échéances</span>
+          <span class="ds">Vignette, assurance : on vous écrit avant</span>
+          <span class="pr">Inclus</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="howTitle">
+      <div class="sec-h"><h2 id="howTitle">Comment ça se passe</h2></div>
+      <ol class="how">
+        <li><span><b>Un chauffeur salarié Amzil</b> passe à l'heure choisie, chez vous ou au bureau.</span></li>
+        <li><span>Avant de partir, il vous envoie <b>les photos de la voiture</b> sur WhatsApp.</span></li>
+        <li><span>Il la ramène, vous vérifiez, <b>vous payez</b>. C'est tout.</span></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<div class="dock-m">
+  <div class="dock-card">
+    <span class="sum">
+      <small>Votre choix</small>
+      <b><span id="selectedLabel">Visite technique</span> · <span class="tnum" id="selectedPrice">350 MAD</span></b>
     </span>
-    <span class="material-symbols-outlined text-ink-3" aria-hidden="true">chevron_right</span>
-  </a>
-
-  <section class="mt-9" id="missions" aria-labelledby="pickTitle">
-    <div class="mb-2 flex items-baseline justify-between">
-      <h2 id="pickTitle" class="text-head font-semibold">Tarifs</h2>
-      <span class="text-caption text-ink-3">Touchez pour choisir</span>
-    </div>
-    <div class="ledger" role="radiogroup" aria-labelledby="pickTitle" id="servicesGroup">
-      <button class="ledger-row" type="button" role="radio" aria-checked="true" data-service="Visite Technique VIP" data-price="350 MAD">
-        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
-        <span>
-          <span class="ledger-line"><span class="ledger-name">Visite technique</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">350 MAD</span></span>
-          <span class="ledger-sub block">Aller-retour au centre, passage prioritaire, vignette posée. Environ 2h30.</span>
-        </span>
-      </button>
-      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Remplacement Batterie" data-price="Dès 690 MAD">
-        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
-        <span>
-          <span class="ledger-line"><span class="ledger-name">Batterie</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">Dès 690 MAD</span></span>
-          <span class="ledger-sub block">Test de l'alternateur et pose sur place, en 45 minutes.</span>
-        </span>
-      </button>
-      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Plaquettes de frein" data-price="Sur devis">
-        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
-        <span>
-          <span class="ledger-line"><span class="ledger-name">Plaquettes de frein</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">Sur devis</span></span>
-          <span class="ledger-sub block">Pièces d'origine, disques contrôlés, purge du liquide.</span>
-        </span>
-      </button>
-      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Balais d&#39;essuie-glaces" data-price="190 MAD">
-        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
-        <span>
-          <span class="ledger-line"><span class="ledger-name">Essuie-glaces</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">190 MAD</span></span>
-          <span class="ledger-sub block">Bosch Aerotwin, posés là où la voiture est garée.</span>
-        </span>
-      </button>
-      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Vitrage &amp; Pare-brise" data-price="0 MAD avancé">
-        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
-        <span>
-          <span class="ledger-line"><span class="ledger-name">Pare-brise</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">0 MAD avancé</span></span>
-          <span class="ledger-sub block">On monte le dossier bris de glace avec votre assureur.</span>
-        </span>
-      </button>
-      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Veille Vignette &amp; Échéances" data-price="Inclus">
-        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
-        <span>
-          <span class="ledger-line"><span class="ledger-name">Rappels d'échéances</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">Inclus</span></span>
-          <span class="ledger-sub block">Vignette, assurance, visite : on vous écrit avant la date.</span>
-        </span>
-      </button>
-    </div>
-  </section>
-
-  <section class="mt-9" aria-labelledby="howTitle">
-    <h2 id="howTitle" class="text-head font-semibold">Comment ça se passe</h2>
-    <ol class="steps mt-2">
-      <li><span><strong>Un chauffeur salarié Amzil</strong> passe à l'adresse et à l'heure choisies, chez vous ou au bureau.</span></li>
-      <li><span>Avant de démarrer, il vous envoie <strong>les photos de la voiture</strong> sur WhatsApp : carrosserie, jantes, compteur.</span></li>
-      <li><span>Il la ramène, vous vérifiez, <strong>vous payez</strong>. Assurée AXA du début à la fin.</span></li>
-    </ol>
-  </section>
-</main>
-
-<div class="dock">
-  <div class="mx-auto max-w-lg px-5 pb-3 pt-3">
-    <div class="mb-3 flex items-baseline justify-between gap-3">
-      <span class="min-w-0">
-        <span class="block text-caption text-ink-3">Votre choix</span>
-        <span class="block truncate text-body font-semibold" id="selectedLabel">Visite technique</span>
-      </span>
-      <span class="tnum shrink-0 text-head font-semibold" id="selectedPrice">350 MAD</span>
-    </div>
-    <a class="btn btn-primary btn-block" href="mission.html?service=Visite+Technique+VIP&amp;price=350+MAD" id="ctaBookingLink">
-      Demander la prise en charge
-      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-    </a>
+    <a class="cta" href="mission.html?service=Visite+Technique+VIP&amp;price=350+MAD" id="ctaBookingLink">Réserver<span class="ms" aria-hidden="true">arrow_forward</span></a>
   </div>
-  <nav class="tabbar safe-bottom" aria-label="Navigation">
-    <div class="mx-auto grid max-w-lg grid-cols-3 px-4">
-      <a class="tab" href="index.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">directions_car</span>Services</a>
-      <a class="tab" href="missions.html"><span class="material-symbols-outlined" aria-hidden="true">route</span>Missions</a>
-      <a class="tab" href="compte.html"><span class="material-symbols-outlined" aria-hidden="true">person</span>Compte</a>
-    </div>
+  <nav class="tabs-m" aria-label="Navigation">
+    <a href="index.html" aria-current="page"><span class="ms" aria-hidden="true">directions_car</span>Services</a>
+    <a href="missions.html"><span class="ms" aria-hidden="true">route</span>Missions</a>
+    <a href="compte.html"><span class="ms" aria-hidden="true">person</span>Compte</a>
   </nav>
 </div>
 
@@ -141,7 +136,7 @@
     document.getElementById('selectedPrice').textContent = price;
     document.getElementById('ctaBookingLink').href =
       'mission.html?' + new URLSearchParams({ service: service, price: price }).toString();
-    if (window.AmzilUX) AmzilUX.saveBooking(service, price);
+    AmzilUX.saveBooking(service, price);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -164,9 +159,8 @@
 
     var last = AmzilUX.loadRequests()[0];
     if (last) {
-      document.getElementById('lrTitle').textContent = AmzilUX.labelFor(last.service);
-      document.getElementById('lrRef').textContent = last.ref;
-      document.getElementById('lrMeta').textContent = AmzilUX.formatSlot(last).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · à confirmer';
+      document.getElementById('lrTitle').textContent = AmzilUX.labelFor(last.service) + ' · ' + last.ref;
+      document.getElementById('lrMeta').textContent = AmzilUX.formatSlot(last).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · en attente de confirmation';
       document.getElementById('lastRequest').classList.remove('is-hidden');
     }
   });

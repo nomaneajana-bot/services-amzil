@@ -1,15 +1,15 @@
 /* Services Amzil — tokens and shared components. See DESIGN.md. */
 
 :root {
-  --paper: #F5F3EF;
+  --paper: #F3EFE6;
   --surface: #FFFFFF;
-  --well: #EFECE6;
-  --line: #E4E0D9;
-  --ink: #14171D;
-  --ink-2: #5A5F69;
-  --ink-3: #6E737C;
-  --accent: #7D5F26;
-  --accent-soft: #F3ECDF;
+  --well: #F7F4EE;
+  --line: #E6E0D2;
+  --ink: #0D1133;
+  --ink-2: #4A4F6A;
+  --ink-3: #636884;
+  --accent: #2B3FE0;
+  --accent-soft: #E7EAFF;
   --ok: #2D7A4F;
   --ok-soft: #E8F2EC;
   --warn: #A35A00;
@@ -30,7 +30,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family: "Gabarito", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }

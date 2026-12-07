@@ -3,138 +3,126 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#F5F3EF"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<title>Votre demande • Services Amzil</title>
+<meta name="theme-color" content="#F3EFE6"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232B3FE0'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='17' font-family='sans-serif' fill='%23FFC83D' font-weight='900'%3EA%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
 <link href="amzil.css" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="theme.js"></script>
+<link href="majorelle.css" rel="stylesheet"/>
 <script src="ux.js" defer></script>
+<script src="art.js" defer></script>
+<title>Votre demande • Services Amzil</title>
 </head>
-<body class="min-h-screen">
+<body class="m">
 
-<header class="app-header">
-  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-2">
-    <a class="back-link" href="index.html"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>Services</a>
-    <a class="icon-btn" href="tel:+212522000000" data-contact="tel" aria-label="Appeler la conciergerie">
-      <span class="material-symbols-outlined" aria-hidden="true">call</span>
-    </a>
-  </div>
-</header>
+<div class="m-wrap pad-dock">
+  <header class="m-top">
+    <a class="back" href="index.html"><span class="ms" aria-hidden="true">chevron_left</span>Services</a>
+    <a class="round" href="tel:+212522000000" data-contact="tel" aria-label="Appeler Amzil"><span class="ms" aria-hidden="true">call</span></a>
+  </header>
 
-<main class="mx-auto max-w-lg px-5 pb-48 pt-5">
-  <form id="bookingForm" novalidate>
-    <div class="px-1 pb-4">
-      <h1 class="text-title font-semibold">Où et quand passer ?</h1>
-      <p class="mt-1 text-small text-ink-2">Quelques infos, et votre demande part sur WhatsApp. Amzil vous confirme le créneau.</p>
-    </div>
+  <main>
+    <form id="bookingForm" novalidate>
+      <h1 style="font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.05">Où et quand<br/>passe-t-on&nbsp;?</h1>
+      <p style="margin:8px 0 16px;color:var(--ink-2)">Trois questions, puis votre demande part sur WhatsApp.</p>
 
-    <section class="card flex items-center justify-between gap-3 p-4">
-      <div class="min-w-0">
-        <p class="label">Mission</p>
-        <p id="serviceName" class="mt-1 truncate text-head font-semibold">Visite technique</p>
-        <a class="link text-small" href="index.html">Changer</a>
-      </div>
-      <p id="servicePrice" class="tnum shrink-0 text-head font-semibold">350 MAD</p>
-    </section>
+      <section class="ribbon">
+        <span class="icon-disc" id="serviceIcon" data-art="icon" data-name="visite"></span>
+        <span style="min-width:0">
+          <small>Mission</small>
+          <b id="serviceName">Visite technique</b>
+          <a href="index.html">Changer</a>
+        </span>
+        <span class="price tnum" id="servicePrice">350 MAD</span>
+      </section>
 
-    <section class="card mt-3 p-4">
-      <label class="field" id="f-name">
-        <span class="field-label">Votre nom</span>
-        <input class="input" name="name" autocomplete="name" placeholder="Prénom et nom" required/>
-        <span class="field-error">Indiquez votre nom pour que le chauffeur vous trouve.</span>
-      </label>
-      <label class="field" id="f-car">
-        <span class="field-label">Votre voiture</span>
-        <input class="input" name="car" placeholder="Marque et modèle, ex. Dacia Duster" required/>
-        <span class="field-error">Quelle voiture passe-t-on chercher ?</span>
-      </label>
-      <label class="field" id="f-plate">
-        <span class="field-label">Immatriculation <span class="opt">· facultatif</span></span>
-        <input class="input tnum" dir="ltr" name="plate" placeholder="ex. 12345 | &#x200E;أ&#x200E; | 6" autocapitalize="characters"/>
-      </label>
-    </section>
+      <section class="panel" style="margin-top:14px">
+        <h2 class="panel-h"><span class="num">1</span>Vous et votre voiture</h2>
+        <div class="plate3d" id="platePreview" aria-hidden="true"><span class="face" dir="ltr" id="plateFace"></span></div>
+        <label class="f" id="f-plate">
+          <span class="f-l">Immatriculation <i>· facultatif</i></span>
+          <input class="in tnum" dir="ltr" name="plate" placeholder="ex. 12345 | &#x200E;أ&#x200E; | 6" autocapitalize="characters"/>
+        </label>
+        <label class="f" id="f-car">
+          <span class="f-l">Votre voiture</span>
+          <input class="in" name="car" placeholder="Marque et modèle, ex. Dacia Duster" required/>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Quelle voiture passe-t-on chercher&nbsp;?</span>
+        </label>
+        <label class="f" id="f-name">
+          <span class="f-l">Votre nom</span>
+          <input class="in" name="name" autocomplete="name" placeholder="Prénom et nom" required/>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Indiquez votre nom pour que le chauffeur vous trouve.</span>
+        </label>
+      </section>
 
-    <section class="card mt-3 p-4">
-      <div class="field" id="f-city">
-        <span class="field-label" id="cityLabel">Ville</span>
-        <div class="choices" role="group" aria-labelledby="cityLabel">
-          <button class="chip" type="button" data-group="city" data-value="Casablanca" aria-pressed="true">Casablanca</button>
-          <button class="chip" type="button" data-group="city" data-value="Rabat" aria-pressed="false">Rabat</button>
+      <section class="panel">
+        <h2 class="panel-h"><span class="num">2</span>Où est-elle garée&nbsp;?</h2>
+        <div class="f" id="f-city">
+          <div class="seg" role="group" aria-label="Ville">
+            <button type="button" data-group="city" data-value="Casablanca" aria-pressed="true">Casablanca</button>
+            <button type="button" data-group="city" data-value="Rabat" aria-pressed="false">Rabat</button>
+          </div>
         </div>
-      </div>
-      <label class="field" id="f-address">
-        <span class="field-label">Adresse de prise en charge</span>
-        <textarea class="input" name="address" autocomplete="street-address" placeholder="Rue, numéro, quartier. Domicile ou bureau." required></textarea>
-        <span class="field-error">Où la voiture est-elle garée ?</span>
-      </label>
-      <label class="field" id="f-day">
-        <span class="field-label">Jour</span>
-        <input class="input tnum" type="date" name="day" required/>
-        <span class="field-error">Choisissez un jour, à partir d'aujourd'hui.</span>
-      </label>
-      <div class="field" id="f-slot">
-        <span class="field-label" id="slotLabel">Créneau</span>
-        <div class="choices" role="group" aria-labelledby="slotLabel">
-          <button class="chip" type="button" data-group="slot" data-value="matin" aria-pressed="false">Matin · 8h–12h</button>
-          <button class="chip" type="button" data-group="slot" data-value="aprem" aria-pressed="false">Après-midi · 12h–16h</button>
-          <button class="chip" type="button" data-group="slot" data-value="soir" aria-pressed="false">Fin de journée · 16h–19h</button>
+        <label class="f" id="f-address">
+          <span class="f-l">Adresse</span>
+          <textarea class="in" name="address" autocomplete="street-address" placeholder="Rue, numéro, quartier. Domicile ou bureau." required></textarea>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Où la voiture est-elle garée&nbsp;?</span>
+        </label>
+        <label class="f" id="f-note">
+          <span class="f-l">Un détail pour le chauffeur <i>· facultatif</i></span>
+          <input class="in" name="note" placeholder="Parking -2, clés à l'accueil…"/>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h"><span class="num">3</span>Quand&nbsp;?</h2>
+        <div class="f" id="f-day">
+          <input type="hidden" name="day"/>
+          <div class="days" id="days" role="group" aria-label="Jour"></div>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Choisissez un jour.</span>
         </div>
-        <span class="field-error">Choisissez un créneau.</span>
+        <div class="f" id="f-slot">
+          <div class="slots" role="group" aria-label="Créneau">
+            <button class="slotb" type="button" data-group="slot" data-value="matin" aria-pressed="false"><span data-art="slot" data-name="matin"></span><b>Matin</b><span>8h–12h</span></button>
+            <button class="slotb" type="button" data-group="slot" data-value="aprem" aria-pressed="false"><span data-art="slot" data-name="aprem"></span><b>Après-midi</b><span>12h–16h</span></button>
+            <button class="slotb" type="button" data-group="slot" data-value="soir" aria-pressed="false"><span data-art="slot" data-name="soir"></span><b>Fin de journée</b><span>16h–19h</span></button>
+          </div>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Choisissez un créneau.</span>
+        </div>
+      </section>
+
+      <div class="assure">
+        <span class="ms" aria-hidden="true">verified_user</span>
+        <span><b>Assurée AXA jusqu'au retour des clés.</b>Vous payez quand la voiture revient, pas avant.</span>
       </div>
-      <label class="field" id="f-note">
-        <span class="field-label">Un détail pour le chauffeur <span class="opt">· facultatif</span></span>
-        <input class="input" name="note" placeholder="Parking -2, clés à l'accueil…"/>
-      </label>
-    </section>
+    </form>
 
-    <section class="card mt-3 flex items-start gap-3 p-4">
-      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-accent-soft text-accent"><span class="material-symbols-outlined" aria-hidden="true">shield</span></span>
-      <div>
-        <p class="text-small font-semibold">Assurée AXA du départ jusqu'au retour des clés.</p>
-        <p class="mt-1 text-small text-ink-2">Vous payez au retour de la voiture, pas avant.</p>
-      </div>
-    </section>
-  </form>
-
-  <!-- Success state -->
-  <section id="sentState" class="is-hidden">
-    <div class="card done enter">
-      <div class="done-mark"><span class="material-symbols-outlined" aria-hidden="true">send</span></div>
-      <p class="text-title font-semibold">Demande prête</p>
-      <p class="mx-auto mt-2 max-w-xs text-small text-ink-2">Appuyez sur « Envoyer » dans WhatsApp. Amzil vous confirme ensuite le créneau.</p>
-      <p class="tnum mt-4 text-caption text-ink-3" id="sentRef"></p>
-      <div class="mt-6 grid gap-2">
-        <a class="btn btn-primary" href="missions.html">Voir ma demande</a>
-        <a class="btn btn-secondary" id="resend" href="#" target="_blank" rel="noopener noreferrer">Rouvrir WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <p class="pb-2 pt-6 text-center text-small text-ink-2">
-    Plus simple au téléphone ? <a class="link tnum" href="tel:+212522000000" data-contact="tel" data-contact-label>05 22 00 00 00</a>
-  </p>
-</main>
-
-<div class="dock">
-  <div class="mx-auto max-w-lg px-5 pb-3 pt-3" id="ctaBar">
-    <button class="btn btn-primary btn-block" type="submit" form="bookingForm" id="sendBtn">
-      Envoyer la demande sur WhatsApp
-      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-    </button>
-  </div>
-  <nav class="tabbar safe-bottom" aria-label="Navigation">
-    <div class="mx-auto grid max-w-lg grid-cols-3 px-4">
-      <a class="tab" href="index.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">directions_car</span>Services</a>
-      <a class="tab" href="missions.html"><span class="material-symbols-outlined" aria-hidden="true">route</span>Missions</a>
-      <a class="tab" href="compte.html"><span class="material-symbols-outlined" aria-hidden="true">person</span>Compte</a>
-    </div>
-  </nav>
+    <p class="foot-note">Plus simple au téléphone&nbsp;? <a class="tnum" href="tel:+212522000000" data-contact="tel" data-contact-label>05 22 00 00 00</a></p>
+  </main>
 </div>
+
+<div class="dock-m" id="ctaBar">
+  <div class="dock-card" style="padding:10px">
+    <button class="cta block" type="submit" form="bookingForm">Envoyer sur WhatsApp<span class="ms" aria-hidden="true">send</span></button>
+  </div>
+</div>
+
+<!-- Success: the key handover -->
+<section class="handover is-hidden" id="sentState" role="dialog" aria-modal="true" aria-labelledby="sentTitle">
+  <div class="stage">
+    <span data-art="key"></span>
+    <span class="burst" id="burst" aria-hidden="true"></span>
+  </div>
+  <h2 id="sentTitle">Plus qu'un geste.</h2>
+  <p>Appuyez sur « Envoyer » dans WhatsApp. Amzil vous confirme le créneau.</p>
+  <span class="ref tnum" id="sentRef"></span>
+  <div class="acts">
+    <a class="cta" href="missions.html">Suivre ma mission<span class="ms" aria-hidden="true">arrow_forward</span></a>
+    <a class="cta ghost" id="resend" href="#" target="_blank" rel="noopener noreferrer">Rouvrir WhatsApp</a>
+  </div>
+</section>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -145,42 +133,80 @@ document.addEventListener('DOMContentLoaded', function () {
   var price = params.get('price') || (saved && saved.price) || '350 MAD';
   document.getElementById('serviceName').textContent = AmzilUX.labelFor(service);
   document.getElementById('servicePrice').textContent = price;
+  document.getElementById('serviceIcon').innerHTML = AmzilArt.icon(AmzilUX.iconFor(service));
   AmzilUX.saveBooking(service, price);
 
-  // Dates: from today, default tomorrow.
-  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  var today = new Date();
-  var tomorrow = new Date(today.getTime() + 86400000);
-  form.day.min = iso(today);
-  form.day.value = iso(tomorrow);
+  /* Live plate preview */
+  var face = document.getElementById('plateFace');
+  var preview = document.getElementById('platePreview');
+  function drawPlate() {
+    var raw = form.plate.value.replace(/\u200E/g, '').trim();
+    var parts = raw ? raw.split(/\s*[|\-\/]\s*/).filter(Boolean) : ['12345', 'أ', '6'];
+    face.innerHTML = '';
+    parts.forEach(function (part, i) {
+      if (i) { var sep = document.createElement('span'); sep.className = 'sep'; face.appendChild(sep); }
+      var el = document.createElement(/[؀-ۿ]/.test(part) ? 'bdi' : 'span');
+      el.textContent = part;
+      if (!raw) el.className = 'ghost';
+      face.appendChild(el);
+    });
+  }
+  form.plate.addEventListener('input', function () {
+    drawPlate();
+    preview.classList.remove('bump'); void preview.offsetWidth; preview.classList.add('bump');
+  });
 
-  // Choice chips
-  var picked = { city: 'Casablanca', slot: '' };
-  document.querySelectorAll('[data-group]').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var g = chip.getAttribute('data-group');
+  /* Days: today + 7, default tomorrow */
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  var daysEl = document.getElementById('days');
+  var today = new Date();
+  for (var i = 0; i < 8; i++) {
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'day';
+    b.setAttribute('data-group', 'day');
+    b.setAttribute('data-value', iso(d));
+    b.setAttribute('aria-pressed', 'false');
+    var top = i === 0 ? 'auj.' : i === 1 ? 'demain' : d.toLocaleDateString('fr-FR', { weekday: 'short' });
+    b.innerHTML = '<small></small><b class="tnum"></b><span></span>';
+    b.querySelector('small').textContent = top;
+    b.querySelector('b').textContent = d.getDate();
+    b.querySelector('span').textContent = d.toLocaleDateString('fr-FR', { month: 'short' });
+    b.setAttribute('aria-label', d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+    daysEl.appendChild(b);
+  }
+
+  /* Choice buttons */
+  var picked = { city: 'Casablanca', slot: '', day: '' };
+  document.querySelectorAll('[data-group]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.getAttribute('data-group');
       document.querySelectorAll('[data-group="' + g + '"]').forEach(function (c) {
-        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+        c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
       });
-      picked[g] = chip.getAttribute('data-value');
-      document.getElementById('f-' + g).classList.remove('is-invalid');
+      picked[g] = btn.getAttribute('data-value');
+      if (g === 'day') form.day.value = picked.day;
+      var f = document.getElementById('f-' + g);
+      if (f) f.classList.remove('is-invalid');
     });
   });
   function pick(group, value) {
-    var chip = document.querySelector('[data-group="' + group + '"][data-value="' + value + '"]');
-    if (chip) chip.click();
+    var btn = document.querySelector('[data-group="' + group + '"][data-value="' + value + '"]');
+    if (btn) btn.click();
   }
+  pick('day', iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)));
 
-  // Prefill from the last request.
+  /* Prefill from the last request */
   var profile = AmzilUX.loadProfile();
   if (profile) {
-    ['name', 'car', 'plate', 'address'].forEach(function (k) { if (profile[k]) form[k].value = profile[k]; });
+    ['name', 'car', 'plate', 'address'].forEach(function (k) { if (profile[k]) form[k].value = k === 'plate' ? AmzilUX.plate(profile[k]) : profile[k]; });
     if (profile.city) pick('city', profile.city);
   }
+  drawPlate();
 
-  // Clear an error as soon as the field is fixed.
   form.addEventListener('input', function (e) {
-    var field = e.target.closest('.field');
+    var field = e.target.closest('.f');
     if (field) field.classList.remove('is-invalid');
   });
 
@@ -188,20 +214,32 @@ document.addEventListener('DOMContentLoaded', function () {
     var firstBad = null;
     function check(id, ok) {
       var el = document.getElementById(id);
-      el.classList.toggle('is-invalid', !ok);
+      el.classList.remove('is-invalid');
+      if (!ok) { void el.offsetWidth; el.classList.add('is-invalid'); }
       if (!ok && !firstBad) firstBad = el;
     }
-    check('f-name', form.name.value.trim().length > 1);
     check('f-car', form.car.value.trim().length > 1);
+    check('f-name', form.name.value.trim().length > 1);
     check('f-address', form.address.value.trim().length > 4);
-    check('f-day', !!form.day.value && form.day.value >= iso(today));
+    check('f-day', !!picked.day);
     check('f-slot', !!picked.slot);
     if (firstBad) {
       firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var input = firstBad.querySelector('input, textarea, button');
+      var input = firstBad.querySelector('input:not([type=hidden]), textarea, button');
       if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 250);
     }
     return !firstBad;
+  }
+
+  function burst() {
+    var el = document.getElementById('burst');
+    el.innerHTML = '';
+    for (var k = 0; k < 18; k++) {
+      var i = document.createElement('i');
+      i.style.setProperty('--a', (k * 20) + 'deg');
+      i.style.setProperty('--k', k);
+      el.appendChild(i);
+    }
   }
 
   form.addEventListener('submit', function (e) {
@@ -214,10 +252,10 @@ document.addEventListener('DOMContentLoaded', function () {
       price: price,
       name: form.name.value.trim(),
       car: form.car.value.trim(),
-      plate: form.plate.value.trim(),
+      plate: form.plate.value.replace(/\u200E/g, '').trim(),
       city: picked.city,
       address: form.address.value.trim(),
-      day: form.day.value,
+      day: picked.day,
       slot: picked.slot,
       note: form.note.value.trim(),
       sentAt: Date.now()
@@ -238,12 +276,11 @@ document.addEventListener('DOMContentLoaded', function () {
     AmzilUX.addRequest(req);
 
     document.getElementById('resend').href = url;
-    document.getElementById('sentRef').textContent = 'Référence ' + req.ref + ' · ' + AmzilUX.formatSlot(req);
-    form.classList.add('is-hidden');
+    document.getElementById('sentRef').textContent = req.ref + ' · ' + AmzilUX.formatSlot(req);
     document.getElementById('ctaBar').classList.add('is-hidden');
     document.getElementById('sentState').classList.remove('is-hidden');
-    window.scrollTo({ top: 0 });
-    window.open(url, '_blank');
+    burst();
+    try { window.open(url, '_blank'); } catch (err) {}
   });
 });
 </script>

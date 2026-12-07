@@ -3,106 +3,84 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#F5F3EF"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<title>Compte • Services Amzil</title>
+<meta name="theme-color" content="#F3EFE6"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232B3FE0'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='17' font-family='sans-serif' fill='%23FFC83D' font-weight='900'%3EA%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
 <link href="amzil.css" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="theme.js"></script>
+<link href="majorelle.css" rel="stylesheet"/>
 <script src="ux.js" defer></script>
+<script src="art.js" defer></script>
+<title>Compte • Services Amzil</title>
 </head>
-<body class="min-h-screen">
+<body class="m">
 
-<header class="app-header">
-  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-3">
-    <h1 class="text-title font-semibold">Compte</h1>
-    <a class="icon-btn" href="tel:+212522000000" data-contact="tel" aria-label="Appeler la conciergerie">
-      <span class="material-symbols-outlined" aria-hidden="true">call</span>
-    </a>
-  </div>
-</header>
+<div class="m-wrap pad-tabs">
+  <header class="m-top">
+    <h1>Compte</h1>
+    <a class="round" href="tel:+212522000000" data-contact="tel" aria-label="Appeler Amzil"><span class="ms" aria-hidden="true">call</span></a>
+  </header>
 
-<main class="mx-auto max-w-lg space-y-3 px-5 pb-28 pt-5">
-  <section class="is-hidden pb-4 pt-2 text-center" id="plateHero">
-    <span class="plate-xl" dir="ltr" id="plateXl"></span>
-    <p class="mt-4 text-head font-semibold" id="heroCar"></p>
-    <p class="mt-0.5 text-small text-ink-2" id="heroName"></p>
-  </section>
+  <main>
+    <section class="me" aria-label="Votre profil">
+      <div id="meCar" class="is-hidden" style="width:220px;margin:0 auto -6px" data-art="car"></div>
+      <div class="plate3d is-hidden" id="mePlate"><span class="face" dir="ltr" id="plateXl"></span></div>
+      <div class="avatar-m" id="meAvatar"><span class="ms" style="font-size:36px" aria-hidden="true">person</span></div>
+      <h2 id="meCarName">Bienvenue</h2>
+      <p id="meName">Vos infos se remplissent à votre première demande.</p>
+    </section>
 
-  <section class="card flex items-center gap-4 p-4" id="profileCard">
-    <span class="avatar h-14 w-14 text-head" id="pInitials"><span class="material-symbols-outlined" aria-hidden="true">person</span></span>
-    <div class="min-w-0">
-      <p class="truncate text-head font-semibold" id="pName">Bienvenue</p>
-      <p class="mt-0.5 text-small text-ink-2" id="pCity">Vos infos se remplissent à votre première demande.</p>
-    </div>
-  </section>
-
-  <section class="card divide overflow-hidden">
-    <div class="px-4 py-3.5" id="pCarRow">
-      <p class="label">Véhicule</p>
-      <div class="mt-1 flex items-center justify-between gap-3">
-        <p class="text-head font-semibold" id="pCar">Pas encore renseigné</p>
-        <span dir="ltr" class="plate is-hidden" id="pPlate"></span>
+    <div class="rows">
+      <div class="rowm is-hidden" id="addrRow">
+        <span class="ic sun"><span class="ms" aria-hidden="true">home_pin</span></span>
+        <span style="min-width:0"><small>Adresse habituelle</small><b id="pAddress"></b></span>
       </div>
-      <p class="mt-1 text-caption text-ink-3" id="pAddress"></p>
+      <a class="rowm" href="tel:+212522000000" data-contact="tel">
+        <span class="ic"><span class="ms" aria-hidden="true">call</span></span>
+        <span><small>Conciergerie</small><b class="tnum" data-contact-label>05 22 00 00 00</b></span>
+        <span class="ms go" aria-hidden="true">chevron_right</span>
+      </a>
+      <a class="rowm" href="https://wa.me/212600000000" data-contact="wa" target="_blank" rel="noopener noreferrer">
+        <span class="ic wa"><span class="ms" aria-hidden="true">chat</span></span>
+        <span><small>WhatsApp</small><b>Un changement&nbsp;? Écrivez-nous</b></span>
+        <span class="ms go" aria-hidden="true">chevron_right</span>
+      </a>
     </div>
-    <a class="row-link flex min-h-14 items-center justify-between gap-3 px-4 py-3.5" href="tel:+212522000000" data-contact="tel">
-      <span>
-        <span class="label block">Conciergerie</span>
-        <span class="tnum mt-1 block text-head font-semibold" data-contact-label>05 22 00 00 00</span>
-      </span>
-      <span class="material-symbols-outlined text-ink-3" aria-hidden="true">call</span>
-    </a>
-    <a class="row-link flex min-h-14 items-center justify-between gap-3 px-4 py-3.5" href="https://wa.me/212600000000" data-contact="wa" target="_blank" rel="noopener noreferrer">
-      <span>
-        <span class="label block">WhatsApp</span>
-        <span class="mt-1 block text-small text-ink-2">Pour tout changement, écrivez-nous</span>
-      </span>
-      <span class="material-symbols-outlined text-ink-3" aria-hidden="true">chat</span>
-    </a>
-  </section>
 
-  <button class="btn btn-quiet btn-block is-hidden" type="button" id="forget">Effacer mes infos de ce téléphone</button>
-</main>
+    <button class="forget is-hidden" type="button" id="forget">Effacer mes infos de ce téléphone</button>
+  </main>
+</div>
+
+<div class="dock-m">
+  <nav class="tabs-m" aria-label="Navigation">
+    <a href="index.html"><span class="ms" aria-hidden="true">directions_car</span>Services</a>
+    <a href="missions.html"><span class="ms" aria-hidden="true">route</span>Missions</a>
+    <a href="compte.html" aria-current="page"><span class="ms" aria-hidden="true">person</span>Compte</a>
+  </nav>
+</div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var p = AmzilUX.loadProfile();
   if (!p) return;
-  var initials = p.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
-  document.getElementById('pInitials').textContent = initials;
-  document.getElementById('pName').textContent = p.name;
-  document.getElementById('pCity').textContent = p.city;
-  document.getElementById('pCar').textContent = p.car;
-  document.getElementById('pAddress').textContent = 'Prise en charge habituelle : ' + p.address;
+  document.getElementById('meCarName').textContent = p.car;
+  document.getElementById('meName').textContent = p.name + ' · ' + p.city;
+  document.getElementById('pAddress').textContent = p.address + ', ' + p.city;
+  document.getElementById('addrRow').classList.remove('is-hidden');
+  document.getElementById('meAvatar').classList.add('is-hidden');
+  document.getElementById('meCar').classList.remove('is-hidden');
   if (p.plate) {
-    var plate = document.getElementById('pPlate');
-    plate.textContent = AmzilUX.plate(p.plate);
-    plate.classList.remove('is-hidden');
-  }
-  if (p.plate) {
-    var parts = p.plate.split(/\s*[|\-]\s*/).filter(Boolean);
     var xl = document.getElementById('plateXl');
-    parts.forEach(function (part, i) {
+    p.plate.split(/\s*[|\-\/]\s*/).filter(Boolean).forEach(function (part, i) {
       if (i) { var sep = document.createElement('span'); sep.className = 'sep'; sep.setAttribute('aria-hidden', 'true'); xl.appendChild(sep); }
-      var el = document.createElement(/[\u0600-\u06FF]/.test(part) ? 'bdi' : 'span');
+      var el = document.createElement(/[؀-ۿ]/.test(part) ? 'bdi' : 'span');
       el.textContent = part;
       xl.appendChild(el);
     });
     xl.setAttribute('aria-label', 'Immatriculation ' + p.plate);
-    document.getElementById('heroCar').textContent = p.car;
-    document.getElementById('heroName').textContent = p.name + ' · ' + p.city;
-    document.getElementById('plateHero').classList.remove('is-hidden');
-    document.getElementById('profileCard').classList.add('is-hidden');
-    document.getElementById('pCarRow').querySelector('.flex').classList.add('is-hidden');
-    document.querySelector('#pCarRow .label').textContent = 'Adresse habituelle';
-    var addr = document.getElementById('pAddress');
-    addr.textContent = p.address + ', ' + p.city;
-    addr.className = 'mt-1 text-body text-ink';
+    document.getElementById('mePlate').classList.remove('is-hidden');
   }
   var forget = document.getElementById('forget');
   forget.classList.remove('is-hidden');
@@ -114,15 +92,5 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-
-<div class="dock">
-  <nav class="tabbar safe-bottom" aria-label="Navigation">
-    <div class="mx-auto grid max-w-lg grid-cols-3 px-4">
-      <a class="tab" href="index.html"><span class="material-symbols-outlined" aria-hidden="true">directions_car</span>Services</a>
-      <a class="tab" href="missions.html"><span class="material-symbols-outlined" aria-hidden="true">route</span>Missions</a>
-      <a class="tab" href="compte.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">person</span>Compte</a>
-    </div>
-  </nav>
-</div>
 </body>
 </html>

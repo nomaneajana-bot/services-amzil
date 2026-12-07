@@ -2,16 +2,18 @@
 
 Read this before touching any screen. Every page in this repo follows it. If a new screen needs something this file does not cover, extend this file first, then build.
 
-## Genre: Quiet
+## Genre: Character, « Majorelle »
 
-Amzil is a private car concierge: a client picks a job (visite technique, battery, brakes…), a driver collects the car, and the client follows the mission until the keys come back. The core loop is **book, then trust**. That is a utility loop, so the app is **Quiet**: a neutral paper canvas, one brand accent, typography carrying the hierarchy, and nothing decorative competing with the client's car.
+Amzil is a private car concierge: a client picks a job (visite technique, battery, brakes…), a driver collects the car, and the client follows the mission until the keys come back. The core loop is **book, then trust**.
 
-What this rules out (all present in the old build, all removed):
+The first locked version was Quiet (paper, brass, hairlines). noa's verdict on it, Dec 2026: boring. It read as a well-made form, not as a brand anyone would remember or forward. The bar is the Dr Noa app: one owned colour, real depth, drawn art, motion with a spring in it, and one moment people screenshot. So Amzil moves to **Character**: confident, warm, a bit playful, still premium because the colour is deep and the type is heavy, not cartoonish.
 
-- The dark cinematic hero with floating orbs, motes, light streaks, film grain and parallax.
-- Three competing palettes (navy/sand/brass on Services, slate/blue on the mission pages, emerald accents everywhere).
-- Two type families (Fraunces + Plus Jakarta Sans on one page, Inter on the others).
-- Ripple effects, scale-on-press on every card, gradient buttons.
+What this rules out:
+
+- Flat white cards with a 1px border and nothing else (the Quiet build).
+- Stock photos, emoji, generic icon-font icons for the services.
+- The dark cinematic hero with orbs and film grain (the very first build).
+- Any second brand colour. Majorelle and saffron are the whole palette.
 
 ## Where the category looks the same (research, Dec 2026)
 
@@ -26,94 +28,78 @@ Amzil's clients already have these apps on their phone. In Morocco, inDrive is u
 
 **The sameness:** every one of them is map-first, uses one loud saturated colour, rounded pill buttons, white rounded cards with icon tiles, stock-style illustrations and anonymous drivers with star ratings. They feel like logistics: a dot moving on a map.
 
-**The gap Amzil takes:** none of them feels like handing your keys to someone you trust. Amzil is a private concierge, so it borrows from the paper world every Moroccan driver knows instead of from ride-hailing: the **licence plate**, the **carte grise**, the **tariff card**, the **rubber stamp** on a receipt, the **WhatsApp message** from a person you know. No map on the main path, no saturated colour, no mascots.
+**The gap Amzil takes:** none of them feels Moroccan or feels like handing your keys to someone you trust. Amzil owns **Majorelle blue** (the Marrakech garden blue every Moroccan knows), the **zellige star** as texture, the **saffron sun**, the **licence plate** and the **key**. No map on the main path, no cartoon mascot: the hero of every screen is *your* car.
 
-## Identity: « le carnet »
+## Identity
 
-The app behaves like a well-kept service booklet:
-
-- **Wordmark: a Moroccan plate.** `AMZIL | أ` drawn as a plate outline (`.wordmark`). The client's own plate becomes their identity on Compte (`.plate-xl`).
-- **Tariffs read like a printed price card** (`.ledger`): name, dotted leader, price. No icon tiles, no cards per service.
-- **Every booking is a pickup slip** (`.slip`, « Bon de prise en charge »): numbered, perforated, with a brass **rubber stamp** (`.stamp`) for the current step.
-- **Sharp, document-like corners** (4/6/8px), not app bubbles.
-- **Real people, real photos.** Drivers, cars at the client's door, the real logo. No stock, no illustration, no AI imagery. Until Amzil provides photos, the app uses none.
-- **Sentence case everywhere.** No uppercase tracked eyebrows; the only uppercase word in the app is the text inside a stamp.
+- **Wordmark: a Moroccan plate.** `AMZIL | أ`, white plate with a heavy ink outline and a hard 3px drop, the Arabic letter on a Majorelle block (`.mark`).
+- **The car.** One drawn compact car (side view, white body, Majorelle livery stripe, saffron headlight) from `art.js`. It drives into the hero, sits on the road of every mission ticket, sleeps in the empty state, and stands above the client's plate on Compte.
+- **Majorelle + zellige.** Hero panels are Majorelle blue with a faint zellige star pattern (`--zellige`) and a saffron sun rising behind the car.
+- **The plate is the client's identity.** Typed plates render live as a 3D plate (`.plate3d`) on the form and on Compte.
+- **Drawn icons, not an icon font, for services.** Six icons on a 48 grid in `art.js`: ink outline, Majorelle fill, one saffron detail each.
+- **Chunky, pressable buttons.** Solid colour with a hard bottom edge (`0 4px 0` darker shade) that presses down on tap.
+- **Sentence case everywhere.** No uppercase tracked eyebrows.
 
 ## Signature moments
 
-**Pilot: « Le bon de prise en charge »** on `missions.html`. The client's booking appears as a slip: N° and service with a dotted price leader, when/where/car, a perforation, then the stamp « Envoyée » landing with a short settle (320ms) on a 4-step track (Envoyée → Confirmée → En route → Rendue). Under it, the next WhatsApp message Amzil will send, written out in full. This is what a client screenshots and forwards.
-
-**After the pilot: « Le fil de mission »**, the live thread on `suivi.html`.
-
-- A vertical rail where the **completed part is drawn in the accent** and the remaining part stays a hairline, so progress reads at a glance without a number.
-- Past steps: small ink checkmark, time in tabular figures in a fixed left column.
-- Current step: accent ring with a slow, settled breathing halo (2.4s, ease-out, no bounce), plus an **« En direct »** pill.
-- Future steps: hollow dot, muted copy.
-
-The same thread is echoed in miniature as the **live status pill** (`.live-pill`) on Services and Missions: a dot, the current step, and the ETA. Tapping it always opens the full thread.
+1. **The arrival (home).** The car drives into the hero from the left with a slight overshoot, wheels spinning, lane marks sliding, then settles in front of the sun.
+2. **The key handover (after sending).** Full-screen Majorelle. A key on an Amzil leather tag drops in and swings on its ring until it settles, with a burst of saffron, white and mint sparks. « Plus qu'un geste. » Then « Suivre ma mission ».
+3. **The mission ticket (Missions).** Each request is a ticket: a night-blue top with a road, four stops (Envoyée, Confirmée, En route, Rendue) and the client's car parked at the current stop, idling. Below the perforation: service, price, when, where, car with its plate chip, and the next WhatsApp message from Amzil as a real chat bubble.
+4. **The live plate (form).** The plate fills in as the client types, with a small bump on each keystroke and a gloss sweep.
 
 ## Color tokens
 
-One brand accent. Status colors exist only to say *ok / watch out / broken*, never to decorate.
-
 | Token | Value | Use |
 |---|---|---|
-| `--paper` | `#F5F3EF` | App canvas |
-| `--surface` | `#FFFFFF` | Cards, sheets, tab bar |
-| `--well` | `#EFECE6` | Inset areas inside a card (stats, chips) |
-| `--line` | `#E4E0D9` | Hairlines and borders, 1px only |
-| `--ink` | `#14171D` | Primary text, primary button |
-| `--ink-2` | `#5A5F69` | Secondary text |
-| `--ink-3` | `#6E737C` | Labels and meta (still AA on white) |
-| `--accent` | `#7D5F26` | **Laiton** (brass, like a key ring) — the only brand color: selection, stamps, active tab, links, the fil |
-| `--accent-soft` | `#F3ECDF` | Background behind accent content |
-| `--ok` / `--ok-soft` | `#2D7A4F` / `#E8F2EC` | Status: conforme, réglé, validé |
-| `--warn` / `--warn-soft` | `#A35A00` / `#FBF0E1` | Status: observation, défaut mineur |
-| `--danger` / `--danger-soft` | `#B3261E` / `#FBE9E7` | Errors and offline only |
+| `--brand` | `#2B3FE0` | **Majorelle.** Hero panels, selection rings, active tab, step numbers, links |
+| `--brand-deep` | `#1B28A3` | Hard bottom edge under Majorelle buttons and panels |
+| `--brand-tint` | `#E7EAFF` | Active tab background, selected icon disc |
+| `--sun` | `#FFC83D` | **Saffron.** The main call to action, trust pills, the sun, current step, stamps |
+| `--sun-deep` | `#D99A00` | Hard bottom edge under saffron buttons |
+| `--sun-tint` | `#FFF3D1` | Selected time slot, pending status |
+| `--ink` | `#0D1133` | Text, outlines, the booking dock, the ticket sky |
+| `--ink-2` / `--ink-3` | `#4A4F6A` / `#636884` | Secondary text, labels |
+| `--paper` | `#F3EFE6` | App canvas (warm sand) |
+| `--well` | `#F7F4EE` | Inputs, info cells inside a card |
+| `--line` | `#E6E0D2` | Input borders, ghost buttons |
+| `--ok` / `--ok-tint` | `#0F8A5A` / `#DDF5EA` | Insurance and success notes, WhatsApp bubble family |
+| `--danger` / `--danger-tint` | `#C42B30` / `#FDE6E6` | Errors only |
 
 Rules:
 
-- The accent never fills large areas. The primary button is **ink**, not accent, so the accent stays rare enough to mean "this is the thing that is live or chosen."
-- No gradients, no glows, no glass blur except the 1 layer behind sticky bars.
-- Every text pairing above passes WCAG AA (≥ 4.5:1) on `--surface`.
+- Saffron is the action colour: the one button that moves the client forward is saffron on ink or Majorelle. Majorelle is the brand surface.
+- White text sits only on Majorelle or ink (both above 7:1). Ink text sits on saffron.
+- Gradients only inside drawn art (car body, sun, plate gloss). UI surfaces are flat colour plus depth.
 
 ## Typography
 
-One family: **Schibsted Grotesk** (400, 500, 600, 700): sturdy and newspaper-like, not one of the fonts every AI generator picks (Plus Jakarta Sans, Inter, Bricolage Grotesque). Numbers that change or line up (times, prices, km) use tabular figures (`.tnum`).
+One family: **Gabarito** (400–900), a heavy, friendly geometric grotesk that is not one of the defaults AI builders reach for. Headlines are 800–900 with tight tracking (-0.02 to -0.03em). Noto Kufi Arabic for Arabic letters on plates.
 
-The Tailwind config in `theme.js` **replaces** the default size scale, so only these exist:
-
-| Class | Size / line | Weight | Use |
-|---|---|---|---|
-| `text-display` | 32 / 36 | 600 | One per screen at most: the screen's answer (headline, price paid) |
-| `text-title` | 22 / 28 | 600 | Screen title |
-| `text-head` | 16 / 22 | 600 | Card title, list primary |
-| `text-body` | 14 / 20 | 400–600 | Body, buttons |
-| `text-small` | 13 / 18 | 400–500 | Supporting copy |
-| `text-caption` | 12 / 16 | 400–500 | Meta, timestamps |
-| `.label` | 12 / 16, sentence case | 500 | Small label above a value, in `--ink-3` |
-
-Hierarchy comes from size and weight first, then from `--ink` → `--ink-2` → `--ink-3`. Never from color.
+| Role | Size | Weight |
+|---|---|---|
+| Hero headline | 34 / 1.02 | 900 |
+| Screen title | 28–30 | 800–900 |
+| Section title | 22 | 800 |
+| Card title, tile name | 17–19 | 800 |
+| Body | 15 | 400–600 |
+| Meta, labels | 12–13 | 700 |
 
 ## Icons
 
-One library: **Material Symbols Outlined**, weight 400, optical size 24, unfilled. `.ms-fill` is allowed only on small status glyphs (check, verified). Sizes: 18px inline, 22px in the tab bar and icon buttons.
+Services, slots and the key are drawn SVG from `art.js`. Interface glyphs (call, chevrons, tabs, status) use **Material Symbols Rounded**, filled when active, outlined when not.
 
-## Spacing, radius, elevation
+## Shape, depth, spacing
 
-- Spacing: 4px base (Tailwind default scale). Screen gutter 20px (`px-5`), gap between cards 12px (`space-y-3`), inside cards 16px (`p-4`).
-- Radius (replaced Tailwind scale): `rounded-sm` 4px (stamps, skeletons), `rounded` / `rounded-md` 6px (buttons, inputs, chips, wells), `rounded-lg` 8px (cards, slips, sheets), `rounded-full` only for avatars and round icon buttons.
-- Prefer lists between hairlines over stacks of cards. A card is for a thing the client holds (a slip, a report), not for every group.
-- Elevation: cards are flat with a 1px `--line` border. Only sticky bars and the bottom sheet over the map get a shadow (`--shadow-bar`).
-- Touch targets: 44px minimum, always.
+- Radius: 12 (small chips), 16–18 (inputs, buttons, tiles inside cards), 22–24 (cards, tiles), 28–30 (hero, tickets). Pills are full.
+- Depth: cards float on a soft two-layer shadow (`--lift-1`); hero, tickets and the dock use `--lift-2` or a coloured glow. Pressables have a hard bottom edge.
+- Gutter 18px, gap 12px between tiles, 30px between sections. Touch targets 44px minimum (most are 52–54).
 
 ## Motion
 
-- One easing for everything: `cubic-bezier(0.2, 0, 0, 1)` (settled, no overshoot).
-- Durations: 120ms for press feedback, 200ms for state changes, 320ms for things entering the screen.
-- Press feedback is a background change, not a scale bounce.
-- The only looping animation is the live halo on the current step of the fil. The stamp lands once. Everything else is still.
-- `prefers-reduced-motion` turns all of it off.
+- Two curves: `--spring` `cubic-bezier(.34,1.4,.5,1)` for things that land (tiles, ticks, slots, key, pills) and `--glide` `cubic-bezier(.22,1,.36,1)` for things that move (car, lanes, sheets).
+- Entrances stagger 60ms per item. Selection lifts 3px and pops a check. Presses push the button down onto its edge.
+- Looping motion is limited to things that are alive: the current step dot blinking, the car idling on its ticket, the live pill ping.
+- `prefers-reduced-motion` turns every animation and transition off.
 
 ## Voice and tone
 
@@ -122,13 +108,13 @@ A discreet concierge who has your keys. French, *vous*, short, calm, specific. S
 - Specific over generic: « Youssef est sur le Bd Zerktouni, arrivée au centre vers 15:56 » not « Mission en cours ».
 - Reassure with facts, not adjectives: « Assuré AXA jusqu'à ce que les clés vous reviennent » not « Sécurité maximale ».
 - Buttons say what happens next: « Envoyer la demande sur WhatsApp », « J'ai bien récupéré ma voiture ». Never « Valider », « Soumettre », « OK ».
-- No exclamation marks except in the completion state. No emoji.
+- No emoji. Exclamation marks only in completion moments.
 
 ## Edge states
 
 Every screen designs these with the same care as the main state:
 
-- **Empty** (`.empty`): one line that says why it is empty, one that says what to do, one button. Missions: « Aucune voiture en route. Choisissez une mission, on passe la prendre. » (Preview with `missions.html?vide=1`.)
+- **Empty** (`.empty`): one line that says why it is empty, one that says what to do, one button. Missions: « Votre voiture se repose. Choisissez une mission, on passe la prendre là où elle est garée. », with the drawn car asleep on its line (Preview with `missions.html?vide=1`.)
 - **Loading** (`.skeleton`): grey blocks in the exact shape of the content, with a slow shimmer. Never a spinner. Missions renders its card from saved booking data and shows the skeleton until it does.
 - **Error / offline** (`.banner-offline`, injected by `ux.js`): « Hors ligne. On garde la mission à jour, elle se rafraîchit dès le retour du réseau. »
 - **Completion** (`.done`): the one place the voice warms up. Restitution after confirming receipt: « C'est rendu. » with the key facts of the mission and a 5-point rating.
@@ -166,21 +152,23 @@ During the pilot, WhatsApp *is* the notification layer. One message per step, fi
 
 ## Forms
 
-Fields are `.field` > `.field-label` + `.input` + `.field-error`. Inputs are 48px tall with 16px text (stops iOS zoom), a 1px `--line` border and an accent focus ring. Choices with fewer than four options are `.chip` buttons, not selects. Errors appear under the field only after the client tries to send, in `--danger`, worded as the question the driver would ask (« Où la voiture est-elle garée ? »), and clear as soon as the field is fixed.
+Three numbered cards: « Vous et votre voiture », « Où est-elle garée ? », « Quand ? ». Inputs are 54px, 16px text (no iOS zoom), sand fill that turns white with a Majorelle ring on focus. City is a two-way segmented control; the day is a strip of the next eight days (default tomorrow); the slot is three tiles with drawn sunrise, sun and sunset. Errors appear only after sending, in `--danger`, worded as the driver's question, with a short shake, and clear as soon as the field is fixed.
 
 ## Pilot mode (current)
 
 The pilot is WhatsApp-first with no backend:
 
 - `mission.html` is the booking form. Sending builds one complete WhatsApp message to Amzil and stores the request and the client's details in `localStorage` on their phone.
-- `missions.html` shows each request as a pickup slip stamped « Envoyée », the next WhatsApp message Amzil will send, and « Relancer » / « Annuler » (both through WhatsApp).
+- `missions.html` shows each request as a mission ticket with the car parked at « Envoyée », the next WhatsApp message Amzil will send, and « Relancer » / « Annuler » (both through WhatsApp).
 - `suivi.html`, `etat-des-lieux.html` and `restitution.html` are design references with demo data. Nothing in the pilot links to them. They come back once missions can be updated from Amzil's side.
 - Contact numbers live only in `CONFIG` at the top of `ux.js`. Links use `data-contact="tel"` or `data-contact="wa"`.
 
 ## Files
 
-- `theme.js` — the Tailwind config (locked scales). Loaded right after the Tailwind CDN script on every page.
-- `amzil.css` — tokens as CSS variables plus the shared components (`.wordmark`, `.ledger`, `.slip`, `.stamp`, `.wa-msg`, `.plate-xl`, `.card`, `.btn`, `.tabbar`, `.fil`, `.skeleton`, `.empty`, `.toast`…).
-- `ux.js` — toast, booking storage, offline banner.
+- `majorelle.css` — the design layer for the client screens (tokens, hero, tiles, dock, form, handover, ticket, Compte).
+- `art.js` — the drawn car, service icons, slot glyphs and key tag (`AmzilArt`, or `data-art` attributes).
+- `amzil.css` — shared base (toast, offline banner) and the components the demo screens still use; its tokens follow this palette.
+- `theme.js` — Tailwind config for the demo screens only (`suivi`, `etat-des-lieux`, `restitution`).
+- `ux.js` — contact config, storage, labels, service-to-icon map, toast, offline banner.
 
-Do not add page-level `<style>` blocks that introduce new colors, fonts or radii. If a page needs a new component, add it to `amzil.css` and document it here.
+Do not add page-level `<style>` blocks that introduce new colours, fonts or radii. If a page needs a new component, add it to `majorelle.css` and document it here.

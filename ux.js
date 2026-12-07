@@ -80,6 +80,16 @@
   };
   function labelFor(service) { return LABELS[service] || service; }
 
+  var ICONS = {
+    'Visite Technique VIP': 'visite',
+    'Remplacement Batterie': 'battery',
+    'Plaquettes de frein': 'brakes',
+    "Balais d'essuie-glaces": 'wipers',
+    'Vitrage & Pare-brise': 'glass',
+    'Veille Vignette & Échéances': 'reminders'
+  };
+  function iconFor(service) { return ICONS[service] || 'visite'; }
+
   var SLOTS = {
     matin: 'matin (8h–12h)',
     aprem: 'après-midi (12h–16h)',
@@ -122,7 +132,7 @@
     banner.className = 'banner-offline';
     banner.setAttribute('role', 'alert');
     banner.innerHTML =
-      '<span class="material-symbols-outlined" aria-hidden="true">cloud_off</span>' +
+      '<span class="material-symbols-outlined ms" aria-hidden="true">cloud_off</span>' +
       '<span>Hors ligne. Votre demande partira dès le retour du réseau, rien n\'est perdu.</span>';
     document.body.appendChild(banner);
     function sync() { banner.classList.toggle('is-on', navigator.onLine === false); }
@@ -150,6 +160,7 @@
     addRequest: addRequest,
     removeRequest: removeRequest,
     labelFor: labelFor,
+    iconFor: iconFor,
     formatDay: formatDay,
     formatSlot: formatSlot,
     waLink: waLink,
