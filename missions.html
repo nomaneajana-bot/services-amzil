@@ -1,118 +1,138 @@
 <!DOCTYPE html>
-<html class="h-full" lang="fr">
+<html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1220'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='%23E8DFD0' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<meta name="theme-color" content="#EDE6DA"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#F5F3EF"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
 <title>Missions • Services Amzil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="amzil.css" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
-      },
-      colors: {
-        ink: '#0B1220',
-        sand: '#E8DFD0',
-        brass: '#C4A574',
-        sheet: '#EDE6DA',
-        sheetLine: '#D9CFBE',
-      }
-    }
-  }
-};
-</script>
-<style>
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; background: #EDE6DA; }
-  .safe-top { padding-top: max(12px, env(safe-area-inset-top, 12px)); }
-  .safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
-  a, button { scroll-margin-top: 4.75rem; scroll-margin-bottom: 7.5rem; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #34D399; outline-offset: 2px; }
-  .tab-link { min-height: 44px; min-width: 64px; justify-content: center; -webkit-user-select: none; user-select: none; }
-  .tab-link:active { opacity: 0.7; }
-  .hub-card {
-    border: 1px solid rgba(11,18,32,0.1);
-    background: rgba(247,244,239,0.75);
-  }
-</style>
+<script src="theme.js"></script>
 <script src="ux.js" defer></script>
 </head>
-<body class="min-h-screen bg-sheet font-sans text-ink">
-<header class="sticky top-0 z-30 border-b border-ink/10 bg-[#EDE6DA]/92 backdrop-blur-md">
-  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-3 pt-3">
-    <div class="flex items-center gap-2.5">
-      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-bold tracking-tight text-sand">SA</div>
-      <div>
-        <h1 class="text-[15px] font-semibold leading-none tracking-tight text-ink">Missions</h1>
-        <p class="mt-0.5 text-[11px] font-medium tracking-tight text-ink/45">Casablanca &amp; Rabat</p>
-      </div>
+<body class="min-h-screen">
+
+<header class="app-header">
+  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-3">
+    <div>
+      <h1 class="text-title font-semibold">Missions</h1>
+      <p class="text-caption text-ink-3">Casablanca &amp; Rabat</p>
     </div>
-    <a class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-ink/[0.04] text-ink/70 active:bg-ink/[0.08] active:scale-95 transition" href="tel:+212522000000" aria-label="Support conciergerie">
-      <span class="material-symbols-outlined text-[18px]">call</span>
+    <a class="icon-btn" href="tel:+212522000000" aria-label="Appeler la conciergerie">
+      <span class="material-symbols-outlined" aria-hidden="true">call</span>
     </a>
   </div>
 </header>
 
-<main class="mx-auto max-w-lg space-y-3 px-5 pb-28 pt-5">
-  <a class="hub-card block rounded-2xl p-4 active:scale-[0.995] transition" href="suivi.html" aria-label="Suivre la mission AMZ-4821">
-    <div class="flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        <p class="text-[12px] font-semibold tracking-tight text-brass">#AMZ-4821</p>
-        <p class="mt-1 text-[16px] font-semibold tracking-tight text-ink">Visite Technique VIP</p>
-        <p class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-emerald-700">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-          Convoyage en cours
-        </p>
-        <p class="mt-1 text-[12px] text-ink/45">Dacia Duster · ETA 15:56</p>
-      </div>
-      <div class="flex items-center gap-1 text-ink/35">
-        <span class="text-[15px] font-bold tracking-tight text-ink">15:56</span>
-        <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+<main class="mx-auto max-w-lg px-5 pb-28 pt-5">
+  <section aria-labelledby="nowTitle">
+    <h2 id="nowTitle" class="label mb-3">En cours</h2>
+
+    <!-- Loading state: same shape as the mission card -->
+    <div id="currentSkeleton" class="card p-4" aria-hidden="true">
+      <div class="skeleton h-3 w-20"></div>
+      <div class="skeleton mt-3 h-5 w-48"></div>
+      <div class="skeleton mt-4 h-1 w-full"></div>
+      <div class="skeleton mt-4 h-4 w-56"></div>
+    </div>
+
+    <!-- Filled state -->
+    <div id="currentMission" class="is-hidden space-y-3">
+      <a class="card row-link enter block p-4" href="suivi.html" aria-label="Suivre la mission AMZ-4821">
+        <div class="flex items-center justify-between gap-3">
+          <span class="tnum text-caption font-semibold text-ink-3">#AMZ-4821</span>
+          <span class="status status-live"><span class="dot" aria-hidden="true"></span>En direct</span>
+        </div>
+        <p class="mt-2 text-head font-semibold" id="missionName">Visite technique</p>
+        <span class="mini-rail" aria-hidden="true"><span class="is-done"></span><span class="is-now"></span><span></span><span></span></span>
+        <div class="mt-3 flex items-end justify-between gap-3">
+          <p class="text-small text-ink-2">Youssef est sur le Bd Zerktouni.<br/>Arrivée au centre vers <span class="tnum font-semibold text-ink">15:56</span>.</p>
+          <span class="material-symbols-outlined text-ink-3" aria-hidden="true">chevron_right</span>
+        </div>
+      </a>
+
+      <div class="card divide overflow-hidden">
+        <a class="row-link flex min-h-14 items-center justify-between gap-3 px-4 py-3" href="etat-des-lieux.html">
+          <span>
+            <span class="block text-body font-medium">État des lieux de départ</span>
+            <span class="mt-0.5 block text-caption text-ink-3">18 points · 8 photos · 15:32</span>
+          </span>
+          <span class="status status-ok">Reçu</span>
+        </a>
+        <a class="row-link flex min-h-14 items-center justify-between gap-3 px-4 py-3" href="restitution.html">
+          <span>
+            <span class="block text-body font-medium">Restitution</span>
+            <span class="mt-0.5 block text-caption text-ink-3">Prévue aujourd'hui vers 17:15</span>
+          </span>
+          <span class="material-symbols-outlined text-ink-3" aria-hidden="true">chevron_right</span>
+        </a>
       </div>
     </div>
-  </a>
 
-  <div class="hub-card overflow-hidden rounded-2xl">
-    <a class="flex min-h-[56px] items-center justify-between gap-3 border-b border-ink/10 px-3.5 py-3.5 active:bg-ink/[0.04]" href="etat-des-lieux.html">
-      <span>
-        <span class="block text-[14px] font-medium text-ink">État des lieux de départ</span>
-        <span class="mt-0.5 block text-[12px] text-ink/40">24 Octobre · 15:32</span>
-      </span>
-      <span class="material-symbols-outlined text-[20px] text-ink/25">chevron_right</span>
-    </a>
-    <a class="flex min-h-[56px] items-center justify-between gap-3 px-3.5 py-3.5 active:bg-ink/[0.04]" href="restitution.html">
-      <span>
-        <span class="block text-[14px] font-medium text-ink">Restitution</span>
-        <span class="mt-0.5 block text-[12px] text-ink/40">Aujourd'hui · 17:15</span>
-      </span>
-      <span class="material-symbols-outlined text-[20px] text-ink/25">chevron_right</span>
-    </a>
-  </div>
+    <!-- Empty state (preview: missions.html?vide=1) -->
+    <div id="emptyMission" class="card empty is-hidden">
+      <div class="empty-mark"><span class="material-symbols-outlined" aria-hidden="true">garage</span></div>
+      <p class="text-head font-semibold">Aucune voiture en route</p>
+      <p class="mx-auto mt-1 max-w-xs text-small text-ink-2">Choisissez une mission, on passe la prendre là où elle est garée.</p>
+      <a class="btn btn-primary mt-5" href="index.html">Choisir une mission</a>
+    </div>
+  </section>
+
+  <section class="mt-8" aria-labelledby="dueTitle">
+    <h2 id="dueTitle" class="label mb-3">Prochaines échéances</h2>
+    <div class="card divide overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 py-3.5">
+        <span>
+          <span class="block text-body font-medium">Vignette 2027</span>
+          <span class="mt-0.5 block text-caption text-ink-3">À régler avant le 31 janvier</span>
+        </span>
+        <span class="status status-warn tnum" id="vignetteDays">55 jours</span>
+      </div>
+      <div class="flex items-center justify-between gap-3 px-4 py-3.5">
+        <span>
+          <span class="block text-body font-medium">Visite technique</span>
+          <span class="mt-0.5 block text-caption text-ink-3">Valable jusqu'au 24 octobre 2027</span>
+        </span>
+        <span class="status status-neutral">À jour</span>
+      </div>
+    </div>
+    <p class="mt-2 px-1 text-caption text-ink-3">On vous écrit sur WhatsApp 30 jours avant chaque échéance.</p>
+  </section>
 </main>
 
-<nav class="fixed bottom-0 inset-x-0 z-40 border-t border-white/10 safe-bottom" style="background:linear-gradient(180deg,rgba(18,26,43,.97),rgba(11,18,32,.98))" aria-label="Navigation">
-  <div class="mx-auto grid min-h-14 max-w-lg grid-cols-3 items-center px-4 text-center">
-    <a class="tab-link flex flex-col items-center text-sand/40" href="index.html" aria-label="Services">
-      <span class="material-symbols-outlined text-[22px]">directions_car</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Services</span>
-    </a>
-    <a class="tab-link flex flex-col items-center font-semibold text-sand" href="missions.html" aria-current="page" aria-label="Missions">
-      <span class="material-symbols-outlined text-[22px]">description</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Missions</span>
-    </a>
-    <a class="tab-link flex flex-col items-center text-sand/40" href="compte.html" aria-label="Compte">
-      <span class="material-symbols-outlined text-[22px]">account_circle</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Compte</span>
-    </a>
-  </div>
-</nav>
+<div class="dock">
+  <nav class="tabbar safe-bottom" aria-label="Navigation">
+    <div class="mx-auto grid max-w-lg grid-cols-3 px-4">
+      <a class="tab" href="index.html"><span class="material-symbols-outlined" aria-hidden="true">directions_car</span>Services</a>
+      <a class="tab" href="missions.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">route</span>Missions</a>
+      <a class="tab" href="compte.html"><span class="material-symbols-outlined" aria-hidden="true">person</span>Compte</a>
+    </div>
+  </nav>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var params = new URLSearchParams(window.location.search);
+  var empty = params.has('vide');
+
+  // Vignette countdown, computed from today.
+  var due = new Date(new Date().getFullYear() + (new Date().getMonth() > 0 ? 1 : 0), 0, 31);
+  var days = Math.max(0, Math.ceil((due - new Date()) / 86400000));
+  document.getElementById('vignetteDays').textContent = days + (days > 1 ? ' jours' : ' jour');
+  document.getElementById('vignetteDays').previousElementSibling.querySelector('.text-body').textContent = 'Vignette ' + due.getFullYear();
+
+  document.getElementById('currentSkeleton').classList.add('is-hidden');
+  if (empty) {
+    document.getElementById('emptyMission').classList.remove('is-hidden');
+    return;
+  }
+  document.getElementById('currentMission').classList.remove('is-hidden');
+});
+</script>
 </body>
 </html>

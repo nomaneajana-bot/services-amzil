@@ -1,256 +1,190 @@
 <!DOCTYPE html>
-<html class="h-full" lang="fr">
+<html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<meta name="theme-color" content="#0c121e"/>
-<title>Convoyage • Services Amzil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#ECE8E1"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
+<title>Suivi • Services Amzil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="amzil.css" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
-      }
-    }
-  }
-};
-</script>
-<style>
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
-  .safe-top { padding-top: max(12px, env(safe-area-inset-top, 12px)); }
-  .safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
-  a, button { scroll-margin-top: 4.75rem; scroll-margin-bottom: 7.5rem; }
-  .ms-fill { font-variation-settings: 'FILL' 1, 'wght' 500; }
-  bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-height: 1; }
-  .map-label { font-family: Inter, system-ui, sans-serif; }
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid #2563EB;
-    outline-offset: 2px;
-  }
-  .tab-link {
-    min-height: 44px;
-    min-width: 64px;
-    justify-content: center;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  .tab-link:active { opacity: 0.7; }
-  #puck.is-recenter > circle:nth-of-type(3) {
-    stroke: #93c5fd;
-    stroke-width: 4;
-  }
-  #recenter.is-busy {
-    background: #eff6ff;
-    color: #2563EB;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
-  }
-</style>
+<script src="theme.js"></script>
 <script src="ux.js" defer></script>
 </head>
-<body class="min-h-screen bg-[#F4F4F6] font-sans text-slate-900">
+<body class="min-h-screen">
 <div class="mx-auto max-w-lg">
-  <div class="relative h-[46vh] min-h-[280px] overflow-hidden bg-[#0c121e]">
-    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan de Casablanca, Anfa et Maârif">
+  <div class="relative h-[42vh] min-h-[280px] overflow-hidden" style="background:#ECE8E1">
+    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan de Casablanca entre Anfa et Maârif, avec le trajet de Youssef vers le centre DEKRA">
       <defs>
         <pattern id="blocks" width="18" height="18" patternUnits="userSpaceOnUse">
-          <rect width="18" height="18" fill="#121a28"/>
-          <rect x="1.2" y="1.2" width="15.4" height="15.4" rx="1.2" fill="#182232"/>
-          <rect x="3.2" y="3.4" width="1.5" height="1.5" fill="#31435f"/>
-          <rect x="8.4" y="4.2" width="1.5" height="1.5" fill="#3a4e6c" opacity="0.85"/>
-          <rect x="12.2" y="9" width="1.5" height="1.5" fill="#2c3e58" opacity="0.7"/>
-          <rect x="5" y="11" width="1.5" height="1.5" fill="#3a4e6c" opacity="0.55"/>
+          <rect width="18" height="18" fill="#ECE8E1"/>
+          <rect x="1.5" y="1.5" width="15" height="15" rx="2" fill="#E3DED5"/>
         </pattern>
       </defs>
-      <rect width="360" height="480" fill="#0c121e"/>
       <rect width="360" height="480" fill="url(#blocks)"/>
-      <g fill="#0c121e">
-        <rect x="0" y="46" width="360" height="7"/>
-        <rect x="0" y="96" width="360" height="7"/>
-        <rect x="0" y="228" width="360" height="7"/>
-        <rect x="0" y="268" width="360" height="7"/>
-        <rect x="0" y="392" width="360" height="7"/>
-        <rect x="0" y="438" width="360" height="7"/>
-        <rect x="28" y="0" width="7" height="480"/>
-        <rect x="148" y="0" width="7" height="480"/>
-        <rect x="188" y="0" width="7" height="480"/>
-        <rect x="318" y="0" width="7" height="480"/>
+      <g fill="#F7F5F1">
+        <rect x="0" y="46" width="360" height="6"/>
+        <rect x="0" y="96" width="360" height="6"/>
+        <rect x="0" y="228" width="360" height="6"/>
+        <rect x="0" y="268" width="360" height="6"/>
+        <rect x="0" y="392" width="360" height="6"/>
+        <rect x="0" y="438" width="360" height="6"/>
+        <rect x="28" y="0" width="6" height="480"/>
+        <rect x="148" y="0" width="6" height="480"/>
+        <rect x="188" y="0" width="6" height="480"/>
+        <rect x="318" y="0" width="6" height="480"/>
       </g>
-      <g fill="#1a2436">
-        <rect x="68" y="0" width="34" height="480"/>
-        <rect x="0" y="150" width="360" height="30"/>
-        <rect x="0" y="298" width="360" height="28"/>
+      <g fill="#FFFFFF" stroke="#DAD4C9" stroke-width="1">
+        <rect x="68" y="-1" width="34" height="482"/>
+        <rect x="-1" y="150" width="362" height="30"/>
+        <rect x="-1" y="298" width="362" height="28"/>
         <rect x="214" y="164" width="24" height="150"/>
       </g>
-      <g stroke="#31425c" stroke-width="1" stroke-dasharray="7 9" fill="none" opacity="0.85">
-        <line x1="0" y1="165" x2="360" y2="165"/>
-        <line x1="85" y1="0" x2="85" y2="480"/>
-        <line x1="0" y1="312" x2="360" y2="312"/>
+      <rect x="112" y="14" width="168" height="122" rx="16" fill="#DCE2D6"/>
+      <text x="196" y="80" text-anchor="middle" fill="#6E737C" font-size="9" font-weight="600" letter-spacing="1.4" font-family="Plus Jakarta Sans, system-ui, sans-serif">PARC DE LA LIGUE ARABE</text>
+      <g font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="600">
+        <text x="18" y="252" fill="#8A8E95" font-size="9" letter-spacing="2">ANFA</text>
+        <text x="122" y="214" fill="#8A8E95" font-size="9" letter-spacing="2">MAÂRIF</text>
+        <text x="104" y="178" fill="#5A5F69" font-size="8" letter-spacing="1.2">BD ZERKTOUNI</text>
+        <text x="14" y="315" fill="#5A5F69" font-size="8" letter-spacing="1.2">BD GHANDI</text>
+        <text transform="translate(88 92) rotate(-90)" text-anchor="middle" fill="#5A5F69" font-size="8" letter-spacing="1.2">BD D'ANFA</text>
       </g>
-      <g>
-        <rect x="112" y="14" width="168" height="122" rx="16" fill="#14362e"/>
-        <rect x="132" y="36" width="78" height="48" rx="10" fill="#1b4a3c"/>
-        <path d="M128 108 C 160 96, 190 118, 230 104" fill="none" stroke="#1f5a48" stroke-width="3" stroke-linecap="round"/>
-        <text class="map-label" x="196" y="78" text-anchor="middle" fill="#8fad9f" font-size="9" font-weight="600" letter-spacing="1.4">PARC LIGUE ARABE</text>
-      </g>
-      <text class="map-label" x="18" y="250" fill="#66758c" font-size="9" font-weight="600" letter-spacing="2">ANFA</text>
-      <text class="map-label" x="128" y="214" fill="#66758c" font-size="9" font-weight="600" letter-spacing="2">MAÂRIF</text>
-      <text class="map-label" x="112" y="161" fill="#c5d2e4" font-size="8" font-weight="700" letter-spacing="1.3">BD ZERKTOUNI</text>
-      <text class="map-label" x="16" y="316" fill="#c5d2e4" font-size="8" font-weight="700" letter-spacing="1.3">BD GHANDI</text>
-      <text class="map-label" transform="translate(85 92) rotate(-90)" text-anchor="middle" fill="#c5d2e4" font-size="8" font-weight="700" letter-spacing="1.3">BD D'ANFA</text>
-      <polyline points="85,165 226,165 226,312 300,312" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
-      <polyline points="85,165 226,165 226,312 300,312" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Route: travelled part solid accent, remaining part dashed -->
+      <polyline points="85,165 226,165 226,246" fill="none" stroke="#7D5F26" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
+      <polyline points="85,165 226,165 226,246" fill="none" stroke="#7D5F26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="226,246 226,312 300,312" fill="none" stroke="#7D5F26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
       <g transform="translate(85,165)">
-        <circle r="7" fill="#0c121e"/>
-        <circle r="5.2" fill="#ffffff"/>
-        <circle r="2.4" fill="#2563EB"/>
+        <circle r="7" fill="#FFFFFF" stroke="#14171D" stroke-width="2"/>
       </g>
-      <g transform="translate(292,286)">
-        <rect x="-48" y="-12" width="96" height="16" rx="8" fill="#0c121e" stroke="#2563EB" stroke-width="0.8"/>
-        <text class="map-label" y="0" text-anchor="middle" fill="#e7f0ff" font-size="8" font-weight="700" letter-spacing="0.7">DEKRA GHANDI</text>
-      </g>
-      <g transform="translate(292,300)">
-        <path d="M8 2c-6.2 0-11 4.7-11 10.6C-3 19.2 8 32 8 32s11-12.8 11-19.4C19 6.7 14.2 2 8 2z" fill="#2563EB"/>
-        <circle cx="8" cy="12.2" r="3.6" fill="#ffffff"/>
+      <g transform="translate(300,312)">
+        <circle r="9" fill="#14171D"/>
+        <path d="M-3.5 0 L-1 2.6 L3.8 -2.4" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(-6,-26)">
+          <rect x="-50" y="-11" width="100" height="18" rx="9" fill="#FFFFFF" stroke="#DAD4C9"/>
+          <text y="2" text-anchor="middle" fill="#14171D" font-size="8" font-weight="700" letter-spacing="0.6" font-family="Plus Jakarta Sans, system-ui, sans-serif">DEKRA MAÂRIF</text>
+        </g>
       </g>
       <g id="puck" transform="translate(226,246)">
-        <circle r="8" fill="#2563EB" opacity="0.4">
-          <animate attributeName="r" values="8;26" dur="2.6s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.45;0" dur="2.6s" repeatCount="indefinite"/>
+        <circle r="10" fill="#7D5F26" opacity="0.35">
+          <animate attributeName="r" values="10;26" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.2 0 0 1"/>
+          <animate attributeName="opacity" values="0.35;0" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.2 0 0 1"/>
         </circle>
-        <circle r="8" fill="#2563EB" opacity="0.28">
-          <animate attributeName="r" values="8;22" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.35;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
-        </circle>
-        <circle r="10" fill="#2563EB" stroke="#ffffff" stroke-width="2"/>
-        <rect x="-5" y="-3.2" width="10" height="6.4" rx="1.6" fill="#ffffff"/>
+        <circle r="11" fill="#7D5F26" stroke="#FFFFFF" stroke-width="2.5"/>
+        <rect x="-5" y="-3.2" width="10" height="6.4" rx="1.6" fill="#FFFFFF"/>
       </g>
     </svg>
 
-    <div class="safe-top absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-3 pt-2">
-      <a class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur active:bg-black/70 active:scale-95 transition" href="missions.html" aria-label="Retour aux missions">
-        <span class="material-symbols-outlined text-[22px]">chevron_left</span>
+    <div class="safe-top absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-3">
+      <a class="icon-btn" href="missions.html" aria-label="Retour aux missions">
+        <span class="material-symbols-outlined ms-22" aria-hidden="true">chevron_left</span>
       </a>
       <div class="flex flex-1 justify-center">
-        <p class="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          #AMZ-4821 • Convoyage en direct
-        </p>
+        <span class="status status-live tnum" style="background:var(--surface);border:1px solid var(--line)"><span class="dot" aria-hidden="true"></span>#AMZ-4821 · En direct</span>
       </div>
-      <a class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur active:bg-black/70 active:scale-95 transition" href="https://wa.me/212600000000" aria-label="Assistance WhatsApp" rel="noopener noreferrer" target="_blank">
-        <span class="material-symbols-outlined text-[18px]">headset_mic</span>
+      <a class="icon-btn" href="https://wa.me/212600000000" aria-label="Écrire à l'assistance sur WhatsApp" rel="noopener noreferrer" target="_blank">
+        <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
       </a>
     </div>
 
-    <div class="absolute inset-x-3 bottom-7 z-20 flex items-center gap-2">
-      <p class="min-w-0 flex-1 truncate rounded-full bg-black/60 px-3 py-2.5 text-[12px] font-medium text-white backdrop-blur">En route vers le centre • Arrivée 15:56</p>
-      <button id="recenter" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-slate-900 shadow-lg active:scale-95 transition" type="button" aria-label="Recentrer sur Youssef">
-        <span class="material-symbols-outlined text-[22px]">my_location</span>
+    <div class="absolute inset-x-3 bottom-7 z-20 flex justify-end">
+      <button id="recenter" class="icon-btn h-12 w-12" type="button" aria-label="Recentrer sur Youssef">
+        <span class="material-symbols-outlined ms-22" aria-hidden="true">my_location</span>
       </button>
     </div>
   </div>
 
-  <section class="relative z-10 -mt-4 rounded-t-3xl bg-white px-5 pb-40 pt-3 shadow-[0_-10px_30px_rgba(0,0,0,0.18)]">
-    <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-200"></div>
-    <div class="flex items-center gap-3">
-      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-[13px] font-semibold text-white">YE</div>
+  <section class="relative z-10 -mt-4 rounded-t-lg bg-surface px-5 pb-28 pt-3" style="box-shadow: var(--shadow-bar)">
+    <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-line" aria-hidden="true"></div>
+
+    <p class="label">Arrivée au centre</p>
+    <p class="mt-1 flex items-baseline gap-2">
+      <span class="tnum text-display font-semibold">15:56</span>
+      <span class="text-small text-ink-2">dans <span id="etaMin" class="tnum">14</span> min</span>
+    </p>
+    <p class="mt-1 text-small text-ink-2">Youssef roule sur le Bd Zerktouni avec votre Duster.</p>
+
+    <div class="mt-5 flex items-center gap-3">
+      <span class="avatar">YE</span>
       <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-1.5">
-          <p class="text-[16px] font-semibold tracking-tight text-slate-950">Youssef E.</p>
-          <span class="material-symbols-outlined ms-fill text-[15px] text-amber-500">star</span>
-          <span class="text-[13px] font-semibold text-slate-800">4.9</span>
-        </div>
-        <p class="text-[12px] text-slate-500">Chauffeur concierge référent</p>
+        <p class="flex items-center gap-1.5 text-body font-semibold">Youssef E.
+          <span class="tnum flex items-center gap-0.5 text-caption font-semibold text-ink-2"><span class="material-symbols-outlined ms-fill text-ink-3" style="font-size:14px" aria-hidden="true">star</span>4,9</span>
+        </p>
+        <p class="text-caption text-ink-2">Votre chauffeur</p>
       </div>
-      <a class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4F4F6] text-slate-800 active:bg-slate-200 active:scale-95 transition" href="tel:+212600123456" aria-label="Appeler Youssef">
-        <span class="material-symbols-outlined text-[18px]">call</span>
+      <a class="icon-btn" href="tel:+212600123456" aria-label="Appeler Youssef">
+        <span class="material-symbols-outlined" aria-hidden="true">call</span>
       </a>
-      <a class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4F4F6] text-slate-800 active:bg-slate-200 active:scale-95 transition" href="https://wa.me/212600123456" aria-label="WhatsApp Youssef" rel="noopener noreferrer" target="_blank">
-        <span class="material-symbols-outlined text-[18px]">chat</span>
+      <a class="icon-btn" href="https://wa.me/212600123456" aria-label="Écrire à Youssef sur WhatsApp" rel="noopener noreferrer" target="_blank">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
       </a>
     </div>
 
     <div class="mt-3 flex flex-wrap gap-2">
-      <span dir="ltr" class="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[12px] font-medium text-slate-800"><span>Dacia Duster • 67290</span><span class="text-slate-300">|</span><bdi>أ</bdi><span class="text-slate-300">|</span><span>6</span></span>
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-[12px] font-medium text-emerald-700">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-        Assurance AXA active
-      </span>
+      <span dir="ltr" class="plate"><span>67290</span><span class="sep">|</span><bdi>أ</bdi><span class="sep">|</span><span>6</span></span>
+      <span class="status status-ok"><span class="material-symbols-outlined ms-fill" style="font-size:14px" aria-hidden="true">shield</span>Assurée AXA pendant la mission</span>
     </div>
 
-    <ol class="relative mt-5 space-y-4 border-l border-slate-200 pl-5">
-      <li class="relative">
-        <span class="absolute -left-[26px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 ring-4 ring-white">
-          <span class="material-symbols-outlined text-[12px] text-white">check</span>
-        </span>
-        <p class="text-[12px] font-semibold tabular-nums text-slate-400">15:30</p>
-        <p class="text-[14px] font-semibold text-slate-900">Prise en charge au bureau</p>
-        <p class="text-[12px] text-slate-500">état des lieux validé, 8 photos</p>
-      </li>
-      <li class="relative">
-        <span class="absolute -left-[26px] top-1 h-4 w-4 rounded-full bg-[#2563EB] ring-4 ring-white"></span>
-        <div class="flex items-center gap-2">
-          <p class="text-[12px] font-semibold tabular-nums text-[#2563EB]">15:42</p>
-          <span class="rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-white">LIVE</span>
+    <div class="mt-7 flex items-baseline justify-between">
+      <h2 class="text-head font-semibold">Le fil de mission</h2>
+      <span class="tnum text-caption text-ink-3">Mis à jour à 15:42</span>
+    </div>
+    <ol class="fil mt-4" aria-label="Étapes de la mission">
+      <li class="fil-step is-done">
+        <span class="fil-time">15:30</span>
+        <span class="fil-node"><span class="fil-dot"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></span>
+        <div>
+          <p class="fil-title">Prise en charge au bureau</p>
+          <p class="fil-meta">État des lieux envoyé, 8 photos. <a class="link" href="etat-des-lieux.html">Voir</a></p>
         </div>
-        <p class="text-[14px] font-semibold text-slate-950">Convoyage en cours</p>
-        <p class="text-[12px] text-slate-600">Trajet GPS sécurisé via Bd Zerktouni</p>
       </li>
-      <li class="relative">
-        <span class="absolute -left-[26px] top-1 h-4 w-4 rounded-full border-2 border-slate-300 bg-white ring-4 ring-white"></span>
-        <p class="text-[14px] font-semibold text-slate-700">Contrôle technique agréé</p>
-        <p class="text-[12px] text-slate-400">Passage Dekra Maârif (Ligne 2) · à venir</p>
+      <li class="fil-step is-now" aria-current="step">
+        <span class="fil-time">15:42</span>
+        <span class="fil-node"><span class="fil-dot"></span></span>
+        <div>
+          <p class="fil-title flex items-center gap-2">Convoyage vers le centre <span class="status status-live">En direct</span></p>
+          <p class="fil-meta">Trajet GPS suivi par la conciergerie, via le Bd Zerktouni</p>
+        </div>
       </li>
-      <li class="relative">
-        <span class="absolute -left-[26px] top-1 h-4 w-4 rounded-full border-2 border-slate-300 bg-white ring-4 ring-white"></span>
-        <p class="text-[14px] font-semibold text-slate-700">Restitution des clés et vignette</p>
-        <p class="text-[12px] text-slate-400">Retour au bureau avec PV officiel · à venir</p>
+      <li class="fil-step is-next">
+        <span class="fil-time">~16:00</span>
+        <span class="fil-node"><span class="fil-dot"></span></span>
+        <div>
+          <p class="fil-title">Contrôle technique</p>
+          <p class="fil-meta">DEKRA Maârif, ligne 2</p>
+        </div>
+      </li>
+      <li class="fil-step is-next">
+        <span class="fil-time">~17:15</span>
+        <span class="fil-node"><span class="fil-dot"></span></span>
+        <div>
+          <p class="fil-title">Retour des clés et de la vignette</p>
+          <p class="fil-meta">Au bureau, avec le PV officiel</p>
+        </div>
       </li>
     </ol>
 
-    <a class="mt-5 flex h-12 items-center justify-center rounded-xl bg-slate-950 text-[14px] font-medium text-white active:scale-[0.98] transition" href="etat-des-lieux.html">Rapport d'état des lieux de départ</a>
+    <a class="btn btn-secondary btn-block mt-7" href="etat-des-lieux.html">Voir l'état des lieux de départ</a>
   </section>
 </div>
 
-<nav class="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md safe-bottom" aria-label="Navigation">
-  <div class="mx-auto grid min-h-14 max-w-lg grid-cols-3 items-center px-4 text-center">
-    <a class="tab-link flex flex-col items-center text-slate-400" href="index.html" aria-label="Services">
-      <span class="material-symbols-outlined text-[22px]">directions_car</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Services</span>
-    </a>
-    <a class="tab-link flex flex-col items-center font-semibold text-slate-950" href="missions.html" aria-current="page" aria-label="Missions">
-      <span class="material-symbols-outlined text-[22px]">description</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Missions</span>
-    </a>
-    <a class="tab-link flex flex-col items-center text-slate-400" href="compte.html" aria-label="Compte">
-      <span class="material-symbols-outlined text-[22px]">account_circle</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Compte</span>
-    </a>
-  </div>
-</nav>
-<p id="toast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 z-50 max-w-[20rem] -translate-x-1/2 rounded-2xl bg-slate-950 px-4 py-2.5 text-center text-[13px] font-medium leading-snug text-white shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200"></p>
+<div class="dock">
+  <nav class="tabbar safe-bottom" aria-label="Navigation">
+    <div class="mx-auto grid max-w-lg grid-cols-3 px-4">
+      <a class="tab" href="index.html"><span class="material-symbols-outlined" aria-hidden="true">directions_car</span>Services</a>
+      <a class="tab" href="missions.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">route</span>Missions</a>
+      <a class="tab" href="compte.html"><span class="material-symbols-outlined" aria-hidden="true">person</span>Compte</a>
+    </div>
+  </nav>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var btn = document.getElementById('recenter');
-  btn.addEventListener('click', function () {
-    var puck = document.getElementById('puck');
-    puck.classList.remove('is-recenter');
-    btn.classList.remove('is-busy');
-    void puck.offsetWidth;
-    puck.classList.add('is-recenter');
-    btn.classList.add('is-busy');
-    AmzilUX.showToast('Centré sur Youssef');
-    setTimeout(function () {
-      btn.classList.remove('is-busy');
-      puck.classList.remove('is-recenter');
-    }, 700);
+  document.getElementById('recenter').addEventListener('click', function () {
+    AmzilUX.showToast('Carte centrée sur Youssef');
   });
 });
 </script>

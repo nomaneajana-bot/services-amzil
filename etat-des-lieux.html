@@ -1,403 +1,342 @@
 <!DOCTYPE html>
-<html class="h-full" lang="fr">
+<html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<meta name="theme-color" content="#F4F4F6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#F5F3EF"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
 <title>État des lieux • Services Amzil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="amzil.css" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
-      }
-    }
-  }
-};
-</script>
-<style>
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
-  .safe-top { padding-top: max(12px, env(safe-area-inset-top, 12px)); }
-  .safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
-  a, button { scroll-margin-top: 4.75rem; scroll-margin-bottom: 7.5rem; }
-  .ms-fill { font-variation-settings: 'FILL' 1, 'wght' 500; }
-  bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-height: 1; }
-  .pills::-webkit-scrollbar { display: none; }
-  .pills { scrollbar-width: none; }
-  .pill { background: #fff; color: #334155; border: 1px solid rgb(0 0 0 / 0.08); }
-  .pill.is-on { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .is-hidden { display: none !important; }
-  .defect-card.is-hot { box-shadow: 0 0 0 2px #2563EB; background: #eff6ff; }
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid #2563EB;
-    outline-offset: 2px;
-  }
-  .tab-link {
-    min-height: 44px;
-    min-width: 64px;
-    justify-content: center;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  .tab-link:active { opacity: 0.7; }
-  .pill:active { transform: scale(0.97); }
-</style>
+<script src="theme.js"></script>
 <script src="ux.js" defer></script>
+<style>
+  /* Page-local states built only from shared tokens (see DESIGN.md). */
+  .defect-card { transition: background-color var(--t-state) var(--ease), box-shadow var(--t-state) var(--ease); }
+  .defect-card.is-hot { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
+  .marker { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 9999px; background: var(--warn); color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+</style>
 </head>
-<body class="min-h-screen bg-[#F4F4F6] font-sans text-slate-900">
-<header class="sticky top-0 z-30 border-b border-black/[0.08] bg-[#F4F4F6]/90 backdrop-blur-md">
-  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-3 pt-2">
-    <a class="inline-flex min-h-11 items-center gap-0.5 pr-2 text-[15px] font-medium text-slate-900 active:opacity-60" href="suivi.html" aria-label="Retour au suivi">
-      <span class="material-symbols-outlined -ml-1 text-[22px]">chevron_left</span>
-      Suivi
-    </a>
-    <a class="flex h-11 w-11 items-center justify-center rounded-full border border-black/[0.08] bg-white text-slate-700 active:bg-slate-100 active:scale-95 transition" href="tel:+212522000000" aria-label="Appeler la conciergerie">
-      <span class="material-symbols-outlined text-[18px]">call</span>
-    </a>
+<body class="min-h-screen">
+
+<header class="app-header">
+  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-2">
+    <a class="back-link" href="suivi.html"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>Suivi</a>
+    <button class="icon-btn" type="button" id="sharePdf" aria-label="Recevoir le dossier en PDF">
+      <span class="material-symbols-outlined" aria-hidden="true">ios_share</span>
+    </button>
   </div>
 </header>
 
-<main class="mx-auto max-w-lg space-y-3 px-5 pb-40 pt-4">
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
-    <div class="flex items-start justify-between gap-3">
-      <div>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">État des lieux certifié</p>
-        <h1 class="mt-1 text-[20px] font-semibold tracking-tight text-slate-950">Dossier technique de départ</h1>
-        <p class="mt-1 text-[13px] text-slate-500">24 Octobre à 15:32 • Casablanca (Anfa)</p>
-      </div>
-      <button class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F4F4F6] text-slate-800 active:bg-slate-200 active:scale-95 transition" type="button" id="sharePdf" aria-label="Exporter le dossier en PDF">
-        <span class="material-symbols-outlined text-[20px]">ios_share</span>
-      </button>
+<main class="mx-auto max-w-lg space-y-3 px-5 pb-28 pt-5">
+  <div class="px-1 pb-1">
+    <p class="label">État des lieux de départ</p>
+    <h1 class="mt-1 text-title font-semibold">Prêt à partir</h1>
+    <p class="tnum mt-1 text-small text-ink-2">24 octobre, 15:32 · Casablanca (Anfa)</p>
+  </div>
+
+  <section class="card flex items-center justify-between gap-4 p-4">
+    <p class="text-small text-ink-2">Mécanique et sécurité vérifiées. <span class="font-semibold text-ink">2 marques déjà présentes</span>, notées ci-dessous pour que personne ne vous les impute.</p>
+    <div class="shrink-0 text-right">
+      <p class="tnum text-title font-semibold text-ok">18/18</p>
+      <p class="text-caption text-ink-3">points</p>
     </div>
   </section>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
+  <section class="card p-4">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <h2 class="text-[16px] font-semibold tracking-tight text-slate-950">Dacia Duster Prestige</h2>
-        <p class="mt-0.5 text-[13px] text-slate-500">Modèle 2022 • Boîte EDC 115 ch</p>
+        <h2 class="text-head font-semibold">Dacia Duster Prestige</h2>
+        <p class="mt-0.5 text-caption text-ink-3">2022 · EDC 115 ch</p>
       </div>
-      <span dir="ltr" class="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[12px] font-bold tracking-wide text-slate-900"><span>67290</span><span class="font-normal text-slate-300">|</span><bdi>أ</bdi><span class="font-normal text-slate-300">|</span><span>6</span></span>
+      <span dir="ltr" class="plate"><span>67290</span><span class="sep">|</span><bdi>أ</bdi><span class="sep">|</span><span>6</span></span>
     </div>
-    <div class="mt-4 grid grid-cols-2 gap-3">
-      <div class="rounded-xl bg-[#F4F4F6] p-3">
-        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Kilométrage</p>
-        <p class="mt-1 text-[15px] font-semibold text-slate-950">64 210 km</p>
-        <p class="text-[11px] text-slate-500">Combiné validé</p>
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      <div class="well p-3">
+        <p class="label">Kilométrage</p>
+        <p class="tnum mt-1 text-head font-semibold">64 210 km</p>
       </div>
-      <div class="rounded-xl bg-[#F4F4F6] p-3">
-        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Carburant</p>
-        <p class="mt-1 text-[15px] font-semibold text-slate-950">3/4 Plein</p>
+      <div class="well p-3">
+        <p class="label">Carburant</p>
+        <p class="mt-1 text-head font-semibold">3/4</p>
         <div class="mt-2 flex gap-1" aria-hidden="true">
-          <span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
-          <span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
-          <span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
-          <span class="h-1.5 flex-1 rounded-full bg-slate-200"></span>
+          <span class="h-1 flex-1 rounded-full bg-ink"></span>
+          <span class="h-1 flex-1 rounded-full bg-ink"></span>
+          <span class="h-1 flex-1 rounded-full bg-ink"></span>
+          <span class="h-1 flex-1 rounded-full bg-line"></span>
         </div>
       </div>
-      <div class="rounded-xl bg-[#F4F4F6] p-3">
-        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Concierge</p>
-        <p class="mt-1 text-[14px] font-semibold text-slate-950">Y. El Amrani</p>
+      <div class="well p-3">
+        <p class="label">Chauffeur</p>
+        <p class="mt-1 text-body font-semibold">Y. El Amrani</p>
       </div>
-      <div class="rounded-xl bg-[#F4F4F6] p-3">
-        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Agrément</p>
-        <p class="mt-1 text-[14px] font-semibold text-emerald-700">Agréé AXA</p>
+      <div class="well p-3">
+        <p class="label">Assurance</p>
+        <p class="mt-1 text-body font-semibold">AXA Convoyage</p>
       </div>
     </div>
   </section>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
+  <section class="card p-4">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <p class="text-[15px] font-semibold text-slate-950">Conforme pour convoyage</p>
-        <p class="mt-1 text-[13px] leading-relaxed text-slate-600">Intégrité mécanique et sécuritaire validée. 2 remarques cosmétiques préexistantes consignées.</p>
+        <h2 class="text-head font-semibold">Marques déjà présentes</h2>
+        <p class="mt-0.5 text-caption text-ink-3">Touchez un repère pour le détail</p>
       </div>
-      <p class="shrink-0 text-right text-[13px] font-semibold text-emerald-700">18/18<br/>vérifiés</p>
-    </div>
-  </section>
-
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
-    <div class="flex items-start justify-between gap-3">
-      <div>
-        <h2 class="text-[15px] font-semibold text-slate-950">Schéma des anomalies notées</h2>
-        <p class="mt-0.5 text-[12px] text-slate-500">2 repères détectés avant départ</p>
-      </div>
-      <span class="shrink-0 rounded-full bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-800">2 défauts mineurs</span>
+      <span class="status status-warn">2 mineures</span>
     </div>
     <div class="relative mx-auto mt-2 h-64 w-44">
       <svg viewBox="0 0 160 250" class="h-full w-full" aria-hidden="true">
-        <rect x="46" y="28" width="68" height="196" rx="30" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
-        <rect x="56" y="70" width="48" height="92" rx="12" fill="#E8EDF3" stroke="#334155" stroke-width="1.5"/>
-        <rect x="58" y="42" width="44" height="24" rx="8" fill="#D5DCE6" stroke="#64748b" stroke-width="1"/>
-        <rect x="58" y="176" width="44" height="20" rx="6" fill="#D5DCE6" stroke="#64748b" stroke-width="1"/>
-        <rect x="30" y="48" width="16" height="34" rx="5" fill="#1e293b"/>
-        <rect x="114" y="48" width="16" height="34" rx="5" fill="#1e293b"/>
-        <rect x="30" y="168" width="16" height="34" rx="5" fill="#1e293b"/>
-        <rect x="114" y="168" width="16" height="34" rx="5" fill="#1e293b"/>
-        <text x="80" y="22" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Inter, system-ui, sans-serif" font-weight="600">AVANT</text>
+        <rect x="46" y="28" width="68" height="196" rx="30" fill="#FFFFFF" stroke="#5A5F69" stroke-width="1.6"/>
+        <rect x="56" y="70" width="48" height="92" rx="12" fill="#EFECE6" stroke="#5A5F69" stroke-width="1.2"/>
+        <rect x="58" y="42" width="44" height="24" rx="8" fill="#E4E0D9"/>
+        <rect x="58" y="176" width="44" height="20" rx="6" fill="#E4E0D9"/>
+        <rect x="30" y="48" width="16" height="34" rx="5" fill="#14171D"/>
+        <rect x="114" y="48" width="16" height="34" rx="5" fill="#14171D"/>
+        <rect x="30" y="168" width="16" height="34" rx="5" fill="#14171D"/>
+        <rect x="114" y="168" width="16" height="34" rx="5" fill="#14171D"/>
+        <text x="80" y="20" text-anchor="middle" fill="#6E737C" font-size="9" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="600" letter-spacing="1">AVANT</text>
       </svg>
-      <button class="absolute bottom-8 left-0 flex h-11 w-11 items-center justify-center" type="button" data-hotspot="defect-arg" aria-label="Aile ARG, rayure superficielle 4 cm">
-        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-[12px] font-bold text-white shadow">1</span>
+      <button class="absolute bottom-8 left-0 flex h-11 w-11 items-center justify-center" type="button" data-hotspot="defect-arg" aria-label="Repère 1 : aile arrière gauche, rayure superficielle de 4 cm">
+        <span class="marker">1</span>
       </button>
-      <button class="absolute right-0 top-8 flex h-11 w-11 items-center justify-center" type="button" data-hotspot="defect-avd" aria-label="Jante AVD, éraflure vernis bordure">
-        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-[12px] font-bold text-white shadow">2</span>
+      <button class="absolute right-0 top-8 flex h-11 w-11 items-center justify-center" type="button" data-hotspot="defect-avd" aria-label="Repère 2 : jante avant droite, éraflure du vernis">
+        <span class="marker">2</span>
       </button>
     </div>
     <div class="mt-2 space-y-2">
-      <button id="defect-arg" class="defect-card flex w-full items-center gap-3 rounded-xl border border-black/[0.08] px-3 py-2.5 text-left transition" type="button" data-hotspot="defect-arg">
-        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[12px] font-bold text-white">1</span>
+      <button id="defect-arg" class="defect-card flex w-full items-center gap-3 rounded border border-line px-3 py-2.5 text-left" type="button" data-hotspot="defect-arg">
+        <span class="marker">1</span>
         <span>
-          <span class="block text-[13px] font-semibold text-slate-900">Aile ARG</span>
-          <span class="block text-[12px] text-slate-500">Rayure superficielle 4 cm</span>
+          <span class="block text-small font-semibold">Aile arrière gauche</span>
+          <span class="block text-caption text-ink-2">Rayure superficielle, 4 cm</span>
         </span>
       </button>
-      <button id="defect-avd" class="defect-card flex w-full items-center gap-3 rounded-xl border border-black/[0.08] px-3 py-2.5 text-left transition" type="button" data-hotspot="defect-avd">
-        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[12px] font-bold text-white">2</span>
+      <button id="defect-avd" class="defect-card flex w-full items-center gap-3 rounded border border-line px-3 py-2.5 text-left" type="button" data-hotspot="defect-avd">
+        <span class="marker">2</span>
         <span>
-          <span class="block text-[13px] font-semibold text-slate-900">Jante AVD</span>
-          <span class="block text-[12px] text-slate-500">Éraflure vernis bordure</span>
+          <span class="block text-small font-semibold">Jante avant droite</span>
+          <span class="block text-caption text-ink-2">Éraflure du vernis en bordure</span>
         </span>
       </button>
     </div>
   </section>
 
-  <section>
-    <div class="mb-2 flex items-end justify-between gap-3 px-1">
+  <section class="pt-3">
+    <div class="mb-3 flex items-end justify-between gap-3 px-1">
       <div>
-        <h2 class="text-[15px] font-semibold text-slate-950">Galerie des 8 clichés HD</h2>
-        <p class="text-[12px] text-slate-500">Prises de vue horodatées géolocalisées</p>
+        <h2 class="text-head font-semibold">8 photos horodatées</h2>
+        <p class="text-caption text-ink-3">Géolocalisées, prises avant le départ</p>
       </div>
-      <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-700">Certifié</span>
     </div>
-    <div class="grid grid-cols-2 gap-2.5">
-      <figure class="overflow-hidden rounded-xl border border-black/[0.08] bg-white">
-        <svg viewBox="0 0 200 140" class="aspect-[4/3] w-full bg-[#E7E9EE]" role="img" aria-label="Face avant et plaque">
-          <path d="M48 112 L60 42 H140 L152 112 V122 H48 Z" fill="#F8FAFC" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M68 50 H132 L138 78 H62 Z" fill="#D7DEE8" stroke="#334155" stroke-width="1.4"/>
-          <rect x="54" y="84" width="16" height="8" rx="2" fill="#FDE68A" stroke="#334155"/>
-          <rect x="130" y="84" width="16" height="8" rx="2" fill="#FDE68A" stroke="#334155"/>
-          <rect x="76" y="96" width="48" height="16" rx="2" fill="#fff" stroke="#0f172a"/>
-          <text x="100" y="107" text-anchor="middle" fill="#0f172a" font-size="8" font-family="Inter, system-ui, sans-serif" font-weight="700">67290</text>
+    <div class="grid grid-cols-2 gap-2">
+      <figure class="card m-0 overflow-hidden">
+        <svg viewBox="0 0 200 140" class="block aspect-[4/3] w-full" style="background:#EFECE6" role="img" aria-label="Face avant et plaque">
+          <path d="M48 112 L60 42 H140 L152 112 V122 H48 Z" fill="#FFFFFF" stroke="#5A5F69" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M68 50 H132 L138 78 H62 Z" fill="#E4E0D9" stroke="#5A5F69" stroke-width="1.2"/>
+          <rect x="54" y="84" width="16" height="8" rx="2" fill="#F3ECDF" stroke="#5A5F69"/>
+          <rect x="130" y="84" width="16" height="8" rx="2" fill="#F3ECDF" stroke="#5A5F69"/>
+          <rect x="76" y="96" width="48" height="16" rx="2" fill="#fff" stroke="#14171D"/>
+          <text x="100" y="107" text-anchor="middle" fill="#14171D" font-size="8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700">67290</text>
         </svg>
-        <figcaption class="px-2.5 py-2">
-          <p class="text-[11px] font-medium text-slate-800">1 Face avant &amp; plaque</p>
-          <p class="text-[10px] tabular-nums text-slate-400">15:30:14</p>
+        <figcaption class="px-3 py-2">
+          <p class="text-caption font-medium">Face avant &amp; plaque</p>
+          <p class="tnum text-caption text-ink-3">15:30:14</p>
         </figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-xl border border-black/[0.08] bg-white">
-        <svg viewBox="0 0 200 140" class="aspect-[4/3] w-full bg-[#E7E9EE]" role="img" aria-label="Latéral gauche">
-          <line x1="16" y1="104" x2="184" y2="104" stroke="#CBD2DC" stroke-width="2"/>
-          <path d="M28 92 V78 H48 L66 56 H124 L142 78 H174 V92 Z" fill="#F8FAFC" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M70 60 H120 L134 76 H62 Z" fill="#D7DEE8" stroke="#334155" stroke-width="1.4"/>
-          <circle cx="64" cy="96" r="12" fill="#1e293b"/>
-          <circle cx="64" cy="96" r="5" fill="#94a3b8"/>
-          <circle cx="150" cy="96" r="12" fill="#1e293b"/>
-          <circle cx="150" cy="96" r="5" fill="#94a3b8"/>
+      <figure class="card m-0 overflow-hidden">
+        <svg viewBox="0 0 200 140" class="block aspect-[4/3] w-full" style="background:#EFECE6" role="img" aria-label="Côté gauche">
+          <line x1="16" y1="104" x2="184" y2="104" stroke="#E4E0D9" stroke-width="2"/>
+          <path d="M28 92 V78 H48 L66 56 H124 L142 78 H174 V92 Z" fill="#FFFFFF" stroke="#5A5F69" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M70 60 H120 L134 76 H62 Z" fill="#E4E0D9" stroke="#5A5F69" stroke-width="1.2"/>
+          <circle cx="64" cy="96" r="12" fill="#14171D"/><circle cx="64" cy="96" r="5" fill="#8A8E95"/>
+          <circle cx="150" cy="96" r="12" fill="#14171D"/><circle cx="150" cy="96" r="5" fill="#8A8E95"/>
         </svg>
-        <figcaption class="px-2.5 py-2">
-          <p class="text-[11px] font-medium text-slate-800">2 Latéral gauche</p>
-          <p class="text-[10px] tabular-nums text-slate-400">15:30:42</p>
+        <figcaption class="px-3 py-2">
+          <p class="text-caption font-medium">Côté gauche</p>
+          <p class="tnum text-caption text-ink-3">15:30:42</p>
         </figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-xl border border-black/[0.08] bg-white">
-        <svg viewBox="0 0 200 140" class="aspect-[4/3] w-full bg-[#E7E9EE]" role="img" aria-label="Arrière et coffre">
-          <path d="M50 118 L58 48 H142 L150 118 Z" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
-          <path d="M70 56 H130 V86 H70 Z" fill="#D7DEE8" stroke="#334155" stroke-width="1.4"/>
-          <rect x="58" y="96" width="22" height="8" rx="2" fill="#FECACA" stroke="#334155"/>
-          <rect x="120" y="96" width="22" height="8" rx="2" fill="#FECACA" stroke="#334155"/>
-          <rect x="78" y="100" width="44" height="14" rx="2" fill="#fff" stroke="#0f172a"/>
-          <text x="100" y="110" text-anchor="middle" fill="#0f172a" font-size="7" font-family="Inter, system-ui, sans-serif" font-weight="700">67290</text>
+      <figure class="card m-0 overflow-hidden">
+        <svg viewBox="0 0 200 140" class="block aspect-[4/3] w-full" style="background:#EFECE6" role="img" aria-label="Arrière et coffre">
+          <path d="M50 118 L58 48 H142 L150 118 Z" fill="#FFFFFF" stroke="#5A5F69" stroke-width="1.6"/>
+          <path d="M70 56 H130 V86 H70 Z" fill="#E4E0D9" stroke="#5A5F69" stroke-width="1.2"/>
+          <rect x="58" y="96" width="22" height="8" rx="2" fill="#E4E0D9" stroke="#5A5F69"/>
+          <rect x="120" y="96" width="22" height="8" rx="2" fill="#E4E0D9" stroke="#5A5F69"/>
+          <rect x="78" y="100" width="44" height="14" rx="2" fill="#fff" stroke="#14171D"/>
+          <text x="100" y="110" text-anchor="middle" fill="#14171D" font-size="7" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700">67290</text>
         </svg>
-        <figcaption class="px-2.5 py-2">
-          <p class="text-[11px] font-medium text-slate-800">3 Arrière &amp; coffre</p>
-          <p class="text-[10px] tabular-nums text-slate-400">15:31:05</p>
+        <figcaption class="px-3 py-2">
+          <p class="text-caption font-medium">Arrière &amp; coffre</p>
+          <p class="tnum text-caption text-ink-3">15:31:05</p>
         </figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-xl border border-black/[0.08] bg-white">
-        <svg viewBox="0 0 200 140" class="aspect-[4/3] w-full bg-[#E7E9EE]" role="img" aria-label="Latéral droit">
+      <figure class="card m-0 overflow-hidden">
+        <svg viewBox="0 0 200 140" class="block aspect-[4/3] w-full" style="background:#EFECE6" role="img" aria-label="Côté droit">
           <g transform="translate(200 0) scale(-1 1)">
-            <line x1="16" y1="104" x2="184" y2="104" stroke="#CBD2DC" stroke-width="2"/>
-            <path d="M28 92 V78 H48 L66 56 H124 L142 78 H174 V92 Z" fill="#F8FAFC" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M70 60 H120 L134 76 H62 Z" fill="#D7DEE8" stroke="#334155" stroke-width="1.4"/>
-            <circle cx="64" cy="96" r="12" fill="#1e293b"/>
-            <circle cx="64" cy="96" r="5" fill="#94a3b8"/>
-            <circle cx="150" cy="96" r="12" fill="#1e293b"/>
-            <circle cx="150" cy="96" r="5" fill="#94a3b8"/>
+            <line x1="16" y1="104" x2="184" y2="104" stroke="#E4E0D9" stroke-width="2"/>
+            <path d="M28 92 V78 H48 L66 56 H124 L142 78 H174 V92 Z" fill="#FFFFFF" stroke="#5A5F69" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M70 60 H120 L134 76 H62 Z" fill="#E4E0D9" stroke="#5A5F69" stroke-width="1.2"/>
+            <circle cx="64" cy="96" r="12" fill="#14171D"/><circle cx="64" cy="96" r="5" fill="#8A8E95"/>
+            <circle cx="150" cy="96" r="12" fill="#14171D"/><circle cx="150" cy="96" r="5" fill="#8A8E95"/>
           </g>
         </svg>
-        <figcaption class="px-2.5 py-2">
-          <p class="text-[11px] font-medium text-slate-800">4 Latéral droit</p>
-          <p class="text-[10px] tabular-nums text-slate-400">15:31:28</p>
+        <figcaption class="px-3 py-2">
+          <p class="text-caption font-medium">Côté droit</p>
+          <p class="tnum text-caption text-ink-3">15:31:28</p>
         </figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-xl border border-black/[0.08] bg-white">
-        <svg viewBox="0 0 200 140" class="aspect-[4/3] w-full bg-[#E7E9EE]" role="img" aria-label="Zoom rayure aile arrière gauche">
-          <rect x="28" y="24" width="144" height="92" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
-          <path d="M48 86 C 70 70, 90 96, 118 74 S 150 60, 164 78" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="154" cy="40" r="10" fill="#f59e0b"/>
-          <text x="154" y="44" text-anchor="middle" fill="#fff" font-size="11" font-family="Inter, system-ui, sans-serif" font-weight="700">1</text>
+      <figure class="card m-0 overflow-hidden">
+        <svg viewBox="0 0 200 140" class="block aspect-[4/3] w-full" style="background:#EFECE6" role="img" aria-label="Gros plan sur la rayure de l'aile arrière gauche">
+          <rect x="28" y="24" width="144" height="92" rx="8" fill="#FFFFFF" stroke="#5A5F69" stroke-width="1.6"/>
+          <path d="M48 86 C 70 70, 90 96, 118 74 S 150 60, 164 78" fill="none" stroke="#A35A00" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="154" cy="40" r="10" fill="#A35A00"/>
+          <text x="154" y="44" text-anchor="middle" fill="#fff" font-size="11" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700">1</text>
         </svg>
-        <figcaption class="px-2.5 py-2">
-          <p class="text-[11px] font-medium text-slate-800">5 Zoom rayure ARG</p>
-          <p class="text-[10px] text-amber-700">Défaut #1 · <span class="tabular-nums text-slate-400">15:31:45</span></p>
+        <figcaption class="px-3 py-2">
+          <p class="text-caption font-medium">Rayure, repère 1</p>
+          <p class="tnum text-caption text-ink-3">15:31:45</p>
         </figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-xl border border-black/[0.08] bg-white">
-        <svg viewBox="0 0 200 140" class="aspect-[4/3] w-full bg-[#E7E9EE]" role="img" aria-label="Odomètre 64 210 kilomètres">
-          <rect x="36" y="36" width="128" height="68" rx="10" fill="#0f172a"/>
-          <text x="100" y="78" text-anchor="middle" fill="#86efac" font-size="22" font-family="ui-monospace, monospace" font-weight="700">64210</text>
-          <text x="100" y="92" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter, system-ui, sans-serif">km</text>
+      <figure class="card m-0 overflow-hidden">
+        <svg viewBox="0 0 200 140" class="block aspect-[4/3] w-full" style="background:#EFECE6" role="img" aria-label="Compteur : 64 210 kilomètres">
+          <rect x="36" y="36" width="128" height="68" rx="10" fill="#14171D"/>
+          <text x="100" y="78" text-anchor="middle" fill="#FFFFFF" font-size="22" font-family="ui-monospace, monospace" font-weight="700">64210</text>
+          <text x="100" y="94" text-anchor="middle" fill="#8A8E95" font-size="8" font-family="Plus Jakarta Sans, system-ui, sans-serif">km</text>
         </svg>
-        <figcaption class="px-2.5 py-2">
-          <p class="text-[11px] font-medium text-slate-800">6 Odomètre 64 210 km</p>
-          <p class="text-[10px] tabular-nums text-slate-400">15:32:02</p>
+        <figcaption class="px-3 py-2">
+          <p class="text-caption font-medium">Compteur</p>
+          <p class="tnum text-caption text-ink-3">15:32:02</p>
         </figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-xl border border-black/[0.08] bg-white">
-        <svg viewBox="0 0 200 140" class="aspect-[4/3] w-full bg-[#E7E9EE]" role="img" aria-label="Jauge carburant trois quarts">
-          <path d="M48 100 A 52 52 0 0 1 152 100" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
-          <path d="M48 100 A 52 52 0 0 1 126 54" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
-          <line x1="100" y1="100" x2="128" y2="62" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="100" cy="100" r="4" fill="#0f172a"/>
-          <text x="40" y="112" fill="#64748b" font-size="9" font-family="Inter, system-ui, sans-serif">E</text>
-          <text x="154" y="112" fill="#64748b" font-size="9" font-family="Inter, system-ui, sans-serif">F</text>
+      <figure class="card m-0 overflow-hidden">
+        <svg viewBox="0 0 200 140" class="block aspect-[4/3] w-full" style="background:#EFECE6" role="img" aria-label="Jauge de carburant aux trois quarts">
+          <path d="M48 100 A 52 52 0 0 1 152 100" fill="none" stroke="#E4E0D9" stroke-width="8" stroke-linecap="round"/>
+          <path d="M48 100 A 52 52 0 0 1 126 54" fill="none" stroke="#14171D" stroke-width="8" stroke-linecap="round"/>
+          <line x1="100" y1="100" x2="128" y2="62" stroke="#5A5F69" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="4" fill="#14171D"/>
+          <text x="40" y="114" fill="#6E737C" font-size="9" font-family="Plus Jakarta Sans, system-ui, sans-serif">E</text>
+          <text x="154" y="114" fill="#6E737C" font-size="9" font-family="Plus Jakarta Sans, system-ui, sans-serif">F</text>
         </svg>
-        <figcaption class="px-2.5 py-2">
-          <p class="text-[11px] font-medium text-slate-800">7 Jauge carburant</p>
-          <p class="text-[10px] tabular-nums text-slate-400">15:32:18</p>
+        <figcaption class="px-3 py-2">
+          <p class="text-caption font-medium">Jauge carburant</p>
+          <p class="tnum text-caption text-ink-3">15:32:18</p>
         </figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-xl border border-black/[0.08] bg-white">
-        <svg viewBox="0 0 200 140" class="aspect-[4/3] w-full bg-[#E7E9EE]" role="img" aria-label="Papiers de bord">
-          <rect x="58" y="28" width="78" height="96" rx="4" fill="#fff" stroke="#94a3b8" transform="rotate(-8 97 76)"/>
-          <rect x="70" y="24" width="78" height="96" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
-          <line x1="82" y1="44" x2="132" y2="44" stroke="#cbd5e1" stroke-width="3"/>
-          <line x1="82" y1="56" x2="126" y2="56" stroke="#e2e8f0" stroke-width="3"/>
-          <line x1="82" y1="66" x2="120" y2="66" stroke="#e2e8f0" stroke-width="3"/>
-          <circle cx="124" cy="96" r="12" fill="none" stroke="#2563EB" stroke-width="1.6"/>
-          <text x="124" y="99" text-anchor="middle" fill="#2563EB" font-size="7" font-family="Inter, system-ui, sans-serif" font-weight="700">OK</text>
+      <figure class="card m-0 overflow-hidden">
+        <svg viewBox="0 0 200 140" class="block aspect-[4/3] w-full" style="background:#EFECE6" role="img" aria-label="Papiers du véhicule">
+          <rect x="58" y="28" width="78" height="96" rx="4" fill="#fff" stroke="#8A8E95" transform="rotate(-8 97 76)"/>
+          <rect x="70" y="24" width="78" height="96" rx="4" fill="#FFFFFF" stroke="#5A5F69" stroke-width="1.4"/>
+          <line x1="82" y1="44" x2="132" y2="44" stroke="#E4E0D9" stroke-width="3"/>
+          <line x1="82" y1="56" x2="126" y2="56" stroke="#E4E0D9" stroke-width="3"/>
+          <line x1="82" y1="66" x2="120" y2="66" stroke="#E4E0D9" stroke-width="3"/>
+          <circle cx="124" cy="96" r="12" fill="none" stroke="#2D7A4F" stroke-width="1.6"/>
+          <text x="124" y="99" text-anchor="middle" fill="#2D7A4F" font-size="7" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700">OK</text>
         </svg>
-        <figcaption class="px-2.5 py-2">
-          <p class="text-[11px] font-medium text-slate-800">8 Papiers de bord</p>
-          <p class="text-[10px] tabular-nums text-slate-400">15:32:35</p>
+        <figcaption class="px-3 py-2">
+          <p class="text-caption font-medium">Papiers du véhicule</p>
+          <p class="tnum text-caption text-ink-3">15:32:35</p>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <section>
-    <div class="mb-2 flex items-center justify-between px-1">
-      <h2 class="text-[15px] font-semibold text-slate-950">Points de contrôle certifiés</h2>
-      <span class="text-[12px] font-semibold text-emerald-700">100% audité</span>
-    </div>
+  <section class="pt-3">
+    <h2 class="mb-3 px-1 text-head font-semibold">Détail des contrôles</h2>
     <div class="mb-3 flex flex-wrap gap-2">
-      <button class="pill is-on shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium" type="button" data-filter="tous" aria-pressed="true">Tous (18)</button>
-      <button class="pill shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium" type="button" data-filter="carrosserie" aria-pressed="false">Carrosserie (8)</button>
-      <button class="pill shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium" type="button" data-filter="habitacle" aria-pressed="false">Habitacle (4)</button>
-      <button class="pill shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium" type="button" data-filter="pneus" aria-pressed="false">Pneus (6)</button>
+      <button class="chip" type="button" data-filter="tous" aria-pressed="true">Tous · 13</button>
+      <button class="chip" type="button" data-filter="carrosserie" aria-pressed="false">Carrosserie · 5</button>
+      <button class="chip" type="button" data-filter="habitacle" aria-pressed="false">Habitacle · 4</button>
+      <button class="chip" type="button" data-filter="pneus" aria-pressed="false">Pneus · 4</button>
     </div>
     <div class="space-y-3">
-      <section data-group="carrosserie" class="rounded-2xl border border-black/[0.08] bg-white px-4">
-        <h3 class="border-b border-black/[0.06] py-3 text-[13px] font-semibold text-slate-900">Carrosserie &amp; Vitrage</h3>
-        <ul class="divide-y divide-black/[0.06]">
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Pare-brise &amp; vitres latérales</span><span class="shrink-0 text-right text-[12px] font-medium text-emerald-700">RAS (Intègre)</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Optiques, LED &amp; feux arrière</span><span class="shrink-0 text-[12px] font-medium text-emerald-700">RAS</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Rétroviseurs électriques</span><span class="shrink-0 text-[12px] font-medium text-emerald-700">Fonctionnels</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Portières, coffre &amp; serrures</span><span class="shrink-0 text-[12px] font-medium text-emerald-700">RAS</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Aile ARG</span><span class="shrink-0 text-right text-[12px] font-medium text-amber-700">Rayure 4 cm (Obs. 1)</span></li>
+      <section data-group="carrosserie" class="card px-4">
+        <h3 class="py-3 text-small font-semibold">Carrosserie &amp; vitrage</h3>
+        <ul class="divide border-t border-line">
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Pare-brise &amp; vitres</span><span class="text-status-ok shrink-0 text-caption font-semibold">Intacts</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Optiques &amp; feux</span><span class="text-status-ok shrink-0 text-caption font-semibold">RAS</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Rétroviseurs électriques</span><span class="text-status-ok shrink-0 text-caption font-semibold">Fonctionnels</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Portières, coffre &amp; serrures</span><span class="text-status-ok shrink-0 text-caption font-semibold">RAS</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Aile arrière gauche</span><span class="text-status-warn shrink-0 text-caption font-semibold">Rayure 4 cm · repère 1</span></li>
         </ul>
       </section>
-      <section data-group="habitacle" class="rounded-2xl border border-black/[0.08] bg-white px-4">
-        <h3 class="border-b border-black/[0.06] py-3 text-[13px] font-semibold text-slate-900">Habitacle</h3>
-        <ul class="divide-y divide-black/[0.06]">
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Effets personnels client</span><span class="shrink-0 text-right text-[12px] font-medium text-emerald-700">Inventoriés (Vide)</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Roue de secours, cric &amp; kit</span><span class="shrink-0 text-right text-[12px] font-medium text-emerald-700">Complet (Coffre)</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Documents (Carte grise &amp; assurance)</span><span class="shrink-0 text-right text-[12px] font-medium text-emerald-700">Originaux à bord</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Sellerie cuir &amp; tapis de sol</span><span class="shrink-0 text-right text-[12px] font-medium text-emerald-700">Propre / Nettoyé</span></li>
+      <section data-group="habitacle" class="card px-4">
+        <h3 class="py-3 text-small font-semibold">Habitacle</h3>
+        <ul class="divide border-t border-line">
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Effets personnels</span><span class="text-status-ok shrink-0 text-caption font-semibold">Aucun à bord</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Roue de secours, cric &amp; kit</span><span class="text-status-ok shrink-0 text-caption font-semibold">Complets</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Carte grise &amp; assurance</span><span class="text-status-ok shrink-0 text-caption font-semibold">Originaux à bord</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Sellerie &amp; tapis</span><span class="text-status-ok shrink-0 text-caption font-semibold">Propres</span></li>
         </ul>
       </section>
-      <section data-group="pneus" class="rounded-2xl border border-black/[0.08] bg-white px-4">
-        <h3 class="border-b border-black/[0.06] py-3 text-[13px] font-semibold text-slate-900">Pneumatiques</h3>
-        <ul class="divide-y divide-black/[0.06]">
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Pression des 4 pneus (2.3 bar)</span><span class="shrink-0 text-[12px] font-medium text-emerald-700">Conforme</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Témoins d'usure &gt; 4.5 mm</span><span class="shrink-0 text-[12px] font-medium text-emerald-700">Bons</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Jante avant droite (AVD)</span><span class="shrink-0 text-right text-[12px] font-medium text-amber-700">Éraflure vernis (Obs. 2)</span></li>
-          <li class="flex items-start justify-between gap-3 py-3"><span class="text-[13px] text-slate-800">Plaquettes &amp; liquide de frein</span><span class="shrink-0 text-[12px] font-medium text-emerald-700">Niveau max</span></li>
+      <section data-group="pneus" class="card px-4">
+        <h3 class="py-3 text-small font-semibold">Pneus &amp; freins</h3>
+        <ul class="divide border-t border-line">
+          <li class="flex items-start justify-between gap-3 py-3"><span class="tnum text-small">Pression des 4 pneus (2,3 bar)</span><span class="text-status-ok shrink-0 text-caption font-semibold">Conforme</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="tnum text-small">Usure &gt; 4,5 mm</span><span class="text-status-ok shrink-0 text-caption font-semibold">Bons</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Jante avant droite</span><span class="text-status-warn shrink-0 text-caption font-semibold">Éraflure · repère 2</span></li>
+          <li class="flex items-start justify-between gap-3 py-3"><span class="text-small">Plaquettes &amp; liquide de frein</span><span class="text-status-ok shrink-0 text-caption font-semibold">Niveau max</span></li>
         </ul>
       </section>
     </div>
   </section>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
-    <h2 class="text-[15px] font-semibold text-slate-950">Certification contradictoire</h2>
-    <p class="mt-1 text-[12px] text-slate-500">Horodatage · 24 Octobre à 15:32</p>
-    <p class="mt-1 text-[13px] font-medium text-slate-800">AXA Maroc Convoyage <span class="font-semibold">#AXA-884920</span></p>
+  <section class="card p-4">
+    <h2 class="text-head font-semibold">Signé des deux côtés</h2>
+    <p class="tnum mt-1 text-caption text-ink-3">24 octobre, 15:32 · AXA Maroc Convoyage <span class="whitespace-nowrap">#AXA-884920</span></p>
     <div class="mt-3 grid grid-cols-2 gap-2">
-      <div class="rounded-xl border border-black/[0.08] bg-[#FAFAFB] p-2.5">
+      <div class="well p-3">
         <svg viewBox="0 0 160 48" class="h-10 w-full" aria-hidden="true">
-          <path d="M6 30 C 18 30, 20 12, 34 18 S 52 36, 66 18 S 86 8, 102 24 S 124 34, 148 16" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M6 30 C 18 30, 20 12, 34 18 S 52 36, 66 18 S 86 8, 102 24 S 124 34, 148 16" fill="none" stroke="#14171D" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <p class="text-[11px] font-semibold leading-snug text-slate-900">Client donneur d'ordre</p>
-        <p class="text-[10px] tabular-nums text-slate-400">15:32:48</p>
+        <p class="text-caption font-semibold">Vous</p>
+        <p class="tnum text-caption text-ink-3">15:32:48</p>
       </div>
-      <div class="rounded-xl border border-black/[0.08] bg-[#FAFAFB] p-2.5">
+      <div class="well p-3">
         <svg viewBox="0 0 160 48" class="h-10 w-full" aria-hidden="true">
-          <path d="M8 26 C 20 12, 28 36, 44 22 S 64 10, 80 28 S 104 40, 122 18 S 136 14, 152 26" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M8 26 C 20 12, 28 36, 44 22 S 64 10, 80 28 S 104 40, 122 18 S 136 14, 152 26" fill="none" stroke="#14171D" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <p class="text-[11px] font-semibold leading-snug text-slate-900">Chauffeur Concierge Youssef El Amrani</p>
-        <p class="text-[10px] tabular-nums text-slate-400">15:32:55</p>
+        <p class="text-caption font-semibold">Youssef El Amrani</p>
+        <p class="tnum text-caption text-ink-3">15:32:55</p>
       </div>
     </div>
   </section>
 
-  <button class="flex h-12 w-full items-center justify-center rounded-xl bg-slate-950 text-[14px] font-medium text-white active:scale-[0.98] transition" type="button" id="downloadPv">Télécharger le procès-verbal (PDF)</button>
-  <button class="h-11 w-full text-[14px] font-medium text-[#2563EB] active:opacity-60" type="button" id="reportRemark">Signaler une remarque non répertoriée</button>
+  <button class="btn btn-primary btn-block" type="button" id="downloadPv">Recevoir le procès-verbal (PDF)</button>
+  <button class="btn btn-quiet btn-block" type="button" id="reportRemark">Signaler une marque qui n'est pas notée</button>
 </main>
 
-<nav class="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md safe-bottom" aria-label="Navigation">
-  <div class="mx-auto grid min-h-14 max-w-lg grid-cols-3 items-center px-4 text-center">
-    <a class="tab-link flex flex-col items-center text-slate-400" href="index.html" aria-label="Services">
-      <span class="material-symbols-outlined text-[22px]">directions_car</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Services</span>
-    </a>
-    <a class="tab-link flex flex-col items-center font-semibold text-slate-950" href="missions.html" aria-current="page" aria-label="Missions">
-      <span class="material-symbols-outlined text-[22px]">description</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Missions</span>
-    </a>
-    <a class="tab-link flex flex-col items-center text-slate-400" href="compte.html" aria-label="Compte">
-      <span class="material-symbols-outlined text-[22px]">account_circle</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Compte</span>
-    </a>
-  </div>
-</nav>
-<p id="toast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 z-50 max-w-[20rem] -translate-x-1/2 rounded-2xl bg-slate-950 px-4 py-2.5 text-center text-[13px] font-medium leading-snug text-white shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200"></p>
+<div class="dock">
+  <nav class="tabbar safe-bottom" aria-label="Navigation">
+    <div class="mx-auto grid max-w-lg grid-cols-3 px-4">
+      <a class="tab" href="index.html"><span class="material-symbols-outlined" aria-hidden="true">directions_car</span>Services</a>
+      <a class="tab" href="missions.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">route</span>Missions</a>
+      <a class="tab" href="compte.html"><span class="material-symbols-outlined" aria-hidden="true">person</span>Compte</a>
+    </div>
+  </nav>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var hotTimers = {};
   document.getElementById('sharePdf').addEventListener('click', function () {
-    AmzilUX.showToast('Export PDF du dossier technique...');
+    AmzilUX.showToast('Le dossier part en PDF sur votre WhatsApp.');
   });
   document.getElementById('downloadPv').addEventListener('click', function () {
-    AmzilUX.showToast('PV officiel #AMZ-4821 téléchargé avec succès');
+    AmzilUX.showToast('Le PV #AMZ-4821 part sur votre WhatsApp.');
   });
   document.getElementById('reportRemark').addEventListener('click', function () {
-    AmzilUX.showToast("Mise en relation avec l'assistance convoyage...");
+    window.location.href = 'https://wa.me/212600000000?text=' + encodeURIComponent("Bonjour, je souhaite signaler une marque non notée sur l'état des lieux #AMZ-4821.");
   });
   document.querySelectorAll('[data-filter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var name = btn.getAttribute('data-filter');
       document.querySelectorAll('[data-filter]').forEach(function (other) {
-        var on = other === btn;
-        other.classList.toggle('is-on', on);
-        other.setAttribute('aria-pressed', on ? 'true' : 'false');
+        other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
       });
       document.querySelectorAll('[data-group]').forEach(function (group) {
         var show = name === 'tous' || group.getAttribute('data-group') === name;
