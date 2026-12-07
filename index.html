@@ -8,7 +8,7 @@
 <title>Services Amzil • Conciergerie automobile privée</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
 <link href="amzil.css" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -17,22 +17,18 @@
 </head>
 <body class="min-h-screen">
 
-<header class="app-header">
-  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-3">
-    <div class="flex items-center gap-2.5">
-      <span class="flex h-8 w-8 items-center justify-center rounded-sm bg-ink text-caption font-bold text-white">SA</span>
-      <span class="text-head font-semibold">Services Amzil</span>
-    </div>
-    <a class="icon-btn" href="tel:+212522000000" data-contact="tel" aria-label="Appeler la conciergerie">
-      <span class="material-symbols-outlined" aria-hidden="true">call</span>
+<header class="mx-auto max-w-lg px-5">
+  <div class="safe-top flex items-center justify-between pb-2">
+    <a href="index.html" class="wordmark" dir="ltr" aria-label="Services Amzil, accueil"><span>AMZIL</span><span class="sep" aria-hidden="true"></span><bdi>أ</bdi></a>
+    <a class="inline-flex min-h-11 items-center gap-1.5 text-small font-semibold" href="tel:+212522000000" data-contact="tel">
+      <span class="material-symbols-outlined" aria-hidden="true">call</span>Appeler
     </a>
   </div>
 </header>
 
 <main class="mx-auto max-w-lg px-5 pb-60 pt-6">
-  <p class="label enter">Casablanca &amp; Rabat · 7j/7</p>
-  <h1 class="enter mt-2 text-display font-semibold">On prend la voiture.<br/>Vous gardez la journée.</h1>
-  <p class="enter mt-3 text-small text-ink-2">Un chauffeur salarié Amzil vient la chercher chez vous ou au bureau (Anfa, Maârif, Bouskoura), s'occupe de tout, et vous la rend avec le rapport.</p>
+  <h1 class="enter text-title font-semibold">Visite technique, batterie, freins&nbsp;: on récupère votre voiture et on vous la ramène le jour même.</h1>
+  <p class="enter mt-3 text-small text-ink-2">Casablanca et Rabat, 7 jours sur 7. Vous payez au retour.</p>
 
   <a class="live-pill enter mt-6 is-hidden" id="lastRequest" href="missions.html">
     <span class="live-beacon" aria-hidden="true"></span>
@@ -42,114 +38,68 @@
         <span class="tnum shrink-0 text-caption font-semibold text-accent" id="lrRef"></span>
       </span>
       <span class="mt-0.5 block truncate text-caption text-ink-2" id="lrMeta"></span>
-      <span class="mini-rail" aria-hidden="true"><span class="is-now"></span><span></span><span></span><span></span></span>
     </span>
     <span class="material-symbols-outlined text-ink-3" aria-hidden="true">chevron_right</span>
   </a>
 
-  <section class="mt-8" id="missions" aria-labelledby="pickTitle">
-    <div class="mb-3 flex items-end justify-between">
-      <h2 id="pickTitle" class="label">Choisissez une mission</h2>
-      <span class="text-caption text-ink-3">Prix tout compris</span>
+  <section class="mt-9" id="missions" aria-labelledby="pickTitle">
+    <div class="mb-2 flex items-baseline justify-between">
+      <h2 id="pickTitle" class="text-head font-semibold">Tarifs</h2>
+      <span class="text-caption text-ink-3">Touchez pour choisir</span>
     </div>
-    <div class="card divide overflow-hidden" role="radiogroup" aria-labelledby="pickTitle" id="servicesGroup">
-
-      <button class="choice" type="button" role="radio" aria-checked="true" data-service="Visite Technique VIP" data-price="350 MAD">
-        <span class="well flex h-9 w-9 shrink-0 items-center justify-center text-ink-2"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span></span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-body font-semibold">Visite technique</span>
-          <span class="mt-0.5 block text-caption text-ink-2">Aller-retour, passage prioritaire, vignette posée</span>
+    <div class="ledger" role="radiogroup" aria-labelledby="pickTitle" id="servicesGroup">
+      <button class="ledger-row" type="button" role="radio" aria-checked="true" data-service="Visite Technique VIP" data-price="350 MAD">
+        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+        <span>
+          <span class="ledger-line"><span class="ledger-name">Visite technique</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">350 MAD</span></span>
+          <span class="ledger-sub block">Aller-retour au centre, passage prioritaire, vignette posée. Environ 2h30.</span>
         </span>
-        <span class="shrink-0 text-right">
-          <span class="choice-price tnum block text-body font-semibold">350 MAD</span>
-          <span class="block text-caption text-ink-3">~ 2h30</span>
-        </span>
-        <span class="radio" aria-hidden="true"></span>
       </button>
-
-      <button class="choice" type="button" role="radio" aria-checked="false" data-service="Remplacement Batterie" data-price="Dès 690 MAD">
-        <span class="well flex h-9 w-9 shrink-0 items-center justify-center text-ink-2"><span class="material-symbols-outlined" aria-hidden="true">battery_charging_full</span></span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-body font-semibold">Batterie</span>
-          <span class="mt-0.5 block text-caption text-ink-2">Test alternateur, pose sur place</span>
+      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Remplacement Batterie" data-price="Dès 690 MAD">
+        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+        <span>
+          <span class="ledger-line"><span class="ledger-name">Batterie</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">Dès 690 MAD</span></span>
+          <span class="ledger-sub block">Test de l'alternateur et pose sur place, en 45 minutes.</span>
         </span>
-        <span class="shrink-0 text-right">
-          <span class="choice-price tnum block text-body font-semibold">Dès 690 MAD</span>
-          <span class="block text-caption text-ink-3">45 min</span>
-        </span>
-        <span class="radio" aria-hidden="true"></span>
       </button>
-
-      <button class="choice" type="button" role="radio" aria-checked="false" data-service="Plaquettes de frein" data-price="Sur devis">
-        <span class="well flex h-9 w-9 shrink-0 items-center justify-center text-ink-2"><span class="material-symbols-outlined" aria-hidden="true">tire_repair</span></span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-body font-semibold">Plaquettes de frein</span>
-          <span class="mt-0.5 block text-caption text-ink-2">Pièces d'origine, disques contrôlés, purge</span>
+      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Plaquettes de frein" data-price="Sur devis">
+        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+        <span>
+          <span class="ledger-line"><span class="ledger-name">Plaquettes de frein</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">Sur devis</span></span>
+          <span class="ledger-sub block">Pièces d'origine, disques contrôlés, purge du liquide.</span>
         </span>
-        <span class="shrink-0 text-right">
-          <span class="choice-price block text-body font-semibold">Sur devis</span>
-          <span class="block text-caption text-ink-3">Garantie OEM</span>
-        </span>
-        <span class="radio" aria-hidden="true"></span>
       </button>
-
-      <button class="choice" type="button" role="radio" aria-checked="false" data-service="Balais d'essuie-glaces" data-price="190 MAD">
-        <span class="well flex h-9 w-9 shrink-0 items-center justify-center text-ink-2"><span class="material-symbols-outlined" aria-hidden="true">rainy</span></span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-body font-semibold">Essuie-glaces</span>
-          <span class="mt-0.5 block text-caption text-ink-2">Bosch Aerotwin posés là où vous êtes</span>
+      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Balais d&#39;essuie-glaces" data-price="190 MAD">
+        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+        <span>
+          <span class="ledger-line"><span class="ledger-name">Essuie-glaces</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">190 MAD</span></span>
+          <span class="ledger-sub block">Bosch Aerotwin, posés là où la voiture est garée.</span>
         </span>
-        <span class="shrink-0 text-right">
-          <span class="choice-price tnum block text-body font-semibold">190 MAD</span>
-          <span class="block text-caption text-ink-3">15 min</span>
-        </span>
-        <span class="radio" aria-hidden="true"></span>
       </button>
-
-      <button class="choice" type="button" role="radio" aria-checked="false" data-service="Vitrage &amp; Pare-brise" data-price="0 MAD avancé">
-        <span class="well flex h-9 w-9 shrink-0 items-center justify-center text-ink-2"><span class="material-symbols-outlined" aria-hidden="true">directions_car</span></span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-body font-semibold">Pare-brise &amp; vitrage</span>
-          <span class="mt-0.5 block text-caption text-ink-2">On monte le dossier bris de glace avec l'assureur</span>
+      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Vitrage &amp; Pare-brise" data-price="0 MAD avancé">
+        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+        <span>
+          <span class="ledger-line"><span class="ledger-name">Pare-brise</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">0 MAD avancé</span></span>
+          <span class="ledger-sub block">On monte le dossier bris de glace avec votre assureur.</span>
         </span>
-        <span class="shrink-0 text-right">
-          <span class="choice-price tnum block text-body font-semibold">0 MAD</span>
-          <span class="block text-caption text-ink-3">à avancer</span>
-        </span>
-        <span class="radio" aria-hidden="true"></span>
       </button>
-
-      <button class="choice" type="button" role="radio" aria-checked="false" data-service="Veille Vignette &amp; Échéances" data-price="Inclus">
-        <span class="well flex h-9 w-9 shrink-0 items-center justify-center text-ink-2"><span class="material-symbols-outlined" aria-hidden="true">event_upcoming</span></span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-body font-semibold">Veille des échéances</span>
-          <span class="mt-0.5 block text-caption text-ink-2">Vignette, assurance, visite : on vous prévient avant</span>
+      <button class="ledger-row" type="button" role="radio" aria-checked="false" data-service="Veille Vignette &amp; Échéances" data-price="Inclus">
+        <span class="ledger-mark" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+        <span>
+          <span class="ledger-line"><span class="ledger-name">Rappels d'échéances</span><span class="leader" aria-hidden="true"></span><span class="ledger-price">Inclus</span></span>
+          <span class="ledger-sub block">Vignette, assurance, visite : on vous écrit avant la date.</span>
         </span>
-        <span class="shrink-0 text-right">
-          <span class="choice-price block text-body font-semibold">Inclus</span>
-          <span class="block text-caption text-ink-3">WhatsApp</span>
-        </span>
-        <span class="radio" aria-hidden="true"></span>
       </button>
     </div>
   </section>
 
-  <section class="mt-8" aria-labelledby="promiseTitle">
-    <h2 id="promiseTitle" class="label mb-3">Ce qui ne change jamais</h2>
-    <div class="card divide overflow-hidden">
-      <div class="flex items-start gap-3 px-4 py-3.5">
-        <span class="material-symbols-outlined mt-px text-accent" aria-hidden="true">shield</span>
-        <p class="text-small text-ink-2"><span class="font-semibold text-ink">Assurée AXA Convoyage</span> du départ jusqu'à ce que les clés vous reviennent.</p>
-      </div>
-      <div class="flex items-start gap-3 px-4 py-3.5">
-        <span class="material-symbols-outlined mt-px text-accent" aria-hidden="true">photo_camera</span>
-        <p class="text-small text-ink-2"><span class="font-semibold text-ink">État des lieux photo</span> sur WhatsApp avant que la voiture ne bouge : carrosserie, jantes, jauge.</p>
-      </div>
-      <div class="flex items-start gap-3 px-4 py-3.5">
-        <span class="material-symbols-outlined mt-px text-accent" aria-hidden="true">payments</span>
-        <p class="text-small text-ink-2"><span class="font-semibold text-ink">Vous payez au retour</span>, une fois la voiture devant vous.</p>
-      </div>
-    </div>
+  <section class="mt-9" aria-labelledby="howTitle">
+    <h2 id="howTitle" class="text-head font-semibold">Comment ça se passe</h2>
+    <ol class="steps mt-2">
+      <li><span><strong>Un chauffeur salarié Amzil</strong> passe à l'adresse et à l'heure choisies, chez vous ou au bureau.</span></li>
+      <li><span>Avant de démarrer, il vous envoie <strong>les photos de la voiture</strong> sur WhatsApp : carrosserie, jantes, compteur.</span></li>
+      <li><span>Il la ramène, vous vérifiez, <strong>vous payez</strong>. Assurée AXA du début à la fin.</span></li>
+    </ol>
   </section>
 </main>
 
@@ -157,7 +107,7 @@
   <div class="mx-auto max-w-lg px-5 pb-3 pt-3">
     <div class="mb-3 flex items-baseline justify-between gap-3">
       <span class="min-w-0">
-        <span class="label block">Votre mission</span>
+        <span class="block text-caption text-ink-3">Votre choix</span>
         <span class="block truncate text-body font-semibold" id="selectedLabel">Visite technique</span>
       </span>
       <span class="tnum shrink-0 text-head font-semibold" id="selectedPrice">350 MAD</span>
@@ -178,7 +128,7 @@
 
 <script>
   function selectService(row) {
-    var rows = document.querySelectorAll('.choice');
+    var rows = document.querySelectorAll('#servicesGroup [role="radio"]');
     rows.forEach(function (r) {
       var on = r === row;
       r.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -194,7 +144,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var rows = Array.prototype.slice.call(document.querySelectorAll('.choice'));
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#servicesGroup [role="radio"]'));
     rows.forEach(function (row, i) {
       row.addEventListener('click', function () { selectService(row); });
       row.addEventListener('keydown', function (e) {

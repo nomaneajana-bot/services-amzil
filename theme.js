@@ -23,7 +23,7 @@ tailwind.config = {
       'danger-soft': 'var(--danger-soft)'
     },
     fontFamily: {
-      sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
+      sans: ['"Schibsted Grotesk"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
     },
     fontSize: {
       label: ['11px', { lineHeight: '16px', letterSpacing: '0.08em' }],

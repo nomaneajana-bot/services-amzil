@@ -30,7 +30,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -544,3 +544,66 @@ textarea.input { min-height: 76px; resize: vertical; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .choices .chip { min-height: 44px; }
 .field.is-invalid .chip { border-color: var(--danger); }
+
+/* ---------- Brand mark: the plate ---------- */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+.wordmark .sep { width: 1.5px; height: 14px; background: var(--ink); }
+.wordmark bdi { font-size: 17px; letter-spacing: 0; }
+
+/* ---------- Tariff ledger ---------- */
+.ledger { border-top: 1.5px solid var(--ink); }
+.ledger-row {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: 6px;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-press) var(--ease);
+}
+.ledger-row:active { background: var(--well); }
+.ledger-mark { padding-top: 2px; color: var(--accent); opacity: 0; transition: opacity var(--t-state) var(--ease); }
+.ledger-mark .material-symbols-outlined { font-size: 18px; font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 20; }
+.ledger-row[aria-checked="true"] .ledger-mark { opacity: 1; }
+.ledger-line { display: flex; align-items: baseline; gap: 8px; }
+.ledger-name { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--ink); }
+.ledger-row[aria-checked="true"] .ledger-name { color: var(--accent); }
+.leader { flex: 1; min-width: 16px; border-bottom: 1.5px dotted var(--ink-3); transform: translateY(-4px); opacity: 0.7; }
+.ledger-price { font-size: 16px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger-sub { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+
+/* ---------- Numbered steps ---------- */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 0;
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+.steps li::before {
+  content: counter(step);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.steps strong { color: var(--ink); font-weight: 600; }
