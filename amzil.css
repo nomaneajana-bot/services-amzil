@@ -506,3 +506,41 @@ bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-hei
     transition: none !important;
   }
 }
+
+/* ---------- Forms ---------- */
+.field { display: block; }
+.field + .field { margin-top: 16px; }
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.field-label .opt { font-weight: 400; color: var(--ink-3); }
+.input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS from zooming on focus */
+  line-height: 22px;
+  transition: border-color var(--t-state) var(--ease), box-shadow var(--t-state) var(--ease);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.input::placeholder { color: var(--ink-3); opacity: 1; }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+textarea.input { min-height: 76px; resize: vertical; }
+.field.is-invalid .input { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+.field-error { display: none; margin-top: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--danger); }
+.field.is-invalid .field-error { display: block; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices .chip { min-height: 44px; }
+.field.is-invalid .chip { border-color: var(--danger); }

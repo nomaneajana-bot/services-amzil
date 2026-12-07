@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#F5F3EF"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<title>Détails de la mission • Services Amzil</title>
+<title>Votre demande • Services Amzil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -20,93 +20,112 @@
 <header class="app-header">
   <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-2">
     <a class="back-link" href="index.html"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>Services</a>
-    <a class="icon-btn" href="tel:+212522000000" aria-label="Appeler la conciergerie">
+    <a class="icon-btn" href="tel:+212522000000" data-contact="tel" aria-label="Appeler la conciergerie">
       <span class="material-symbols-outlined" aria-hidden="true">call</span>
     </a>
   </div>
 </header>
 
-<main class="mx-auto max-w-lg space-y-3 px-5 pb-48 pt-5">
-  <div class="px-1 pb-1">
-    <h1 class="text-title font-semibold">Vérifiez, puis on s'en occupe</h1>
-    <p class="tnum mt-1 text-small text-ink-2">Référence #AMZ-4821</p>
-  </div>
+<main class="mx-auto max-w-lg px-5 pb-48 pt-5">
+  <form id="bookingForm" novalidate>
+    <div class="px-1 pb-4">
+      <h1 class="text-title font-semibold">Où et quand passer ?</h1>
+      <p class="mt-1 text-small text-ink-2">Quelques infos, et votre demande part sur WhatsApp. Amzil vous confirme le créneau.</p>
+    </div>
 
-  <section class="card p-4">
-    <div class="flex items-start justify-between gap-3">
+    <section class="card flex items-center justify-between gap-3 p-4">
       <div class="min-w-0">
         <p class="label">Mission</p>
-        <p id="serviceName" class="mt-1 text-head font-semibold">Visite technique</p>
-        <p class="mt-1 text-small text-ink-2">Enlèvement, passage au centre et retour des clés</p>
+        <p id="serviceName" class="mt-1 truncate text-head font-semibold">Visite technique</p>
+        <a class="link text-small" href="index.html">Changer</a>
       </div>
       <p id="servicePrice" class="tnum shrink-0 text-head font-semibold">350 MAD</p>
-    </div>
-    <span class="status status-neutral mt-3">Vous payez au retour de la voiture</span>
+    </section>
 
-    <div class="divide mt-4 border-t border-line">
-      <div class="flex items-center justify-between gap-3 py-3">
-        <div>
-          <p class="label">Véhicule</p>
-          <p class="mt-0.5 text-body font-semibold">Dacia Duster</p>
+    <section class="card mt-3 p-4">
+      <label class="field" id="f-name">
+        <span class="field-label">Votre nom</span>
+        <input class="input" name="name" autocomplete="name" placeholder="Prénom et nom" required/>
+        <span class="field-error">Indiquez votre nom pour que le chauffeur vous trouve.</span>
+      </label>
+      <label class="field" id="f-car">
+        <span class="field-label">Votre voiture</span>
+        <input class="input" name="car" placeholder="Marque et modèle, ex. Dacia Duster" required/>
+        <span class="field-error">Quelle voiture passe-t-on chercher ?</span>
+      </label>
+      <label class="field" id="f-plate">
+        <span class="field-label">Immatriculation <span class="opt">· facultatif</span></span>
+        <input class="input tnum" dir="ltr" name="plate" placeholder="ex. 12345 | أ | 6" autocapitalize="characters"/>
+      </label>
+    </section>
+
+    <section class="card mt-3 p-4">
+      <div class="field" id="f-city">
+        <span class="field-label" id="cityLabel">Ville</span>
+        <div class="choices" role="group" aria-labelledby="cityLabel">
+          <button class="chip" type="button" data-group="city" data-value="Casablanca" aria-pressed="true">Casablanca</button>
+          <button class="chip" type="button" data-group="city" data-value="Rabat" aria-pressed="false">Rabat</button>
         </div>
-        <span dir="ltr" class="plate"><span>67290</span><span class="sep">|</span><bdi>أ</bdi><span class="sep">|</span><span>6</span></span>
       </div>
-      <div class="py-3">
-        <p class="label">Enlèvement</p>
-        <p class="mt-0.5 text-body font-medium">Angle Bd Zerktouni &amp; Bd d'Anfa, Maârif, Casablanca</p>
+      <label class="field" id="f-address">
+        <span class="field-label">Adresse de prise en charge</span>
+        <textarea class="input" name="address" autocomplete="street-address" placeholder="Rue, numéro, quartier. Domicile ou bureau." required></textarea>
+        <span class="field-error">Où la voiture est-elle garée ?</span>
+      </label>
+      <label class="field" id="f-day">
+        <span class="field-label">Jour</span>
+        <input class="input tnum" type="date" name="day" required/>
+        <span class="field-error">Choisissez un jour, à partir d'aujourd'hui.</span>
+      </label>
+      <div class="field" id="f-slot">
+        <span class="field-label" id="slotLabel">Créneau</span>
+        <div class="choices" role="group" aria-labelledby="slotLabel">
+          <button class="chip" type="button" data-group="slot" data-value="matin" aria-pressed="false">Matin · 8h–12h</button>
+          <button class="chip" type="button" data-group="slot" data-value="aprem" aria-pressed="false">Après-midi · 12h–16h</button>
+          <button class="chip" type="button" data-group="slot" data-value="soir" aria-pressed="false">Fin de journée · 16h–19h</button>
+        </div>
+        <span class="field-error">Choisissez un créneau.</span>
       </div>
-      <div class="py-3">
-        <p class="label">Créneau</p>
-        <p class="tnum mt-0.5 text-body font-semibold">Aujourd'hui, 15:30</p>
-      </div>
-    </div>
+      <label class="field" id="f-note">
+        <span class="field-label">Un détail pour le chauffeur <span class="opt">· facultatif</span></span>
+        <input class="input" name="note" placeholder="Parking -2, clés à l'accueil…"/>
+      </label>
+    </section>
 
-    <div class="well mt-1 flex items-center gap-3 p-3">
-      <span class="avatar">YE</span>
-      <div class="min-w-0 flex-1">
-        <p class="flex items-center gap-1 text-body font-semibold">
-          <span class="truncate">Youssef El Amrani</span>
-          <span class="material-symbols-outlined ms-fill text-ok" aria-label="Vérifié">verified</span>
-        </p>
-        <p class="text-caption text-ink-2">Chauffeur salarié Amzil · identité et permis vérifiés</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="card flex items-start gap-3 p-4">
-    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-accent-soft text-accent"><span class="material-symbols-outlined" aria-hidden="true">shield</span></span>
-    <div>
-      <p class="text-small font-semibold">Assurée AXA Circulation &amp; Tous Risques, du départ jusqu'au retour des clés.</p>
-      <p class="mt-1 text-small text-ink-2">Avant de démarrer, Youssef vous envoie l'état des lieux : 18 points, 8 photos.</p>
-    </div>
-  </section>
-
-  <section id="nextStep" hidden class="card enter p-4">
-    <div class="flex items-start gap-3">
-      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ok-soft text-ok"><span class="material-symbols-outlined" aria-hidden="true">check</span></span>
+    <section class="card mt-3 flex items-start gap-3 p-4">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-accent-soft text-accent"><span class="material-symbols-outlined" aria-hidden="true">shield</span></span>
       <div>
-        <p class="text-body font-semibold">Demande partie</p>
-        <p class="mt-0.5 text-small text-ink-2">La conciergerie vous confirme le créneau sur WhatsApp. Vous pouvez suivre la mission dès maintenant.</p>
+        <p class="text-small font-semibold">Assurée AXA du départ jusqu'au retour des clés.</p>
+        <p class="mt-1 text-small text-ink-2">Vous payez au retour de la voiture, pas avant.</p>
       </div>
-    </div>
-    <div class="mt-4 grid gap-2">
-      <a class="btn btn-primary" href="suivi.html">Suivre la mission</a>
-      <a class="btn btn-secondary" href="missions.html">Voir mes missions</a>
+    </section>
+  </form>
+
+  <!-- Success state -->
+  <section id="sentState" class="is-hidden">
+    <div class="card done enter">
+      <div class="done-mark"><span class="material-symbols-outlined" aria-hidden="true">send</span></div>
+      <p class="text-title font-semibold">Demande prête</p>
+      <p class="mx-auto mt-2 max-w-xs text-small text-ink-2">Appuyez sur « Envoyer » dans WhatsApp. Amzil vous confirme ensuite le créneau.</p>
+      <p class="tnum mt-4 text-caption text-ink-3" id="sentRef"></p>
+      <div class="mt-6 grid gap-2">
+        <a class="btn btn-primary" href="missions.html">Voir ma demande</a>
+        <a class="btn btn-secondary" id="resend" href="#" target="_blank" rel="noopener noreferrer">Rouvrir WhatsApp</a>
+      </div>
     </div>
   </section>
 
-  <a class="btn btn-quiet btn-block" href="tel:+212522000000">Changer l'heure ou l'adresse</a>
-  <p class="pb-2 text-center text-small text-ink-2">
-    Une question ? <a class="link tnum" href="tel:+212522000000">05 22 00 00 00</a>
+  <p class="pb-2 pt-6 text-center text-small text-ink-2">
+    Plus simple au téléphone ? <a class="link tnum" href="tel:+212522000000" data-contact="tel" data-contact-label>05 22 00 00 00</a>
   </p>
 </main>
 
 <div class="dock">
-  <div class="mx-auto max-w-lg px-5 pb-3 pt-3">
-    <a id="waLink" class="btn btn-primary btn-block" href="https://wa.me/212600000000" rel="noopener noreferrer" target="_blank">
+  <div class="mx-auto max-w-lg px-5 pb-3 pt-3" id="ctaBar">
+    <button class="btn btn-primary btn-block" type="submit" form="bookingForm" id="sendBtn">
       Envoyer la demande sur WhatsApp
       <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-    </a>
+    </button>
   </div>
   <nav class="tabbar safe-bottom" aria-label="Navigation">
     <div class="mx-auto grid max-w-lg grid-cols-3 px-4">
@@ -119,24 +138,112 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('bookingForm');
   var params = new URLSearchParams(window.location.search);
   var saved = AmzilUX.loadBooking();
   var service = params.get('service') || (saved && saved.service) || 'Visite Technique VIP';
   var price = params.get('price') || (saved && saved.price) || '350 MAD';
-  var plate = '67290 | ‎أ‎ | 6';
   document.getElementById('serviceName').textContent = AmzilUX.labelFor(service);
   document.getElementById('servicePrice').textContent = price;
   AmzilUX.saveBooking(service, price);
-  var message = 'Bonjour Services Amzil, je confirme la mission ' + service + ' pour le Dacia Duster immatriculé ' + plate + ", aujourd'hui à 15h30.";
-  var wa = document.getElementById('waLink');
-  wa.href = 'https://wa.me/212600000000?text=' + encodeURIComponent(message);
 
-  wa.addEventListener('click', function () {
-    var panel = document.getElementById('nextStep');
-    panel.hidden = false;
-    setTimeout(function () {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 80);
+  // Dates: from today, default tomorrow.
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  var today = new Date();
+  var tomorrow = new Date(today.getTime() + 86400000);
+  form.day.min = iso(today);
+  form.day.value = iso(tomorrow);
+
+  // Choice chips
+  var picked = { city: 'Casablanca', slot: '' };
+  document.querySelectorAll('[data-group]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var g = chip.getAttribute('data-group');
+      document.querySelectorAll('[data-group="' + g + '"]').forEach(function (c) {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      picked[g] = chip.getAttribute('data-value');
+      document.getElementById('f-' + g).classList.remove('is-invalid');
+    });
+  });
+  function pick(group, value) {
+    var chip = document.querySelector('[data-group="' + group + '"][data-value="' + value + '"]');
+    if (chip) chip.click();
+  }
+
+  // Prefill from the last request.
+  var profile = AmzilUX.loadProfile();
+  if (profile) {
+    ['name', 'car', 'plate', 'address'].forEach(function (k) { if (profile[k]) form[k].value = profile[k]; });
+    if (profile.city) pick('city', profile.city);
+  }
+
+  // Clear an error as soon as the field is fixed.
+  form.addEventListener('input', function (e) {
+    var field = e.target.closest('.field');
+    if (field) field.classList.remove('is-invalid');
+  });
+
+  function validate() {
+    var firstBad = null;
+    function check(id, ok) {
+      var el = document.getElementById(id);
+      el.classList.toggle('is-invalid', !ok);
+      if (!ok && !firstBad) firstBad = el;
+    }
+    check('f-name', form.name.value.trim().length > 1);
+    check('f-car', form.car.value.trim().length > 1);
+    check('f-address', form.address.value.trim().length > 4);
+    check('f-day', !!form.day.value && form.day.value >= iso(today));
+    check('f-slot', !!picked.slot);
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var input = firstBad.querySelector('input, textarea, button');
+      if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 250);
+    }
+    return !firstBad;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+
+    var req = {
+      ref: 'AMZ-' + String(Date.now()).slice(-5),
+      service: service,
+      price: price,
+      name: form.name.value.trim(),
+      car: form.car.value.trim(),
+      plate: form.plate.value.trim(),
+      city: picked.city,
+      address: form.address.value.trim(),
+      day: form.day.value,
+      slot: picked.slot,
+      note: form.note.value.trim(),
+      sentAt: Date.now()
+    };
+
+    var lines = [
+      'Bonjour Services Amzil, nouvelle demande ' + req.ref + ' :',
+      '• Mission : ' + AmzilUX.labelFor(req.service) + ' (' + req.price + ')',
+      '• Nom : ' + req.name,
+      '• Voiture : ' + req.car + (req.plate ? ' · ' + AmzilUX.plate(req.plate) : ''),
+      '• Adresse : ' + req.address + ', ' + req.city,
+      '• Créneau : ' + AmzilUX.formatSlot(req)
+    ];
+    if (req.note) lines.push('• Note : ' + req.note);
+    var url = AmzilUX.waLink(lines.join('\n'));
+
+    AmzilUX.saveProfile({ name: req.name, car: req.car, plate: req.plate, city: req.city, address: req.address });
+    AmzilUX.addRequest(req);
+
+    document.getElementById('resend').href = url;
+    document.getElementById('sentRef').textContent = 'Référence ' + req.ref + ' · ' + AmzilUX.formatSlot(req);
+    form.classList.add('is-hidden');
+    document.getElementById('ctaBar').classList.add('is-hidden');
+    document.getElementById('sentState').classList.remove('is-hidden');
+    window.scrollTo({ top: 0 });
+    window.open(url, '_blank');
   });
 });
 </script>

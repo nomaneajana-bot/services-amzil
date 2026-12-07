@@ -1,7 +1,20 @@
 (function (global) {
+  /* ------------------------------------------------------------------
+     PILOT CONFIG — the only place contact details live.
+     whatsapp: international format, digits only (no +, no spaces).
+     ------------------------------------------------------------------ */
+  var CONFIG = {
+    whatsapp: '212600000000',          // TODO: Amzil's real WhatsApp number
+    phone: '+212522000000',            // TODO: Amzil's real phone number
+    phoneDisplay: '05 22 00 00 00'     // how the phone number is written in the app
+  };
+
   var toastTimer = null;
   var BOOKING_KEY = 'amzil.booking';
+  var PROFILE_KEY = 'amzil.profile';
+  var REQUESTS_KEY = 'amzil.requests';
 
+  /* ---------- Toast ---------- */
   function ensureToast() {
     var el = document.getElementById('toast');
     if (!el) {
@@ -25,25 +38,38 @@
     }, ms || 2800);
   }
 
-  function saveBooking(service, price) {
+  /* ---------- Storage ---------- */
+  function readJSON(store, key, fallback) {
     try {
-      sessionStorage.setItem(
-        BOOKING_KEY,
-        JSON.stringify({ service: service, price: price, ts: Date.now() })
-      );
-    } catch (e) {}
-  }
-
-  function loadBooking() {
-    try {
-      var raw = sessionStorage.getItem(BOOKING_KEY);
-      return raw ? JSON.parse(raw) : null;
+      var raw = store.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
     } catch (e) {
-      return null;
+      return fallback;
     }
   }
+  function writeJSON(store, key, value) {
+    try { store.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
 
-  /* Client-facing names for the booking ids sent to WhatsApp. */
+  function saveBooking(service, price) {
+    writeJSON(sessionStorage, BOOKING_KEY, { service: service, price: price, ts: Date.now() });
+  }
+  function loadBooking() { return readJSON(sessionStorage, BOOKING_KEY, null); }
+
+  function loadProfile() { return readJSON(localStorage, PROFILE_KEY, null); }
+  function saveProfile(profile) { writeJSON(localStorage, PROFILE_KEY, profile); }
+
+  function loadRequests() { return readJSON(localStorage, REQUESTS_KEY, []); }
+  function addRequest(req) {
+    var list = loadRequests();
+    list.unshift(req);
+    writeJSON(localStorage, REQUESTS_KEY, list.slice(0, 20));
+  }
+  function removeRequest(ref) {
+    writeJSON(localStorage, REQUESTS_KEY, loadRequests().filter(function (r) { return r.ref !== ref; }));
+  }
+
+  /* ---------- Labels and formatting ---------- */
   var LABELS = {
     'Visite Technique VIP': 'Visite technique',
     'Remplacement Batterie': 'Batterie',
@@ -54,30 +80,79 @@
   };
   function labelFor(service) { return LABELS[service] || service; }
 
-  /* Error state: offline banner, shared by every screen. */
+  var SLOTS = {
+    matin: 'matin (8h–12h)',
+    aprem: 'après-midi (12h–16h)',
+    soir: 'fin de journée (16h–19h)'
+  };
+  function formatDay(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T12:00:00');
+    var today = new Date(); today.setHours(12, 0, 0, 0);
+    var diff = Math.round((d - today) / 86400000);
+    if (diff === 0) return "aujourd'hui";
+    if (diff === 1) return 'demain';
+    return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+  function formatSlot(req) {
+    return formatDay(req.day) + ', ' + (SLOTS[req.slot] || req.slot);
+  }
+
+  /* Keep Moroccan plates in reading order (Arabic letter between digits). */
+  function plate(text) {
+    return (text || '').replace(/([\u0600-\u06FF]+)/g, '\u200E$1\u200E');
+  }
+
+  function waLink(text) {
+    return 'https://wa.me/' + CONFIG.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+
+  /* ---------- Contact links: data-contact="tel" | "wa", data-contact-label ---------- */
+  function wireContacts() {
+    document.querySelectorAll('[data-contact="tel"]').forEach(function (a) { a.href = 'tel:' + CONFIG.phone; });
+    document.querySelectorAll('[data-contact="wa"]').forEach(function (a) {
+      a.href = waLink(a.getAttribute('data-wa-text') || '');
+    });
+    document.querySelectorAll('[data-contact-label]').forEach(function (el) { el.textContent = CONFIG.phoneDisplay; });
+  }
+
+  /* ---------- Error state: offline banner, shared by every screen ---------- */
   function setupOffline() {
     var banner = document.createElement('div');
     banner.className = 'banner-offline';
     banner.setAttribute('role', 'alert');
     banner.innerHTML =
       '<span class="material-symbols-outlined" aria-hidden="true">cloud_off</span>' +
-      '<span>Hors ligne. On garde la mission à jour, elle se rafraîchit dès le retour du réseau.</span>';
+      '<span>Hors ligne. Votre demande partira dès le retour du réseau, rien n\'est perdu.</span>';
     document.body.appendChild(banner);
     function sync() { banner.classList.toggle('is-on', navigator.onLine === false); }
     global.addEventListener('online', function () {
       sync();
-      showToast('Réseau retrouvé. Tout est à jour.');
+      showToast('Réseau retrouvé.');
     });
     global.addEventListener('offline', sync);
     sync();
   }
 
-  document.addEventListener('DOMContentLoaded', setupOffline);
+  document.addEventListener('DOMContentLoaded', function () {
+    wireContacts();
+    setupOffline();
+  });
 
   global.AmzilUX = {
+    config: CONFIG,
     showToast: showToast,
     saveBooking: saveBooking,
     loadBooking: loadBooking,
-    labelFor: labelFor
+    loadProfile: loadProfile,
+    saveProfile: saveProfile,
+    loadRequests: loadRequests,
+    addRequest: addRequest,
+    removeRequest: removeRequest,
+    labelFor: labelFor,
+    formatDay: formatDay,
+    formatSlot: formatSlot,
+    waLink: waLink,
+    plate: plate
   };
 })(window);

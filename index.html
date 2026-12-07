@@ -23,7 +23,7 @@
       <span class="flex h-8 w-8 items-center justify-center rounded-sm bg-ink text-caption font-bold text-white">SA</span>
       <span class="text-head font-semibold">Services Amzil</span>
     </div>
-    <a class="icon-btn" href="tel:+212522000000" aria-label="Appeler la conciergerie">
+    <a class="icon-btn" href="tel:+212522000000" data-contact="tel" aria-label="Appeler la conciergerie">
       <span class="material-symbols-outlined" aria-hidden="true">call</span>
     </a>
   </div>
@@ -34,15 +34,15 @@
   <h1 class="enter mt-2 text-display font-semibold">On prend la voiture.<br/>Vous gardez la journée.</h1>
   <p class="enter mt-3 text-small text-ink-2">Un chauffeur salarié Amzil vient la chercher chez vous ou au bureau (Anfa, Maârif, Bouskoura), s'occupe de tout, et vous la rend avec le rapport.</p>
 
-  <a class="live-pill enter mt-6" href="suivi.html" aria-label="Suivre la mission en cours AMZ-4821">
+  <a class="live-pill enter mt-6 is-hidden" id="lastRequest" href="missions.html">
     <span class="live-beacon" aria-hidden="true"></span>
     <span class="min-w-0 flex-1">
       <span class="flex items-center justify-between gap-2">
-        <span class="truncate text-body font-semibold">Convoyage vers le centre</span>
-        <span class="tnum shrink-0 text-caption font-semibold text-accent">15:56</span>
+        <span class="truncate text-body font-semibold" id="lrTitle">Demande envoyée</span>
+        <span class="tnum shrink-0 text-caption font-semibold text-accent" id="lrRef"></span>
       </span>
-      <span class="mt-0.5 block truncate text-caption text-ink-2">#AMZ-4821 · Youssef est sur le Bd Zerktouni</span>
-      <span class="mini-rail" aria-hidden="true"><span class="is-done"></span><span class="is-now"></span><span></span><span></span></span>
+      <span class="mt-0.5 block truncate text-caption text-ink-2" id="lrMeta"></span>
+      <span class="mini-rail" aria-hidden="true"><span class="is-now"></span><span></span><span></span><span></span></span>
     </span>
     <span class="material-symbols-outlined text-ink-3" aria-hidden="true">chevron_right</span>
   </a>
@@ -141,11 +141,10 @@
         <span class="material-symbols-outlined mt-px text-accent" aria-hidden="true">shield</span>
         <p class="text-small text-ink-2"><span class="font-semibold text-ink">Assurée AXA Convoyage</span> du départ jusqu'à ce que les clés vous reviennent.</p>
       </div>
-      <a class="row-link flex items-start gap-3 px-4 py-3.5" href="etat-des-lieux.html">
+      <div class="flex items-start gap-3 px-4 py-3.5">
         <span class="material-symbols-outlined mt-px text-accent" aria-hidden="true">photo_camera</span>
-        <p class="flex-1 text-small text-ink-2"><span class="font-semibold text-ink">État des lieux photo</span> sur WhatsApp avant que la voiture ne bouge : carrosserie, jantes, jauge.</p>
-        <span class="material-symbols-outlined text-ink-3" aria-hidden="true">chevron_right</span>
-      </a>
+        <p class="text-small text-ink-2"><span class="font-semibold text-ink">État des lieux photo</span> sur WhatsApp avant que la voiture ne bouge : carrosserie, jantes, jauge.</p>
+      </div>
       <div class="flex items-start gap-3 px-4 py-3.5">
         <span class="material-symbols-outlined mt-px text-accent" aria-hidden="true">payments</span>
         <p class="text-small text-ink-2"><span class="font-semibold text-ink">Vous payez au retour</span>, une fois la voiture devant vous.</p>
@@ -211,6 +210,14 @@
     var saved = AmzilUX.loadBooking();
     var match = saved && rows.filter(function (r) { return r.getAttribute('data-service') === saved.service; })[0];
     selectService(match || rows[0]);
+
+    var last = AmzilUX.loadRequests()[0];
+    if (last) {
+      document.getElementById('lrTitle').textContent = AmzilUX.labelFor(last.service);
+      document.getElementById('lrRef').textContent = last.ref;
+      document.getElementById('lrMeta').textContent = AmzilUX.formatSlot(last).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · envoyée, en attente';
+      document.getElementById('lastRequest').classList.remove('is-hidden');
+    }
   });
 </script>
 </body>

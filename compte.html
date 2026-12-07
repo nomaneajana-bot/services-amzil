@@ -20,7 +20,7 @@
 <header class="app-header">
   <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-3">
     <h1 class="text-title font-semibold">Compte</h1>
-    <a class="icon-btn" href="tel:+212522000000" aria-label="Appeler la conciergerie">
+    <a class="icon-btn" href="tel:+212522000000" data-contact="tel" aria-label="Appeler la conciergerie">
       <span class="material-symbols-outlined" aria-hidden="true">call</span>
     </a>
   </div>
@@ -28,37 +28,66 @@
 
 <main class="mx-auto max-w-lg space-y-3 px-5 pb-28 pt-5">
   <section class="card flex items-center gap-4 p-4">
-    <span class="avatar h-14 w-14 text-head">CA</span>
-    <div>
-      <p class="text-head font-semibold">Client Amzil</p>
-      <p class="mt-0.5 text-small text-ink-2">Casablanca</p>
+    <span class="avatar h-14 w-14 text-head" id="pInitials"><span class="material-symbols-outlined" aria-hidden="true">person</span></span>
+    <div class="min-w-0">
+      <p class="truncate text-head font-semibold" id="pName">Bienvenue</p>
+      <p class="mt-0.5 text-small text-ink-2" id="pCity">Vos infos se remplissent à votre première demande.</p>
     </div>
   </section>
 
   <section class="card divide overflow-hidden">
-    <div class="px-4 py-3.5">
+    <div class="px-4 py-3.5" id="pCarRow">
       <p class="label">Véhicule</p>
       <div class="mt-1 flex items-center justify-between gap-3">
-        <p class="text-head font-semibold">Dacia Duster</p>
-        <span dir="ltr" class="plate"><span>67290</span><span class="sep">|</span><bdi>أ</bdi><span class="sep">|</span><span>6</span></span>
+        <p class="text-head font-semibold" id="pCar">Pas encore renseigné</p>
+        <span dir="ltr" class="plate is-hidden" id="pPlate"></span>
       </div>
+      <p class="mt-1 text-caption text-ink-3" id="pAddress"></p>
     </div>
-    <a class="row-link flex min-h-14 items-center justify-between gap-3 px-4 py-3.5" href="tel:+212522000000" aria-label="Appeler la conciergerie au 05 22 00 00 00">
+    <a class="row-link flex min-h-14 items-center justify-between gap-3 px-4 py-3.5" href="tel:+212522000000" data-contact="tel">
       <span>
         <span class="label block">Conciergerie</span>
-        <span class="tnum mt-1 block text-head font-semibold">05 22 00 00 00</span>
+        <span class="tnum mt-1 block text-head font-semibold" data-contact-label>05 22 00 00 00</span>
       </span>
       <span class="material-symbols-outlined text-ink-3" aria-hidden="true">call</span>
     </a>
-    <div class="flex items-center justify-between gap-3 px-4 py-3.5">
+    <a class="row-link flex min-h-14 items-center justify-between gap-3 px-4 py-3.5" href="https://wa.me/212600000000" data-contact="wa" target="_blank" rel="noopener noreferrer">
       <span>
-        <span class="label block">Rappels d'échéances</span>
-        <span class="mt-1 block text-small text-ink-2">Sur WhatsApp, 30 jours avant</span>
+        <span class="label block">WhatsApp</span>
+        <span class="mt-1 block text-small text-ink-2">Pour tout changement, écrivez-nous</span>
       </span>
-      <span class="status status-ok">Activés</span>
-    </div>
+      <span class="material-symbols-outlined text-ink-3" aria-hidden="true">chat</span>
+    </a>
   </section>
+
+  <button class="btn btn-quiet btn-block is-hidden" type="button" id="forget">Effacer mes infos de ce téléphone</button>
 </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var p = AmzilUX.loadProfile();
+  if (!p) return;
+  var initials = p.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+  document.getElementById('pInitials').textContent = initials;
+  document.getElementById('pName').textContent = p.name;
+  document.getElementById('pCity').textContent = p.city;
+  document.getElementById('pCar').textContent = p.car;
+  document.getElementById('pAddress').textContent = 'Prise en charge habituelle : ' + p.address;
+  if (p.plate) {
+    var plate = document.getElementById('pPlate');
+    plate.textContent = AmzilUX.plate(p.plate);
+    plate.classList.remove('is-hidden');
+  }
+  var forget = document.getElementById('forget');
+  forget.classList.remove('is-hidden');
+  forget.addEventListener('click', function () {
+    if (!window.confirm('Effacer votre nom, voiture, adresse et demandes de ce téléphone ?')) return;
+    localStorage.removeItem('amzil.profile');
+    localStorage.removeItem('amzil.requests');
+    window.location.reload();
+  });
+});
+</script>
 
 <div class="dock">
   <nav class="tabbar safe-bottom" aria-label="Navigation">

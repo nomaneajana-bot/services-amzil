@@ -123,6 +123,19 @@ Notification triggers (sent on WhatsApp today, push later), written as the conci
 | Car returned | « Votre Duster est garé devant chez vous. Clés remises à 17:15. » |
 | Échéance in 30 days | « Votre vignette expire le 31 janvier. On s'en occupe ? » |
 
+## Forms
+
+Fields are `.field` > `.field-label` + `.input` + `.field-error`. Inputs are 48px tall with 16px text (stops iOS zoom), a 1px `--line` border and an accent focus ring. Choices with fewer than four options are `.chip` buttons, not selects. Errors appear under the field only after the client tries to send, in `--danger`, worded as the question the driver would ask (« Où la voiture est-elle garée ? »), and clear as soon as the field is fixed.
+
+## Pilot mode (current)
+
+The pilot is WhatsApp-first with no backend:
+
+- `mission.html` is the booking form. Sending builds one complete WhatsApp message to Amzil and stores the request and the client's details in `localStorage` on their phone.
+- `missions.html` lists the client's own requests as « En attente de confirmation », with « Relancer » and « Annuler » (both go through WhatsApp).
+- `suivi.html`, `etat-des-lieux.html` and `restitution.html` are design references with demo data. Nothing in the pilot links to them. They come back once missions can be updated from Amzil's side.
+- Contact numbers live only in `CONFIG` at the top of `ux.js`. Links use `data-contact="tel"` or `data-contact="wa"`.
+
 ## Files
 
 - `theme.js` — the Tailwind config (locked scales). Loaded right after the Tailwind CDN script on every page.

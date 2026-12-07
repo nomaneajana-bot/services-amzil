@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function () {
     AmzilUX.showToast('Le PV #AMZ-4821 part sur votre WhatsApp.');
   });
   document.getElementById('reportRemark').addEventListener('click', function () {
-    window.location.href = 'https://wa.me/212600000000?text=' + encodeURIComponent("Bonjour, je souhaite signaler une marque non notée sur l'état des lieux #AMZ-4821.");
+    window.location.href = AmzilUX.waLink("Bonjour, je souhaite signaler une marque non notée sur l'état des lieux #AMZ-4821.");
   });
   document.querySelectorAll('[data-filter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
