@@ -55,7 +55,7 @@ The app offers what Amzil is sure about, each with the flow that fits how the ne
 
 | Service | Flow | What the client goes through |
 |---|---|---|
-| Batterie | **SOS** | The car won't start, right now. A red card on top of home (« Ma voiture ne démarre pas »). The form asks what happens at the key (4 plain choices), the car (model, year, fuel if known), where it is (address and/or shared GPS position) and a name. No slot: « Dès que possible ». The message to Amzil opens with « SOS BATTERIE ». |
+| Batterie | **SOS** | The car won't start, right now. A small red « SOS » button sits in the top bar of every main screen (one tap from anywhere, without shouting over the page), and Batterie is also a normal tile.  The form asks what happens at the key (4 plain choices), the car (model, year, fuel if known), where it is (address and/or shared GPS position) and a name. No slot: « Dès que possible ». The message to Amzil opens with « SOS BATTERIE ». |
 | Freins | **Devis** | Car model and year, front/back/don't know, what they notice, then where *and when*. Asking for a slot is the filter against people who only want a price: Amzil sends the price before coming, the client says yes, the driver comes at that slot. |
 | Pare-brise | **Devis** | Same quote flow: impact / fissure / broken, the insurer (often pays), where and when. |
 | Visite technique | **Visite** | Fixed price (350 MAD), where and when, done. |
@@ -81,7 +81,7 @@ Mission tickets follow the flow: Visite « Envoyée → Confirmée → En route 
 | `--paper` | `#F3EFE6` | App canvas (warm sand) |
 | `--well` | `#F7F4EE` | Inputs, info cells inside a card |
 | `--line` | `#E6E0D2` | Input borders, ghost buttons |
-| `--sos` / `--sos-deep` | `#C8262C` / `#8E1519` | **SOS only**: the battery card, ribbon and « Dès que possible » banner. Never decorative |
+| `--sos` / `--sos-deep` | `#C8262C` / `#8E1519` | **SOS only**: the top-bar SOS button, the SOS ribbon and « Dès que possible » banner. Never decorative |
 | `--ok` / `--ok-tint` | `#0F8A5A` / `#DDF5EA` | Insurance and success notes, WhatsApp bubble family |
 | `--danger` / `--danger-tint` | `#C42B30` / `#FDE6E6` | Errors only |
 

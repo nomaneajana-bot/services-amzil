@@ -332,6 +332,11 @@ textarea.in { min-height: 84px; resize: vertical; }
 .tile.wide .icon-disc { grid-row: span 3; }
 .tile.wide .pr { justify-self: start; margin-top: 6px; }
 
+.top-acts { display: flex; align-items: center; gap: 10px; }
+.sos-pill { display: inline-flex; align-items: center; gap: 4px; min-height: 46px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--sos); color: #fff; font-weight: 900; font-size: 15px; letter-spacing: .02em; text-decoration: none; box-shadow: 0 3px 0 var(--sos-deep); transition: transform .15s var(--glide), box-shadow .15s var(--glide); }
+.sos-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--sos-deep); }
+.sos-pill .ms { font-size: 20px; animation: hazard 1.2s steps(1) 3; }
+
 /* Ribbon and ticket in SOS mode */
 .ribbon.sos-mode { background: var(--sos); box-shadow: 0 5px 0 var(--sos-deep); }
 .ribbon.sos-mode small { color: #FFD0D0; }

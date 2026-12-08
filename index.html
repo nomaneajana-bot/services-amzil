@@ -22,7 +22,10 @@
 <div class="m-wrap pad-dock">
   <header class="m-top">
     <a href="index.html" class="mark" dir="ltr" aria-label="Services Amzil, accueil"><span>AMZIL</span><bdi>أ</bdi></a>
-    <a class="round" href="tel:+212522000000" data-contact="tel" aria-label="Appeler Amzil"><span class="ms" aria-hidden="true">call</span></a>
+    <span class="top-acts">
+      <a class="sos-pill" href="mission.html?service=Remplacement+Batterie&amp;price=D%C3%A8s+690+MAD" aria-label="SOS batterie : ma voiture ne démarre pas"><span class="ms" aria-hidden="true">warning</span>SOS</a>
+      <a class="round" href="tel:+212522000000" data-contact="tel" aria-label="Appeler Amzil"><span class="ms" aria-hidden="true">call</span></a>
+    </span>
   </header>
 
   <main>
@@ -45,35 +48,33 @@
       <span class="ms" aria-hidden="true" style="color:var(--ink-3)">chevron_right</span>
     </a>
 
-    <a class="sos" href="mission.html?service=Remplacement+Batterie&amp;price=D%C3%A8s+690+MAD">
-      <span class="haz" aria-hidden="true"><span class="ms">warning</span></span>
-      <span>
-        <b>Ma voiture ne démarre pas</b>
-        <small>Dites-nous où elle est. On achète la bonne batterie et on vient la poser.</small>
-        <span class="go">SOS batterie<span class="ms" aria-hidden="true">arrow_forward</span></span>
-      </span>
-    </a>
-
     <section class="sec" aria-labelledby="pickTitle">
       <div class="sec-h">
-        <h2 id="pickTitle">Nos autres services</h2>
+        <h2 id="pickTitle">Qu'est-ce qu'on fait ?</h2>
       </div>
       <div class="tiles" role="radiogroup" aria-labelledby="pickTitle" id="servicesGroup">
-        <button class="tile wide" style="--i:0" type="button" role="radio" aria-checked="true" data-service="Visite Technique VIP" data-price="350 MAD">
+        <button class="tile" style="--i:0" type="button" role="radio" aria-checked="true" data-service="Visite Technique VIP" data-price="350 MAD">
           <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
           <span class="icon-disc" data-art="icon" data-name="visite"></span>
           <span class="nm">Visite technique</span>
-          <span class="ds">On l'emmène au centre et on vous la ramène, vignette posée.</span>
+          <span class="ds">Aller-retour au centre, vignette posée</span>
           <span class="pr tnum">350 MAD</span>
         </button>
-        <button class="tile" style="--i:1" type="button" role="radio" aria-checked="false" data-service="Plaquettes de frein" data-price="Prix sur WhatsApp">
+        <button class="tile" style="--i:1" type="button" role="radio" aria-checked="false" data-service="Remplacement Batterie" data-price="Dès 690 MAD">
+          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
+          <span class="icon-disc" data-art="icon" data-name="battery"></span>
+          <span class="nm">Batterie</span>
+          <span class="ds">Elle ne démarre plus&nbsp;? On vient avec la bonne</span>
+          <span class="pr tnum">Dès 690 MAD</span>
+        </button>
+        <button class="tile" style="--i:2" type="button" role="radio" aria-checked="false" data-service="Plaquettes de frein" data-price="Prix sur WhatsApp">
           <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
           <span class="icon-disc" data-art="icon" data-name="brakes"></span>
           <span class="nm">Freins</span>
           <span class="ds">Donnez-nous le modèle, on vous envoie le prix</span>
           <span class="pr">Prix sur WhatsApp</span>
         </button>
-        <button class="tile" style="--i:2" type="button" role="radio" aria-checked="false" data-service="Vitrage &amp; Pare-brise" data-price="Prix sur WhatsApp">
+        <button class="tile" style="--i:3" type="button" role="radio" aria-checked="false" data-service="Vitrage &amp; Pare-brise" data-price="Prix sur WhatsApp">
           <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
           <span class="icon-disc" data-art="icon" data-name="glass"></span>
           <span class="nm">Pare-brise</span>
@@ -124,7 +125,7 @@
     document.getElementById('ctaBookingLink').href =
       'mission.html?' + new URLSearchParams({ service: service, price: price }).toString();
     document.getElementById('ctaBookingLink').firstChild.textContent =
-      AmzilUX.flowFor(service) === 'devis' ? 'Mon prix' : 'Réserver';
+      { devis: 'Mon prix', sos: 'SOS', visite: 'Réserver' }[AmzilUX.flowFor(service)];
     AmzilUX.saveBooking(service, price);
   }
 
