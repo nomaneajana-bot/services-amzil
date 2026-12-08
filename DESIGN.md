@@ -13,7 +13,7 @@ What this rules out:
 - Flat white cards with a 1px border and nothing else (the Quiet build).
 - Stock photos, emoji, generic icon-font icons for the services.
 - The dark cinematic hero with orbs and film grain (the very first build).
-- Any second brand colour. Majorelle and saffron are the whole palette.
+- Any second brand colour. Majorelle and saffron are the whole palette; SOS red exists only for the emergency flow.
 
 ## Where the category looks the same (research, Dec 2026)
 
@@ -47,6 +47,25 @@ Amzil's clients already have these apps on their phone. In Morocco, inDrive is u
 3. **The mission ticket (Missions).** Each request is a ticket: a night-blue top with a road, four stops (Envoyée, Confirmée, En route, Rendue) and the client's car parked at the current stop, idling. Below the perforation: service, price, when, where, car with its plate chip, and the next WhatsApp message from Amzil as a real chat bubble.
 4. **The live plate (form).** The plate fills in as the client types, with a small bump on each keystroke and a gloss sweep.
 
+## Services and the three flows (noa, Dec 2026)
+
+Amzil is the **owner** of the business. Copy never presents him as the driver: drivers are « un chauffeur de l'équipe d'Amzil ».
+
+The app offers what Amzil is sure about, each with the flow that fits how the need actually shows up:
+
+| Service | Flow | What the client goes through |
+|---|---|---|
+| Batterie | **SOS** | The car won't start, right now. A red card on top of home (« Ma voiture ne démarre pas »). The form asks what happens at the key (4 plain choices), the car (model, year, fuel if known), where it is (address and/or shared GPS position) and a name. No slot: « Dès que possible ». The message to Amzil opens with « SOS BATTERIE ». |
+| Freins | **Devis** | Car model and year, front/back/don't know, what they notice, then where *and when*. Asking for a slot is the filter against people who only want a price: Amzil sends the price before coming, the client says yes, the driver comes at that slot. |
+| Pare-brise | **Devis** | Same quote flow: impact / fissure / broken, the insurer (often pays), where and when. |
+| Visite technique | **Visite** | Fixed price (350 MAD), where and when, done. |
+
+Dropped from the app: wipers (sold in every parking lot in Morocco) and échéances as a service (the vignette reminder stays on Missions).
+
+SOS and devis both tell the client to send a **photo of the carte grise** in WhatsApp right after the message: the surest way to buy the right part.
+
+Mission tickets follow the flow: Visite « Envoyée → Confirmée → En route → Rendue », SOS « SOS envoyé → On vous répond → En route → Redémarrée », Devis « Envoyée → Prix envoyé → Prise en charge → Rendue ».
+
 ## Color tokens
 
 | Token | Value | Use |
@@ -62,6 +81,7 @@ Amzil's clients already have these apps on their phone. In Morocco, inDrive is u
 | `--paper` | `#F3EFE6` | App canvas (warm sand) |
 | `--well` | `#F7F4EE` | Inputs, info cells inside a card |
 | `--line` | `#E6E0D2` | Input borders, ghost buttons |
+| `--sos` / `--sos-deep` | `#C8262C` / `#8E1519` | **SOS only**: the battery card, ribbon and « Dès que possible » banner. Never decorative |
 | `--ok` / `--ok-tint` | `#0F8A5A` / `#DDF5EA` | Insurance and success notes, WhatsApp bubble family |
 | `--danger` / `--danger-tint` | `#C42B30` / `#FDE6E6` | Errors only |
 

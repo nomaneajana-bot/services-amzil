@@ -72,8 +72,8 @@
   /* ---------- Labels and formatting ---------- */
   var LABELS = {
     'Visite Technique VIP': 'Visite technique',
-    'Remplacement Batterie': 'Batterie',
-    'Plaquettes de frein': 'Plaquettes de frein',
+    'Remplacement Batterie': 'SOS batterie',
+    'Plaquettes de frein': 'Freins',
     "Balais d'essuie-glaces": 'Essuie-glaces',
     'Vitrage & Pare-brise': 'Pare-brise & vitrage',
     'Veille Vignette & Échéances': 'Veille des échéances'
@@ -89,6 +89,20 @@
     'Veille Vignette & Échéances': 'reminders'
   };
   function iconFor(service) { return ICONS[service] || 'visite'; }
+
+  /* Three ways to ask Amzil for help:
+     visite = book a slot at a fixed price; sos = the car won't start, come now;
+     devis = tell us the car and when, we reply with a price before coming. */
+  var FLOWS = {
+    'Visite Technique VIP': 'visite',
+    'Remplacement Batterie': 'sos',
+    'Plaquettes de frein': 'devis',
+    'Vitrage & Pare-brise': 'devis'
+  };
+  function flowFor(service) { return FLOWS[service] || 'visite'; }
+  function whenText(req) {
+    return (req.flow === 'sos') ? 'dès que possible' : formatSlot(req);
+  }
 
   var SLOTS = {
     matin: 'matin (8h–12h)',
@@ -161,6 +175,8 @@
     removeRequest: removeRequest,
     labelFor: labelFor,
     iconFor: iconFor,
+    flowFor: flowFor,
+    whenText: whenText,
     formatDay: formatDay,
     formatSlot: formatSlot,
     waLink: waLink,

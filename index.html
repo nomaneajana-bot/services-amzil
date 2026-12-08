@@ -45,53 +45,40 @@
       <span class="ms" aria-hidden="true" style="color:var(--ink-3)">chevron_right</span>
     </a>
 
+    <a class="sos" href="mission.html?service=Remplacement+Batterie&amp;price=D%C3%A8s+690+MAD">
+      <span class="haz" aria-hidden="true"><span class="ms">warning</span></span>
+      <span>
+        <b>Ma voiture ne démarre pas</b>
+        <small>Dites-nous où elle est. On achète la bonne batterie et on vient la poser.</small>
+        <span class="go">SOS batterie<span class="ms" aria-hidden="true">arrow_forward</span></span>
+      </span>
+    </a>
+
     <section class="sec" aria-labelledby="pickTitle">
       <div class="sec-h">
-        <h2 id="pickTitle">Qu'est-ce qu'on fait&nbsp;?</h2>
-        <small>Prix fixes</small>
+        <h2 id="pickTitle">Nos autres services</h2>
       </div>
       <div class="tiles" role="radiogroup" aria-labelledby="pickTitle" id="servicesGroup">
-        <button class="tile" style="--i:0" type="button" role="radio" aria-checked="true" data-service="Visite Technique VIP" data-price="350 MAD" data-icon="visite">
+        <button class="tile wide" style="--i:0" type="button" role="radio" aria-checked="true" data-service="Visite Technique VIP" data-price="350 MAD">
           <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
           <span class="icon-disc" data-art="icon" data-name="visite"></span>
           <span class="nm">Visite technique</span>
-          <span class="ds">Aller-retour au centre, vignette posée</span>
+          <span class="ds">On l'emmène au centre et on vous la ramène, vignette posée.</span>
           <span class="pr tnum">350 MAD</span>
         </button>
-        <button class="tile" style="--i:1" type="button" role="radio" aria-checked="false" data-service="Remplacement Batterie" data-price="Dès 690 MAD" data-icon="battery">
-          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
-          <span class="icon-disc" data-art="icon" data-name="battery"></span>
-          <span class="nm">Batterie</span>
-          <span class="ds">Testée et posée sur place en 45 min</span>
-          <span class="pr tnum">Dès 690 MAD</span>
-        </button>
-        <button class="tile" style="--i:2" type="button" role="radio" aria-checked="false" data-service="Plaquettes de frein" data-price="Sur devis" data-icon="brakes">
+        <button class="tile" style="--i:1" type="button" role="radio" aria-checked="false" data-service="Plaquettes de frein" data-price="Prix sur WhatsApp">
           <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
           <span class="icon-disc" data-art="icon" data-name="brakes"></span>
           <span class="nm">Freins</span>
-          <span class="ds">Pièces d'origine, disques contrôlés</span>
-          <span class="pr">Sur devis</span>
+          <span class="ds">Donnez-nous le modèle, on vous envoie le prix</span>
+          <span class="pr">Prix sur WhatsApp</span>
         </button>
-        <button class="tile" style="--i:3" type="button" role="radio" aria-checked="false" data-service="Balais d&#39;essuie-glaces" data-price="190 MAD" data-icon="wipers">
-          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
-          <span class="icon-disc" data-art="icon" data-name="wipers"></span>
-          <span class="nm">Essuie-glaces</span>
-          <span class="ds">Bosch Aerotwin, posés où elle est garée</span>
-          <span class="pr tnum">190 MAD</span>
-        </button>
-        <button class="tile" style="--i:4" type="button" role="radio" aria-checked="false" data-service="Vitrage &amp; Pare-brise" data-price="0 MAD avancé" data-icon="glass">
+        <button class="tile" style="--i:2" type="button" role="radio" aria-checked="false" data-service="Vitrage &amp; Pare-brise" data-price="Prix sur WhatsApp">
           <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
           <span class="icon-disc" data-art="icon" data-name="glass"></span>
           <span class="nm">Pare-brise</span>
-          <span class="ds">On monte le dossier avec votre assureur</span>
-          <span class="pr tnum">0 MAD avancé</span>
-        </button>
-        <button class="tile" style="--i:5" type="button" role="radio" aria-checked="false" data-service="Veille Vignette &amp; Échéances" data-price="Inclus" data-icon="reminders">
-          <span class="tick" aria-hidden="true"><span class="ms">check</span></span>
-          <span class="icon-disc" data-art="icon" data-name="reminders"></span>
-          <span class="nm">Échéances</span>
-          <span class="ds">Vignette, assurance : on vous écrit avant</span>
-          <span class="pr">Inclus</span>
+          <span class="ds">On vient chez vous. Souvent payé par l'assurance</span>
+          <span class="pr">Prix sur WhatsApp</span>
         </button>
       </div>
     </section>
@@ -136,6 +123,8 @@
     document.getElementById('selectedPrice').textContent = price;
     document.getElementById('ctaBookingLink').href =
       'mission.html?' + new URLSearchParams({ service: service, price: price }).toString();
+    document.getElementById('ctaBookingLink').firstChild.textContent =
+      AmzilUX.flowFor(service) === 'devis' ? 'Mon prix' : 'Réserver';
     AmzilUX.saveBooking(service, price);
   }
 
@@ -160,7 +149,7 @@
     var last = AmzilUX.loadRequests()[0];
     if (last) {
       document.getElementById('lrTitle').textContent = AmzilUX.labelFor(last.service) + ' · ' + last.ref;
-      document.getElementById('lrMeta').textContent = AmzilUX.formatSlot(last).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · en attente de confirmation';
+      document.getElementById('lrMeta').textContent = AmzilUX.whenText(last).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · en attente de réponse';
       document.getElementById('lastRequest').classList.remove('is-hidden');
     }
   });

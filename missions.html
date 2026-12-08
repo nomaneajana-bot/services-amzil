@@ -62,7 +62,7 @@
   <article class="ticket">
     <div class="t-sky">
       <div class="t-top">
-        <span class="state"><i aria-hidden="true"></i>Envoyée</span>
+        <span class="state" data-f="state"><i aria-hidden="true"></i><span>Envoyée</span></span>
         <span class="ref tnum" data-f="ref"></span>
       </div>
       <div class="t-route" aria-hidden="true">
@@ -74,12 +74,7 @@
         <span class="stop" style="left:87.5%"></span>
         <span class="car-slot" style="left:12.5%" data-f="car-art"></span>
       </div>
-      <ol class="t-steps" aria-label="Étapes">
-        <li class="on" aria-current="step">Envoyée</li>
-        <li>Confirmée</li>
-        <li>En route</li>
-        <li>Rendue</li>
-      </ol>
+      <ol class="t-steps" aria-label="Étapes" data-f="steps"></ol>
     </div>
     <div class="t-body">
       <div class="t-svc">
@@ -96,7 +91,7 @@
       <p class="msg-k">Prochain message d'Amzil sur WhatsApp</p>
       <div class="msg">
         <span class="av" aria-hidden="true">A</span>
-        <p class="bub"><span data-f="next"></span><small><span>Amzil</span><span>à la confirmation</span></small></p>
+        <p class="bub"><span data-f="next"></span><small><span>Amzil</span><span data-f="when-msg">à la confirmation</span></small></p>
       </div>
 
       <div class="t-acts">
@@ -141,20 +136,42 @@ document.addEventListener('DOMContentLoaded', function () {
       var node = tpl.content.cloneNode(true);
       function f(name) { return node.querySelector('[data-f="' + name + '"]'); }
       node.querySelector('.ticket').style.animationDelay = (idx * 80) + 'ms';
+      var flow = r.flow || 'visite';
+      var STEPS = {
+        visite: ['Envoyée', 'Confirmée', 'En route', 'Rendue'],
+        sos: ['SOS envoyé', 'On vous répond', 'En route', 'Redémarrée'],
+        devis: ['Envoyée', 'Prix envoyé', 'Prise en charge', 'Rendue']
+      }[flow];
+      var first = r.name.split(' ')[0];
+      var NEXT = {
+        visite: ['Bonjour ' + first + ', c\'est Amzil. C\'est noté pour votre ' + r.car + ', ' + AmzilUX.formatSlot(r) + '. Le chauffeur vous écrit 15 minutes avant d\'arriver.', 'à la confirmation'],
+        sos: ['Bonjour ' + first + ', c\'est Amzil. On a votre SOS pour votre ' + r.car + '. On prend la bonne batterie et on vous dit à quelle heure on arrive.', 'dès réception'],
+        devis: ['Bonjour ' + first + ', c\'est Amzil. Pour ' + (r.service === 'Plaquettes de frein' ? 'les freins' : 'le pare-brise') + ' de votre ' + r.car + ' : voici le prix, pièces et pose comprises. On passe ' + AmzilUX.formatSlot(r) + ' si ça vous va.', 'avec le prix']
+      }[flow];
+      var stepsEl = f('steps');
+      STEPS.forEach(function (label, i) {
+        var li = document.createElement('li');
+        li.textContent = label;
+        if (i === 0) { li.className = 'on'; li.setAttribute('aria-current', 'step'); }
+        stepsEl.appendChild(li);
+      });
+      f('state').querySelector('span').textContent = STEPS[0];
+      if (flow === 'sos') f('state').classList.add('is-sos');
+      f('when-msg').textContent = NEXT[1];
       f('ref').textContent = 'N° ' + r.ref;
       f('car-art').innerHTML = AmzilArt.car({ label: r.car });
       f('icon').innerHTML = AmzilArt.icon(AmzilUX.iconFor(r.service));
       f('service').textContent = AmzilUX.labelFor(r.service);
-      f('price').textContent = r.price;
+      f('price').textContent = flow === 'devis' ? 'Prix à venir' : r.price;
       var sent = new Date(r.sentAt);
       f('sentAt').textContent = 'Envoyée le ' + sent.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + sent.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      f('next').textContent = 'Bonjour ' + r.name.split(' ')[0] + ', c\'est Amzil. C\'est noté pour votre ' + r.car + ', ' + AmzilUX.formatSlot(r) + '. Le chauffeur vous écrit 15 minutes avant d\'arriver.';
-      f('slot').textContent = AmzilUX.formatSlot(r).replace(/^./, function (c) { return c.toUpperCase(); });
-      f('address').textContent = r.address + ', ' + r.city;
+      f('next').textContent = NEXT[0];
+      f('slot').textContent = AmzilUX.whenText(r).replace(/^./, function (c) { return c.toUpperCase(); });
+      f('address').textContent = (r.address ? r.address + ', ' : (r.coords ? 'Position partagée, ' : '')) + r.city;
       var carEl = f('car');
       carEl.textContent = r.car + ' ';
       if (r.plate) carEl.appendChild(plateChip(r.plate));
-      f('nudge').href = AmzilUX.waLink('Bonjour Services Amzil, je relance ma demande ' + r.ref + ' (' + AmzilUX.labelFor(r.service) + ', ' + AmzilUX.formatSlot(r) + ').');
+      f('nudge').href = AmzilUX.waLink('Bonjour Services Amzil, je relance ma demande ' + r.ref + ' (' + AmzilUX.labelFor(r.service) + ', ' + AmzilUX.whenText(r) + ').');
       f('cancel').addEventListener('click', function () {
         if (!window.confirm('Annuler la demande ' + r.ref + ' ? On prévient Amzil sur WhatsApp.')) return;
         AmzilUX.removeRequest(r.ref);

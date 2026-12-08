@@ -17,6 +17,8 @@
   --sun-tint: #FFF3D1;
   --ok: #0F8A5A;
   --ok-tint: #DDF5EA;
+  --sos: #C8262C;
+  --sos-deep: #8E1519;
   --danger: #C42B30;
   --danger-tint: #FDE6E6;
   --accent: var(--brand);
@@ -314,6 +316,40 @@ textarea.in { min-height: 84px; resize: vertical; }
 .forget { display: block; margin: 22px auto 0; background: none; border: 0; color: var(--ink-3); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; cursor: pointer; }
 .foot-note { text-align: center; color: var(--ink-3); font-size: 13px; margin-top: 22px; }
 .foot-note a { color: var(--brand); font-weight: 800; text-decoration: none; }
+
+/* ---------- SOS (battery): the one red thing in the app ---------- */
+.sos { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: center; margin-top: 22px; padding: 16px; border-radius: 26px; background: var(--sos); color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 5px 0 var(--sos-deep), 0 18px 36px rgba(200, 38, 44, .28); transition: transform .15s var(--glide), box-shadow .15s var(--glide); }
+.sos:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--sos-deep); }
+.sos::after { content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%; border: 18px solid rgba(255, 255, 255, .08); }
+.sos .haz { width: 58px; height: 58px; border-radius: 18px; background: #fff; display: grid; place-items: center; }
+.sos .haz .ms { font-size: 34px; color: var(--sos); animation: hazard 1.2s steps(1) infinite; }
+@keyframes hazard { 50% { color: var(--sun-deep); } }
+.sos b { display: block; font-size: 20px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.sos small { display: block; margin-top: 4px; font-size: 14px; color: #FFE1E1; line-height: 1.35; }
+.sos .go { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; background: var(--sun); color: var(--ink); font-weight: 900; font-size: 14px; border-radius: 999px; padding: 6px 12px 6px 14px; box-shadow: 0 3px 0 var(--sun-deep); }
+.sos .go .ms { font-size: 18px; }
+.tile.wide { grid-column: span 2; display: grid; grid-template-columns: 54px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; }
+.tile.wide .icon-disc { grid-row: span 3; }
+.tile.wide .pr { justify-self: start; margin-top: 6px; }
+
+/* Ribbon and ticket in SOS mode */
+.ribbon.sos-mode { background: var(--sos); box-shadow: 0 5px 0 var(--sos-deep); }
+.ribbon.sos-mode small { color: #FFD0D0; }
+
+/* Question chips (two columns) */
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt { min-height: 52px; border: 2px solid var(--line); background: var(--well); border-radius: 16px; padding: 8px 12px; text-align: left; font-weight: 800; font-size: 14px; line-height: 1.2; cursor: pointer; transition: transform .25s var(--spring), background .2s var(--glide), border-color .2s var(--glide); }
+.opt[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 0 var(--brand-deep); }
+.f-q { font-size: 15px; font-weight: 800; margin: 0 0 10px; }
+.callout { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; background: var(--sun-tint); border-radius: 16px; padding: 12px; font-size: 14px; line-height: 1.4; }
+.callout .ms { color: #8A5A00; }
+.locbtn { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 44px; padding: 0 14px; border-radius: 14px; border: 2px solid var(--brand); background: #fff; color: var(--brand); font-weight: 800; cursor: pointer; }
+.locbtn.done { background: var(--ok-tint); border-color: var(--ok); color: var(--ok); }
+.asap { display: flex; align-items: center; gap: 12px; background: var(--sos); color: #fff; border-radius: 20px; padding: 14px 16px; font-weight: 800; box-shadow: 0 4px 0 var(--sos-deep); }
+.asap .ms { font-size: 28px; }
+.asap small { display: block; font-weight: 600; color: #FFE1E1; font-size: 13px; }
+.t-top .state.is-sos { background: #fff; color: var(--sos); }
+.t-top .state.is-sos i { background: var(--sos); }
 
 @media (prefers-reduced-motion: reduce) {
   .m *, .m *::before, .m *::after { animation: none !important; transition: none !important; }
