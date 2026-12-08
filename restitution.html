@@ -1,216 +1,206 @@
 <!DOCTYPE html>
-<html class="h-full" lang="fr">
+<html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<meta name="theme-color" content="#F4F4F6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#F5F3EF"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
 <title>Restitution • Services Amzil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="amzil.css" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
-      }
-    }
-  }
-};
-</script>
-<style>
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
-  .safe-top { padding-top: max(12px, env(safe-area-inset-top, 12px)); }
-  .safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
-  a, button { scroll-margin-top: 4.75rem; scroll-margin-bottom: 7.5rem; }
-  .ms-fill { font-variation-settings: 'FILL' 1, 'wght' 500; }
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid #2563EB;
-    outline-offset: 2px;
-  }
-  .tab-link {
-    min-height: 44px;
-    min-width: 64px;
-    justify-content: center;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  .tab-link:active { opacity: 0.7; }
-</style>
+<script src="theme.js"></script>
 <script src="ux.js" defer></script>
 </head>
-<body class="min-h-screen bg-[#F4F4F6] font-sans text-slate-900">
-<header class="sticky top-0 z-30 border-b border-black/[0.08] bg-[#F4F4F6]/90 backdrop-blur-md">
-  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-3 pt-2">
-    <a class="inline-flex min-h-11 items-center gap-0.5 pr-2 text-[15px] font-medium text-slate-900 active:opacity-60" href="missions.html" aria-label="Retour aux missions">
-      <span class="material-symbols-outlined -ml-1 text-[22px]">chevron_left</span>
-      Missions
-    </a>
-    <a class="flex h-11 w-11 items-center justify-center rounded-full border border-black/[0.08] bg-white text-slate-700 active:bg-slate-100 active:scale-95 transition" href="tel:+212522000000" aria-label="Appeler la conciergerie">
-      <span class="material-symbols-outlined text-[18px]">call</span>
+<body class="min-h-screen">
+
+<header class="app-header">
+  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-2">
+    <a class="back-link" href="missions.html"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>Missions</a>
+    <a class="icon-btn" href="tel:+212522000000" data-contact="tel" aria-label="Appeler la conciergerie">
+      <span class="material-symbols-outlined" aria-hidden="true">call</span>
     </a>
   </div>
 </header>
 
-<main class="mx-auto max-w-lg space-y-3 px-5 pb-40 pt-4">
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
-    <p class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-emerald-700">
-      <span class="material-symbols-outlined ms-fill text-[16px]">check_circle</span>
-      Favorable • Conforme
-    </p>
-    <h1 class="mt-1 text-[22px] font-semibold tracking-tight text-slate-950">Restitution du véhicule</h1>
-    <p class="mt-1 text-[13px] font-medium text-slate-700">Mission #AMZ-4821 • Terminée avec succès</p>
-    <p class="mt-0.5 text-[13px] text-slate-500">Aujourd'hui à 17:15, Maârif Extension, Casablanca</p>
-  </section>
+<main class="mx-auto max-w-lg space-y-3 px-5 pb-28 pt-5">
+  <div class="px-1 pb-1">
+    <span class="status status-ok"><span class="material-symbols-outlined ms-fill" style="font-size:14px" aria-hidden="true">check_circle</span>Visite validée</span>
+    <h1 class="mt-3 text-title font-semibold">Votre Duster est de retour</h1>
+    <p class="tnum mt-1 text-small text-ink-2">#AMZ-4821 · Aujourd'hui, 17:15 · Maârif Extension, Casablanca</p>
+  </div>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
+  <section class="card p-4">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <h2 class="text-[15px] font-semibold text-slate-950">DEKRA Centre Agréé Maârif</h2>
-        <p class="mt-0.5 text-[13px] text-slate-500">Agrément officiel N° 042-CAS</p>
+        <h2 class="text-head font-semibold">DEKRA Maârif</h2>
+        <p class="mt-0.5 text-caption text-ink-3">Centre agréé n° 042-CAS</p>
       </div>
-      <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold tracking-wide text-emerald-700">VALIDE 1 AN</span>
+      <span class="status status-ok">Valable 1 an</span>
     </div>
-    <div class="mt-3 rounded-xl bg-[#F4F4F6] px-3 py-2.5">
-      <p class="text-[13px] font-medium text-slate-900">Vignette apposée au pare-brise</p>
-      <p class="mt-0.5 text-[12px] text-slate-500">Hologramme #DK-992148 • Valable au 24/10/2025</p>
+    <div class="well mt-3 px-3 py-2.5">
+      <p class="text-small font-semibold">Vignette posée sur le pare-brise</p>
+      <p class="tnum mt-0.5 text-caption text-ink-2">Hologramme #DK-992148</p>
     </div>
-    <ul class="mt-2 divide-y divide-black/[0.06]">
+    <ul class="divide mt-2">
       <li class="flex items-start justify-between gap-3 py-2.5">
         <span>
-          <span class="block text-[13px] font-medium text-slate-900">Freinage &amp; Efficacité</span>
-          <span class="block text-[12px] text-slate-500">78% (Requis &gt; 50%)</span>
+          <span class="block text-small font-medium">Freinage</span>
+          <span class="tnum block text-caption text-ink-3">78 % (minimum 50 %)</span>
         </span>
-        <span class="shrink-0 text-[12px] font-semibold text-emerald-700">Conforme</span>
-      </li>
-      <li class="flex items-start justify-between gap-3 py-2.5">
-        <span>
-          <span class="block text-[13px] font-medium text-slate-900">Émissions &amp; Opacité</span>
-          <span class="block text-[12px] text-slate-500">0.82 m⁻¹</span>
-        </span>
-        <span class="shrink-0 text-[12px] font-semibold text-emerald-700">Conforme CEE</span>
-      </li>
-      <li class="flex items-start justify-between gap-3 py-2.5">
-        <span class="text-[13px] font-medium text-slate-900">Éclairage &amp; Signalisation</span>
-        <span class="shrink-0 text-right text-[12px] font-semibold text-emerald-700">Réglage optique conforme</span>
+        <span class="text-status-ok shrink-0 text-caption font-semibold">Conforme</span>
       </li>
       <li class="flex items-start justify-between gap-3 py-2.5">
         <span>
-          <span class="block text-[13px] font-medium text-slate-900">Liaison au sol &amp; Suspensions</span>
-          <span class="block text-[12px] text-slate-500">Zéro jeu anormal</span>
+          <span class="block text-small font-medium">Émissions &amp; opacité</span>
+          <span class="tnum block text-caption text-ink-3">0,82 m⁻¹</span>
         </span>
-        <span class="shrink-0 text-[12px] font-semibold text-emerald-700">RAS</span>
+        <span class="text-status-ok shrink-0 text-caption font-semibold">Conforme</span>
       </li>
       <li class="flex items-start justify-between gap-3 py-2.5">
-        <span class="text-[13px] font-medium text-slate-900">Direction &amp; Pneumatiques</span>
-        <span class="shrink-0 text-[12px] font-semibold text-emerald-700">Conforme</span>
+        <span class="text-small font-medium">Éclairage &amp; signalisation</span>
+        <span class="text-status-ok shrink-0 text-caption font-semibold">Conforme</span>
+      </li>
+      <li class="flex items-start justify-between gap-3 py-2.5">
+        <span>
+          <span class="block text-small font-medium">Liaison au sol &amp; suspensions</span>
+          <span class="block text-caption text-ink-3">Aucun jeu anormal</span>
+        </span>
+        <span class="text-status-ok shrink-0 text-caption font-semibold">Conforme</span>
+      </li>
+      <li class="flex items-start justify-between gap-3 py-2.5">
+        <span class="text-small font-medium">Direction &amp; pneumatiques</span>
+        <span class="text-status-ok shrink-0 text-caption font-semibold">Conforme</span>
       </li>
     </ul>
-    <p class="rounded-xl bg-amber-50 px-3 py-2.5 text-[12px] leading-relaxed text-amber-950">0 défaut majeur. 1 observation mineure sans contre-visite: légère usure superficielle des balais d'essuie-glace avant.</p>
-    <button class="mt-3 flex h-11 w-full items-center justify-center rounded-xl border border-black/[0.08] bg-white text-[13px] font-medium text-slate-900 active:bg-slate-50 active:scale-[0.99] transition" type="button" id="openDekra">Consulter le PV officiel scanné (PDF)</button>
+    <div class="mt-1 flex items-start gap-2 rounded bg-warn-soft px-3 py-2.5 text-caption text-warn">
+      <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">info</span>
+      <p><span class="font-semibold">À surveiller :</span> les balais d'essuie-glace avant commencent à s'user. Pas de contre-visite.</p>
+    </div>
+    <button class="btn btn-secondary btn-block mt-3" type="button" id="openDekra">Recevoir le PV officiel (PDF)</button>
   </section>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
+  <section class="card p-4">
     <div class="flex items-center justify-between">
-      <h2 class="text-[15px] font-semibold text-slate-950">Check-out</h2>
-      <span class="text-[12px] font-semibold text-emerald-700">18/18 Points conformes</span>
+      <h2 class="text-head font-semibold">Retour du véhicule</h2>
+      <span class="tnum text-caption font-semibold text-ok">18/18 points</span>
     </div>
     <div class="mt-3 grid grid-cols-2 gap-2">
-      <div class="rounded-xl bg-[#F4F4F6] p-3">
-        <p class="text-[11px] uppercase tracking-wider text-slate-400">Kilométrage</p>
-        <p class="mt-1 text-[15px] font-semibold text-slate-950">64 224 km</p>
-        <p class="text-[11px] text-slate-500">+14 km (Aller/Retour Dekra)</p>
+      <div class="well p-3">
+        <p class="label">Kilométrage</p>
+        <p class="tnum mt-1 text-head font-semibold">64 224 km</p>
+        <p class="tnum text-caption text-ink-2">+14 km, aller-retour DEKRA</p>
       </div>
-      <div class="rounded-xl bg-[#F4F4F6] p-3">
-        <p class="text-[11px] uppercase tracking-wider text-slate-400">Jauge</p>
-        <p class="mt-1 text-[15px] font-semibold text-slate-950">3/4 plein</p>
-        <p class="text-[11px] text-slate-500">Identique au départ</p>
+      <div class="well p-3">
+        <p class="label">Carburant</p>
+        <p class="mt-1 text-head font-semibold">3/4</p>
+        <p class="text-caption text-ink-2">Comme au départ</p>
       </div>
     </div>
   </section>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white px-4">
-    <h2 class="border-b border-black/[0.06] py-3 text-[15px] font-semibold text-slate-950">Remise en main propre</h2>
-    <ul class="divide-y divide-black/[0.06]">
+  <section class="card px-4">
+    <h2 class="py-3 text-head font-semibold">Remis en main propre</h2>
+    <ul class="divide border-t border-line">
       <li class="flex items-start gap-3 py-3">
-        <span class="material-symbols-outlined mt-0.5 text-[18px] text-slate-500">key</span>
-        <span class="text-[13px] leading-snug text-slate-800">Double de clés, porte-clés traqueur désactivé</span>
+        <span class="material-symbols-outlined text-ink-2" aria-hidden="true">key</span>
+        <span class="text-small">Double de clés, porte-clés traceur désactivé</span>
       </li>
       <li class="flex items-start gap-3 py-3">
-        <span class="material-symbols-outlined mt-0.5 text-[18px] text-slate-500">description</span>
-        <span class="text-[13px] leading-snug text-slate-800">Carte grise originale + quittance DEKRA</span>
+        <span class="material-symbols-outlined text-ink-2" aria-hidden="true">description</span>
+        <span class="text-small">Carte grise originale et quittance DEKRA</span>
       </li>
       <li class="flex items-start gap-3 py-3">
-        <span class="material-symbols-outlined mt-0.5 text-[18px] text-slate-500">verified</span>
-        <span class="text-[13px] leading-snug text-slate-800">Certificat de garantie d'intervention Services Amzil</span>
+        <span class="material-symbols-outlined text-ink-2" aria-hidden="true">verified</span>
+        <span class="text-small">Certificat de garantie d'intervention Services Amzil</span>
       </li>
     </ul>
   </section>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
+  <section class="card p-4">
     <div class="flex items-center gap-3">
-      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-950 text-[12px] font-semibold text-white">YE</div>
+      <span class="avatar">YE</span>
       <div class="min-w-0">
-        <div class="flex items-center gap-1">
-          <p class="text-[14px] font-semibold text-slate-950">Youssef El Amrani</p>
-          <span class="material-symbols-outlined ms-fill text-[16px] text-emerald-500">verified</span>
-        </div>
-        <p class="text-[12px] text-slate-500">Chauffeur concierge référent · 4.9 · Agréé AXA</p>
+        <p class="flex items-center gap-1 text-body font-semibold">Youssef El Amrani <span class="material-symbols-outlined ms-fill text-ok" aria-label="Vérifié">verified</span></p>
+        <p class="text-caption text-ink-2">Votre chauffeur · agréé AXA</p>
       </div>
     </div>
-    <p class="mt-3 text-[12px] leading-relaxed text-slate-600">Protocole hygiène respecté : volant, levier et poignées désinfectés.</p>
+    <p class="mt-3 text-small text-ink-2">Volant, levier de vitesse et poignées désinfectés avant de vous rendre les clés.</p>
   </section>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white p-4">
-    <div class="flex items-center justify-between gap-3">
+  <section class="card p-4">
+    <div class="flex items-end justify-between gap-3">
       <div>
-        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Facturation</p>
-        <p class="mt-0.5 text-[22px] font-semibold tracking-tight text-slate-950">350 MAD</p>
+        <p class="label">Total</p>
+        <p class="tnum mt-1 text-title font-semibold">350 MAD</p>
       </div>
-      <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-center text-[11px] font-semibold leading-snug text-emerald-700">Réglé par TPE sans contact</span>
+      <span class="status status-ok">Réglé par carte</span>
     </div>
-    <button class="mt-3 flex h-11 w-full items-center justify-center rounded-xl border border-black/[0.08] text-[13px] font-medium text-slate-900 active:bg-slate-50 active:scale-[0.99] transition" type="button" id="downloadInvoice">Télécharger la facture acquittée</button>
+    <button class="btn btn-secondary btn-block mt-3" type="button" id="downloadInvoice">Recevoir la facture</button>
   </section>
 
-  <button class="flex h-12 w-full items-center justify-center rounded-xl bg-slate-950 text-[14px] font-medium text-white active:scale-[0.98] transition" type="button" id="validate">Valider la réception &amp; Noter la mission</button>
-  <p class="pb-2 text-center text-[13px] text-slate-500">
-    Assistance
-    <a class="font-semibold text-[#2563EB]" href="tel:+212522000000">05 22 00 00 00</a>
+  <button class="btn btn-primary btn-block" type="button" id="validate">J'ai bien récupéré ma voiture</button>
+
+  <!-- Completion state -->
+  <section id="doneState" class="card done enter is-hidden" aria-live="polite">
+    <div class="done-mark"><span class="material-symbols-outlined" aria-hidden="true">check</span></div>
+    <p class="text-title font-semibold">C'est rendu !</p>
+    <p class="mx-auto mt-2 max-w-xs text-small text-ink-2">Clés, carte grise et PV sont entre vos mains. La vignette est posée, vous êtes tranquille pour un an.</p>
+    <p class="mt-6 text-small font-semibold">Comment s'est passée la mission ?</p>
+    <div class="rating mt-2" role="radiogroup" aria-label="Noter la mission">
+      <button type="button" role="radio" aria-checked="false" aria-label="1 sur 5" data-score="1"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="2 sur 5" data-score="2"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="3 sur 5" data-score="3"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="4 sur 5" data-score="4"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="5 sur 5" data-score="5"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+    </div>
+    <a class="btn btn-secondary mt-6" href="index.html">Retour aux services</a>
+  </section>
+
+  <p class="pb-2 pt-1 text-center text-small text-ink-2">
+    Un souci avec la voiture ? <a class="link tnum" href="tel:+212522000000" data-contact="tel" data-contact-label>05 22 00 00 00</a>
   </p>
 </main>
 
-<nav class="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md safe-bottom" aria-label="Navigation">
-  <div class="mx-auto grid min-h-14 max-w-lg grid-cols-3 items-center px-4 text-center">
-    <a class="tab-link flex flex-col items-center text-slate-400" href="index.html" aria-label="Services">
-      <span class="material-symbols-outlined text-[22px]">directions_car</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Services</span>
-    </a>
-    <a class="tab-link flex flex-col items-center font-semibold text-slate-950" href="missions.html" aria-current="page" aria-label="Missions">
-      <span class="material-symbols-outlined text-[22px]">description</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Missions</span>
-    </a>
-    <a class="tab-link flex flex-col items-center text-slate-400" href="compte.html" aria-label="Compte">
-      <span class="material-symbols-outlined text-[22px]">account_circle</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Compte</span>
-    </a>
-  </div>
-</nav>
-<p id="toast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 z-50 max-w-[20rem] -translate-x-1/2 rounded-2xl bg-slate-950 px-4 py-2.5 text-center text-[13px] font-medium leading-snug text-white shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200"></p>
+<div class="dock">
+  <nav class="tabbar safe-bottom" aria-label="Navigation">
+    <div class="mx-auto grid max-w-lg grid-cols-3 px-4">
+      <a class="tab" href="index.html"><span class="material-symbols-outlined" aria-hidden="true">directions_car</span>Services</a>
+      <a class="tab" href="missions.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">route</span>Missions</a>
+      <a class="tab" href="compte.html"><span class="material-symbols-outlined" aria-hidden="true">person</span>Compte</a>
+    </div>
+  </nav>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('openDekra').addEventListener('click', function () {
-    AmzilUX.showToast('Ouverture du certificat DEKRA sécurisé...');
+    AmzilUX.showToast('Le PV part sur votre WhatsApp.');
   });
   document.getElementById('downloadInvoice').addEventListener('click', function () {
-    AmzilUX.showToast('Facture acquittée #AMZ-4821 téléchargée.');
+    AmzilUX.showToast('La facture acquittée part sur votre WhatsApp.');
   });
   document.getElementById('validate').addEventListener('click', function () {
-    AmzilUX.showToast('Décharge signée. Merci de votre confiance !');
+    var btn = document.getElementById('validate');
+    var done = document.getElementById('doneState');
+    btn.classList.add('is-hidden');
+    done.classList.remove('is-hidden');
+    setTimeout(function () { done.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+  });
+  var stars = Array.prototype.slice.call(document.querySelectorAll('.rating button'));
+  stars.forEach(function (star) {
+    star.addEventListener('click', function () {
+      var score = Number(star.getAttribute('data-score'));
+      stars.forEach(function (s) {
+        var n = Number(s.getAttribute('data-score'));
+        s.classList.toggle('is-on', n <= score);
+        s.setAttribute('aria-checked', n === score ? 'true' : 'false');
+      });
+      AmzilUX.showToast(score >= 4 ? 'Merci. Youssef verra votre note.' : 'Merci. La conciergerie vous rappelle pour en parler.');
+    });
   });
 });
 </script>

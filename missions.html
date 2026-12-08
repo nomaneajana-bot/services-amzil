@@ -1,118 +1,192 @@
 <!DOCTYPE html>
-<html class="h-full" lang="fr">
+<html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1220'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='%23E8DFD0' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<meta name="theme-color" content="#EDE6DA"/>
-<title>Missions • Services Amzil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#F3EFE6"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232B3FE0'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='17' font-family='sans-serif' fill='%23FFC83D' font-weight='900'%3EA%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
-      },
-      colors: {
-        ink: '#0B1220',
-        sand: '#E8DFD0',
-        brass: '#C4A574',
-        sheet: '#EDE6DA',
-        sheetLine: '#D9CFBE',
-      }
-    }
-  }
-};
-</script>
-<style>
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; background: #EDE6DA; }
-  .safe-top { padding-top: max(12px, env(safe-area-inset-top, 12px)); }
-  .safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
-  a, button { scroll-margin-top: 4.75rem; scroll-margin-bottom: 7.5rem; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #34D399; outline-offset: 2px; }
-  .tab-link { min-height: 44px; min-width: 64px; justify-content: center; -webkit-user-select: none; user-select: none; }
-  .tab-link:active { opacity: 0.7; }
-  .hub-card {
-    border: 1px solid rgba(11,18,32,0.1);
-    background: rgba(247,244,239,0.75);
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="amzil.css" rel="stylesheet"/>
+<link href="majorelle.css" rel="stylesheet"/>
 <script src="ux.js" defer></script>
+<script src="art.js" defer></script>
+<title>Missions • Services Amzil</title>
 </head>
-<body class="min-h-screen bg-sheet font-sans text-ink">
-<header class="sticky top-0 z-30 border-b border-ink/10 bg-[#EDE6DA]/92 backdrop-blur-md">
-  <div class="safe-top mx-auto flex max-w-lg items-center justify-between px-5 pb-3 pt-3">
-    <div class="flex items-center gap-2.5">
-      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-bold tracking-tight text-sand">SA</div>
-      <div>
-        <h1 class="text-[15px] font-semibold leading-none tracking-tight text-ink">Missions</h1>
-        <p class="mt-0.5 text-[11px] font-medium tracking-tight text-ink/45">Casablanca &amp; Rabat</p>
+<body class="m">
+
+<div class="m-wrap pad-tabs">
+  <header class="m-top">
+    <h1>Missions</h1>
+    <span class="top-acts">
+      <a class="sos-pill" href="mission.html?service=Remplacement+Batterie&amp;price=D%C3%A8s+690+MAD" aria-label="SOS batterie : ma voiture ne démarre pas"><span class="ms" aria-hidden="true">warning</span>SOS</a>
+      <a class="round" href="tel:+212522000000" data-contact="tel" aria-label="Appeler Amzil"><span class="ms" aria-hidden="true">call</span></a>
+    </span>
+  </header>
+
+  <main>
+    <section aria-label="Vos demandes">
+      <div id="listSkeleton" class="sk" aria-hidden="true"></div>
+      <div id="requestList"></div>
+
+      <div id="emptyMission" class="empty-m is-hidden">
+        <div class="scene" aria-hidden="true"><span class="car-slot" data-art="car"></span><span class="zz">z z</span></div>
+        <h2>Votre voiture se repose</h2>
+        <p>Choisissez une mission, on passe la prendre là où elle est garée.</p>
+        <a class="cta blue" href="index.html">Choisir une mission<span class="ms" aria-hidden="true">arrow_forward</span></a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="dueTitle">
+      <div class="sec-h"><h2 id="dueTitle">À ne pas oublier</h2></div>
+      <div class="due">
+        <div class="ring" id="vignetteRing"><div><span><b class="tnum" id="vignetteDays">0</b><small>jours</small></span></div></div>
+        <div>
+          <h3 id="vignetteTitle">Vignette</h3>
+          <p>À régler avant le 31 janvier.</p>
+          <a href="https://wa.me/212600000000" data-contact="wa" data-wa-text="Bonjour Services Amzil, pouvez-vous vous occuper de ma vignette ?" target="_blank" rel="noopener noreferrer">On s'en occupe<span class="ms" style="font-size:18px" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="dock-m">
+  <nav class="tabs-m" aria-label="Navigation">
+    <a href="index.html"><span class="ms" aria-hidden="true">directions_car</span>Services</a>
+    <a href="missions.html" aria-current="page"><span class="ms" aria-hidden="true">route</span>Missions</a>
+    <a href="compte.html"><span class="ms" aria-hidden="true">person</span>Compte</a>
+  </nav>
+</div>
+
+<template id="requestTpl">
+  <article class="ticket">
+    <div class="t-sky">
+      <div class="t-top">
+        <span class="state" data-f="state"><i aria-hidden="true"></i><span>Envoyée</span></span>
+        <span class="ref tnum" data-f="ref"></span>
+      </div>
+      <div class="t-route" aria-hidden="true">
+        <span class="lane"></span>
+        <span class="done-lane" style="width:calc(12.5% + 18px)"></span>
+        <span class="stop on" style="left:12.5%"></span>
+        <span class="stop" style="left:37.5%"></span>
+        <span class="stop" style="left:62.5%"></span>
+        <span class="stop" style="left:87.5%"></span>
+        <span class="car-slot" style="left:12.5%" data-f="car-art"></span>
+      </div>
+      <ol class="t-steps" aria-label="Étapes" data-f="steps"></ol>
+    </div>
+    <div class="t-body">
+      <div class="t-svc">
+        <span class="icon-disc" data-f="icon"></span>
+        <span style="min-width:0"><b data-f="service"></b><small data-f="sentAt"></small></span>
+        <span class="price tnum" data-f="price"></span>
+      </div>
+      <div class="t-grid">
+        <div class="wide"><small>Quand</small><b data-f="slot"></b></div>
+        <div class="wide"><small>Où</small><b data-f="address"></b></div>
+        <div class="wide"><small>Voiture</small><b data-f="car"></b></div>
+      </div>
+
+      <p class="msg-k">Prochain message d'Amzil sur WhatsApp</p>
+      <div class="msg">
+        <span class="av" aria-hidden="true">A</span>
+        <p class="bub"><span data-f="next"></span><small><span>Amzil</span><span data-f="when-msg">à la confirmation</span></small></p>
+      </div>
+
+      <div class="t-acts">
+        <a class="cta ghost" data-f="nudge" target="_blank" rel="noopener noreferrer"><span class="ms" aria-hidden="true">notifications</span>Relancer</a>
+        <button class="cta ghost" type="button" data-f="cancel">Annuler</button>
       </div>
     </div>
-    <a class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-ink/[0.04] text-ink/70 active:bg-ink/[0.08] active:scale-95 transition" href="tel:+212522000000" aria-label="Support conciergerie">
-      <span class="material-symbols-outlined text-[18px]">call</span>
-    </a>
-  </div>
-</header>
+  </article>
+</template>
 
-<main class="mx-auto max-w-lg space-y-3 px-5 pb-28 pt-5">
-  <a class="hub-card block rounded-2xl p-4 active:scale-[0.995] transition" href="suivi.html" aria-label="Suivre la mission AMZ-4821">
-    <div class="flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        <p class="text-[12px] font-semibold tracking-tight text-brass">#AMZ-4821</p>
-        <p class="mt-1 text-[16px] font-semibold tracking-tight text-ink">Visite Technique VIP</p>
-        <p class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-emerald-700">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-          Convoyage en cours
-        </p>
-        <p class="mt-1 text-[12px] text-ink/45">Dacia Duster · ETA 15:56</p>
-      </div>
-      <div class="flex items-center gap-1 text-ink/35">
-        <span class="text-[15px] font-bold tracking-tight text-ink">15:56</span>
-        <span class="material-symbols-outlined text-[20px]">chevron_right</span>
-      </div>
-    </div>
-  </a>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Vignette countdown (due 31 January every year).
+  var now = new Date();
+  var due = new Date(now.getFullYear() + (now.getMonth() > 0 ? 1 : 0), 0, 31);
+  var days = Math.max(0, Math.ceil((due - now) / 86400000));
+  document.getElementById('vignetteDays').textContent = days;
+  document.getElementById('vignetteRing').style.setProperty('--p', Math.max(4, Math.min(100, 100 - days / 365 * 100)));
+  document.getElementById('vignetteTitle').textContent = 'Vignette ' + due.getFullYear();
 
-  <div class="hub-card overflow-hidden rounded-2xl">
-    <a class="flex min-h-[56px] items-center justify-between gap-3 border-b border-ink/10 px-3.5 py-3.5 active:bg-ink/[0.04]" href="etat-des-lieux.html">
-      <span>
-        <span class="block text-[14px] font-medium text-ink">État des lieux de départ</span>
-        <span class="mt-0.5 block text-[12px] text-ink/40">24 Octobre · 15:32</span>
-      </span>
-      <span class="material-symbols-outlined text-[20px] text-ink/25">chevron_right</span>
-    </a>
-    <a class="flex min-h-[56px] items-center justify-between gap-3 px-3.5 py-3.5 active:bg-ink/[0.04]" href="restitution.html">
-      <span>
-        <span class="block text-[14px] font-medium text-ink">Restitution</span>
-        <span class="mt-0.5 block text-[12px] text-ink/40">Aujourd'hui · 17:15</span>
-      </span>
-      <span class="material-symbols-outlined text-[20px] text-ink/25">chevron_right</span>
-    </a>
-  </div>
-</main>
+  var list = document.getElementById('requestList');
+  var tpl = document.getElementById('requestTpl');
 
-<nav class="fixed bottom-0 inset-x-0 z-40 border-t border-white/10 safe-bottom" style="background:linear-gradient(180deg,rgba(18,26,43,.97),rgba(11,18,32,.98))" aria-label="Navigation">
-  <div class="mx-auto grid min-h-14 max-w-lg grid-cols-3 items-center px-4 text-center">
-    <a class="tab-link flex flex-col items-center text-sand/40" href="index.html" aria-label="Services">
-      <span class="material-symbols-outlined text-[22px]">directions_car</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Services</span>
-    </a>
-    <a class="tab-link flex flex-col items-center font-semibold text-sand" href="missions.html" aria-current="page" aria-label="Missions">
-      <span class="material-symbols-outlined text-[22px]">description</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Missions</span>
-    </a>
-    <a class="tab-link flex flex-col items-center text-sand/40" href="compte.html" aria-label="Compte">
-      <span class="material-symbols-outlined text-[22px]">account_circle</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Compte</span>
-    </a>
-  </div>
-</nav>
+  function plateChip(text) {
+    var wrap = document.createElement('span');
+    wrap.className = 'chip-plate';
+    wrap.setAttribute('dir', 'ltr');
+    text.split(/\s*[|\-\/]\s*/).filter(Boolean).forEach(function (part) {
+      var el = document.createElement(/[؀-ۿ]/.test(part) ? 'bdi' : 'span');
+      el.textContent = part;
+      wrap.appendChild(el);
+    });
+    return wrap;
+  }
+
+  function render() {
+    var requests = AmzilUX.loadRequests();
+    list.innerHTML = '';
+    document.getElementById('listSkeleton').classList.add('is-hidden');
+    document.getElementById('emptyMission').classList.toggle('is-hidden', requests.length > 0);
+    requests.forEach(function (r, idx) {
+      var node = tpl.content.cloneNode(true);
+      function f(name) { return node.querySelector('[data-f="' + name + '"]'); }
+      node.querySelector('.ticket').style.animationDelay = (idx * 80) + 'ms';
+      var flow = r.flow || 'visite';
+      var STEPS = {
+        visite: ['Envoyée', 'Confirmée', 'En route', 'Rendue'],
+        sos: ['SOS envoyé', 'On vous répond', 'En route', 'Redémarrée'],
+        devis: ['Envoyée', 'Prix envoyé', 'Prise en charge', 'Rendue']
+      }[flow];
+      var first = r.name.split(' ')[0];
+      var NEXT = {
+        visite: ['Bonjour ' + first + ', c\'est Amzil. C\'est noté pour votre ' + r.car + ', ' + AmzilUX.formatSlot(r) + '. Le chauffeur vous écrit 15 minutes avant d\'arriver.', 'à la confirmation'],
+        sos: ['Bonjour ' + first + ', c\'est Amzil. On a votre SOS pour votre ' + r.car + '. On prend la bonne batterie et on vous dit à quelle heure on arrive.', 'dès réception'],
+        devis: ['Bonjour ' + first + ', c\'est Amzil. Pour ' + (r.service === 'Plaquettes de frein' ? 'les freins' : 'le pare-brise') + ' de votre ' + r.car + ' : voici le prix, pièces et pose comprises. On passe ' + AmzilUX.formatSlot(r) + ' si ça vous va.', 'avec le prix']
+      }[flow];
+      var stepsEl = f('steps');
+      STEPS.forEach(function (label, i) {
+        var li = document.createElement('li');
+        li.textContent = label;
+        if (i === 0) { li.className = 'on'; li.setAttribute('aria-current', 'step'); }
+        stepsEl.appendChild(li);
+      });
+      f('state').querySelector('span').textContent = STEPS[0];
+      if (flow === 'sos') f('state').classList.add('is-sos');
+      f('when-msg').textContent = NEXT[1];
+      f('ref').textContent = 'N° ' + r.ref;
+      f('car-art').innerHTML = AmzilArt.car({ label: r.car });
+      f('icon').innerHTML = AmzilArt.icon(AmzilUX.iconFor(r.service));
+      f('service').textContent = AmzilUX.labelFor(r.service);
+      f('price').textContent = flow === 'devis' ? 'Prix à venir' : r.price;
+      var sent = new Date(r.sentAt);
+      f('sentAt').textContent = 'Envoyée le ' + sent.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + sent.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      f('next').textContent = NEXT[0];
+      f('slot').textContent = AmzilUX.whenText(r).replace(/^./, function (c) { return c.toUpperCase(); });
+      f('address').textContent = (r.address ? r.address + ', ' : (r.coords ? 'Position partagée, ' : '')) + r.city;
+      var carEl = f('car');
+      carEl.textContent = r.car + ' ';
+      if (r.plate) carEl.appendChild(plateChip(r.plate));
+      f('nudge').href = AmzilUX.waLink('Bonjour Services Amzil, je relance ma demande ' + r.ref + ' (' + AmzilUX.labelFor(r.service) + ', ' + AmzilUX.whenText(r) + ').');
+      f('cancel').addEventListener('click', function () {
+        if (!window.confirm('Annuler la demande ' + r.ref + ' ? On prévient Amzil sur WhatsApp.')) return;
+        AmzilUX.removeRequest(r.ref);
+        window.open(AmzilUX.waLink('Bonjour Services Amzil, j\'annule ma demande ' + r.ref + '. Merci.'), '_blank');
+        render();
+        AmzilUX.showToast('Demande annulée.');
+      });
+      list.appendChild(node);
+    });
+  }
+  render();
+});
+</script>
 </body>
 </html>

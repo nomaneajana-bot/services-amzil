@@ -1,192 +1,450 @@
 <!DOCTYPE html>
-<html class="h-full" lang="fr">
+<html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='sans-serif' fill='white' font-weight='700'%3ESA%3C/text%3E%3C/svg%3E"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<meta name="theme-color" content="#F4F4F6"/>
-<title>Détails de la mission • Services Amzil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#F3EFE6"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232B3FE0'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='17' font-family='sans-serif' fill='%23FFC83D' font-weight='900'%3EA%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
-      }
-    }
-  }
-};
-</script>
-<style>
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
-  .safe-top { padding-top: max(12px, env(safe-area-inset-top, 12px)); }
-  .safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
-  a, button { scroll-margin-top: 4.75rem; scroll-margin-bottom: 7.5rem; }
-  .ms-fill { font-variation-settings: 'FILL' 1, 'wght' 500; }
-  bdi { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", sans-serif; line-height: 1; }
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid #2563EB;
-    outline-offset: 2px;
-  }
-  .tab-link {
-    min-height: 44px;
-    min-width: 64px;
-    justify-content: center;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  .tab-link:active { opacity: 0.7; }
-  #nextStep:not([hidden]) {
-    animation: slideUp 0.25s ease-out;
-  }
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="amzil.css" rel="stylesheet"/>
+<link href="majorelle.css" rel="stylesheet"/>
 <script src="ux.js" defer></script>
+<script src="art.js" defer></script>
+<title>Votre demande • Services Amzil</title>
 </head>
-<body class="min-h-screen bg-[#F4F4F6] font-sans text-slate-900">
-<header class="sticky top-0 z-30 border-b border-black/[0.08] bg-[#F4F4F6]/90 backdrop-blur-md">
-  <div class="safe-top mx-auto max-w-lg px-5 pb-3 pt-2">
-    <div class="flex items-center justify-between">
-      <a class="inline-flex min-h-11 items-center gap-0.5 pr-2 text-[15px] font-medium text-slate-900 active:opacity-60" href="index.html" aria-label="Retour aux services">
-        <span class="material-symbols-outlined -ml-1 text-[22px]">chevron_left</span>
-        Services
-      </a>
-      <a class="flex h-11 w-11 items-center justify-center rounded-full border border-black/[0.08] bg-white text-slate-700 active:bg-slate-100 active:scale-95 transition" href="tel:+212522000000" aria-label="Appeler la conciergerie">
-        <span class="material-symbols-outlined text-[18px]">call</span>
-      </a>
-    </div>
-    <h1 class="mt-2 text-[22px] font-semibold tracking-tight text-slate-950">Détails de la mission</h1>
-    <p class="mt-0.5 text-[13px] text-slate-500">Référence #AMZ-4821</p>
-  </div>
-</header>
+<body class="m">
 
-<main class="mx-auto max-w-lg space-y-3 px-5 pb-40 pt-3">
-  <section class="rounded-2xl border border-black/[0.08] bg-white px-4 py-3">
-    <div class="flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Service sélectionné</p>
-        <p id="serviceName" class="mt-1 text-[16px] font-semibold leading-snug tracking-tight text-slate-950">Visite Technique VIP</p>
-        <p class="mt-1 text-[12px] leading-relaxed text-slate-500">Prise en charge à domicile, passage &amp; restitution</p>
+<div class="m-wrap pad-dock">
+  <header class="m-top">
+    <a class="back" href="index.html"><span class="ms" aria-hidden="true">chevron_left</span>Services</a>
+    <a class="round" href="tel:+212522000000" data-contact="tel" aria-label="Appeler Amzil"><span class="ms" aria-hidden="true">call</span></a>
+  </header>
+
+  <main>
+    <form id="bookingForm" novalidate>
+      <h1 id="flowTitle" style="font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.05">Où et quand passe-t-on&nbsp;?</h1>
+      <p id="flowSub" style="margin:8px 0 16px;color:var(--ink-2)">Trois questions, puis votre demande part sur WhatsApp.</p>
+
+      <section class="ribbon" id="ribbon">
+        <span class="icon-disc" id="serviceIcon"></span>
+        <span style="min-width:0">
+          <small>Mission</small>
+          <b id="serviceName">Visite technique</b>
+          <a href="index.html">Changer</a>
+        </span>
+        <span class="price tnum" id="servicePrice">350 MAD</span>
+      </section>
+
+      <div class="asap" id="asap" style="margin-top:14px" data-flows="sos">
+        <span class="ms" aria-hidden="true">bolt</span>
+        <span>Dès que possible<small>Pas besoin de choisir un créneau : on vous répond sur WhatsApp.</small></span>
       </div>
-      <p id="servicePrice" class="shrink-0 text-[16px] font-bold tracking-tight text-slate-950">350 MAD</p>
-    </div>
-    <span class="mt-2 inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">Paiement à la restitution</span>
 
-    <div class="mt-3 divide-y divide-black/[0.06] border-t border-black/[0.06]">
-      <div class="flex items-center justify-between gap-3 py-2.5">
-        <div>
-          <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Véhicule</p>
-          <p class="mt-0.5 text-[14px] font-semibold text-slate-900">Dacia Duster</p>
+      <section class="panel" style="margin-top:14px" data-flows="sos">
+        <h2 class="panel-h"><span class="num">1</span>Quand vous tournez la clé…</h2>
+        <div class="f" id="f-symptom">
+          <div class="opts" role="group" aria-label="Ce qui se passe">
+            <button class="opt" type="button" data-group="symptom" data-value="Rien ne s'allume">Rien ne s'allume</button>
+            <button class="opt" type="button" data-group="symptom" data-value="Ça fait clic-clic">Ça fait clic-clic</button>
+            <button class="opt" type="button" data-group="symptom" data-value="Le moteur tourne lentement">Le moteur tourne lentement</button>
+            <button class="opt" type="button" data-group="symptom" data-value="Voyants allumés, moteur muet">Voyants allumés, moteur muet</button>
+          </div>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Qu'est-ce qui se passe quand vous démarrez&nbsp;?</span>
         </div>
-        <span dir="ltr" class="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[12px] font-bold tracking-wide text-slate-900"><span>67290</span><span class="font-normal text-slate-300">|</span><bdi>أ</bdi><span class="font-normal text-slate-300">|</span><span>6</span></span>
-      </div>
-      <div class="py-2.5">
-        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Enlèvement</p>
-        <p class="mt-0.5 text-[14px] font-medium leading-snug text-slate-900">Angle Bd Zerktouni &amp; Bd d'Anfa, Casablanca, Maârif</p>
-      </div>
-      <div class="py-2.5">
-        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Créneau prévu</p>
-        <p class="mt-0.5 text-[14px] font-semibold text-slate-900">Aujourd'hui à 15h30</p>
-      </div>
-    </div>
+      </section>
 
-    <div class="mt-1 flex items-center gap-3 rounded-xl bg-[#F4F4F6] p-3">
-      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-950 text-[12px] font-semibold text-white">YE</div>
-      <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-1">
-          <p class="truncate text-[14px] font-semibold text-slate-950">Youssef El Amrani</p>
-          <span class="material-symbols-outlined ms-fill text-[16px] text-emerald-500">verified</span>
+      <section class="panel" data-flows="devis" id="qPanel">
+        <h2 class="panel-h"><span class="num">1</span><span id="qTitle">Le problème</span></h2>
+        <div id="qBody"></div>
+      </section>
+
+      <section class="panel" id="carPanel">
+        <h2 class="panel-h"><span class="num">1</span>Vous et votre voiture</h2>
+        <div class="plate3d" id="platePreview" aria-hidden="true"><span class="face" dir="ltr" id="plateFace"></span></div>
+        <label class="f" id="f-plate">
+          <span class="f-l">Immatriculation <i>· facultatif</i></span>
+          <input class="in tnum" dir="ltr" name="plate" placeholder="ex. 12345 | &#x200E;أ&#x200E; | 6" autocapitalize="characters"/>
+        </label>
+        <label class="f" id="f-car">
+          <span class="f-l">Votre voiture</span>
+          <input class="in" name="car" placeholder="Marque et modèle, ex. Dacia Duster" required/>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Quelle voiture&nbsp;? La marque et le modèle suffisent.</span>
+        </label>
+        <div class="f" id="f-fuel" data-flows="sos devis">
+          <span class="f-l">Moteur <i>· si vous savez</i></span>
+          <div class="seg" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="Moteur">
+            <button type="button" data-group="fuel" data-value="Essence" aria-pressed="false">Essence</button>
+            <button type="button" data-group="fuel" data-value="Diesel" aria-pressed="false">Diesel</button>
+            <button type="button" data-group="fuel" data-value="Hybride" aria-pressed="false">Hybride</button>
+          </div>
         </div>
-        <p class="text-[12px] text-slate-600">Chauffeur professionnel agréé</p>
-        <p class="text-[11px] text-slate-400">Identité &amp; permis vérifiés</p>
-      </div>
-      <span class="shrink-0 rounded-full bg-white px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-700">Attitré</span>
-    </div>
-  </section>
+        <label class="f" id="f-name">
+          <span class="f-l">Votre nom</span>
+          <input class="in" name="name" autocomplete="name" placeholder="Prénom et nom" required/>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Indiquez votre nom pour qu'on vous trouve.</span>
+        </label>
+        <p class="callout" data-flows="sos devis"><span class="ms" aria-hidden="true">photo_camera</span><span>Le plus sûr pour la bonne pièce&nbsp;: envoyez une <b>photo de la carte grise</b> dans WhatsApp, juste après votre message.</span></p>
+      </section>
 
-  <section class="rounded-2xl border border-black/[0.08] bg-white px-4 py-3">
-    <div class="flex items-start gap-3">
-      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-        <span class="material-symbols-outlined ms-fill text-[18px]">shield</span>
-      </div>
-      <div>
-        <p class="text-[13px] font-semibold leading-snug text-slate-900">Assurance AXA Circulation &amp; Tous Risques active durant toute l'intervention.</p>
-        <p class="mt-2 text-[13px] leading-relaxed text-slate-600">État des lieux digital: protocole 18 points et 8 photos remis avant le départ.</p>
-      </div>
-    </div>
-  </section>
+      <section class="panel">
+        <h2 class="panel-h"><span class="num">2</span><span id="whereTitle">Où est-elle garée&nbsp;?</span></h2>
+        <div class="f" id="f-city">
+          <div class="seg" role="group" aria-label="Ville">
+            <button type="button" data-group="city" data-value="Casablanca" aria-pressed="true">Casablanca</button>
+            <button type="button" data-group="city" data-value="Rabat" aria-pressed="false">Rabat</button>
+          </div>
+        </div>
+        <label class="f" id="f-address">
+          <span class="f-l">Adresse</span>
+          <textarea class="in" name="address" autocomplete="street-address" placeholder="Rue, numéro, quartier. Domicile ou bureau." required></textarea>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Où la voiture est-elle garée&nbsp;?</span>
+        </label>
+        <button class="locbtn" type="button" id="locBtn" data-flows="sos"><span class="ms" aria-hidden="true">my_location</span><span>Ajouter ma position</span></button>
+        <label class="f" id="f-note">
+          <span class="f-l">Un détail pour nous <i>· facultatif</i></span>
+          <input class="in" name="note" placeholder="Parking -2, clés à l'accueil…"/>
+        </label>
+      </section>
 
-  <a id="waLink" class="flex h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 text-[14px] font-medium text-white active:scale-[0.98] transition" href="https://wa.me/212600000000?text=Bonjour%20Services%20Amzil%2C%20je%20confirme%20la%20mission%20Visite%20Technique%20VIP%20pour%20le%20Dacia%20Duster%20immatricul%C3%A9%2067290%20%7C%20%D8%A3%20%7C%206%2C%20aujourd'hui%20%C3%A0%2015h30." rel="noopener noreferrer" target="_blank">
-    Confirmer et envoyer sur WhatsApp
-    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-  </a>
+      <section class="panel" data-flows="visite devis">
+        <h2 class="panel-h"><span class="num">3</span><span id="whenTitle">Quand&nbsp;?</span></h2>
+        <div class="f" id="f-day">
+          <input type="hidden" name="day"/>
+          <div class="days" id="days" role="group" aria-label="Jour"></div>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Choisissez un jour.</span>
+        </div>
+        <div class="f" id="f-slot">
+          <div class="slots" role="group" aria-label="Créneau">
+            <button class="slotb" type="button" data-group="slot" data-value="matin" aria-pressed="false"><span data-art="slot" data-name="matin"></span><b>Matin</b><span>8h–12h</span></button>
+            <button class="slotb" type="button" data-group="slot" data-value="aprem" aria-pressed="false"><span data-art="slot" data-name="aprem"></span><b>Après-midi</b><span>12h–16h</span></button>
+            <button class="slotb" type="button" data-group="slot" data-value="soir" aria-pressed="false"><span data-art="slot" data-name="soir"></span><b>Fin de journée</b><span>16h–19h</span></button>
+          </div>
+          <span class="f-e"><span class="ms" style="font-size:16px" aria-hidden="true">error</span>Choisissez un créneau.</span>
+        </div>
+        <p class="callout" data-flows="devis"><span class="ms" aria-hidden="true">sell</span><span>On vous envoie le prix sur WhatsApp <b>avant de passer</b>. Vous dites oui, on vient à ce créneau.</span></p>
+      </section>
 
-  <div id="nextStep" hidden class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
-    <p class="text-[14px] font-semibold text-emerald-900">Demande envoyée sur WhatsApp</p>
-    <p class="mt-1 text-[13px] leading-relaxed text-emerald-800">Suivez le convoyage ou consultez vos missions.</p>
-    <div class="mt-3 flex flex-col gap-2">
-      <a class="flex h-11 items-center justify-center rounded-xl bg-slate-950 text-[14px] font-medium text-white active:scale-[0.98]" href="suivi.html">Suivi en direct</a>
-      <a class="flex h-11 items-center justify-center rounded-xl border border-emerald-300 bg-white text-[14px] font-medium text-slate-900 active:bg-emerald-50" href="missions.html">Voir mes missions</a>
-    </div>
+      <div class="assure" data-flows="visite devis">
+        <span class="ms" aria-hidden="true">verified_user</span>
+        <span><b>Assurée AXA jusqu'au retour des clés.</b>Vous payez quand la voiture revient, pas avant.</span>
+      </div>
+    </form>
+
+    <p class="foot-note">Plus simple au téléphone&nbsp;? <a class="tnum" href="tel:+212522000000" data-contact="tel" data-contact-label>05 22 00 00 00</a></p>
+  </main>
+</div>
+
+<div class="dock-m" id="ctaBar">
+  <div class="dock-card" style="padding:10px">
+    <button class="cta block" type="submit" form="bookingForm"><span id="ctaText">Envoyer sur WhatsApp</span><span class="ms" aria-hidden="true">send</span></button>
   </div>
+</div>
 
-  <button class="h-11 w-full text-[14px] font-medium text-[#2563EB] active:opacity-60" type="button" id="editDetails">Modifier les détails</button>
-  <p class="pb-2 text-center text-[13px] text-slate-500">
-    Une question sur l'intervention ?
-    <a class="font-semibold text-[#2563EB]" href="tel:+212522000000">05 22 00 00 00</a>
-  </p>
-</main>
-
-<nav class="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md safe-bottom" aria-label="Navigation">
-  <div class="mx-auto grid min-h-14 max-w-lg grid-cols-3 items-center px-4 text-center">
-    <a class="tab-link flex flex-col items-center font-semibold text-slate-950" href="index.html" aria-current="page" aria-label="Services">
-      <span class="material-symbols-outlined text-[22px]">directions_car</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Services</span>
-    </a>
-    <a class="tab-link flex flex-col items-center text-slate-400" href="missions.html" aria-label="Missions">
-      <span class="material-symbols-outlined text-[22px]">description</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Missions</span>
-    </a>
-    <a class="tab-link flex flex-col items-center text-slate-400" href="compte.html" aria-label="Compte">
-      <span class="material-symbols-outlined text-[22px]">account_circle</span>
-      <span class="mt-0.5 text-[10px] tracking-tight">Compte</span>
-    </a>
+<!-- Success: the key handover -->
+<section class="handover is-hidden" id="sentState" role="dialog" aria-modal="true" aria-labelledby="sentTitle">
+  <div class="stage">
+    <span data-art="key"></span>
+    <span class="burst" id="burst" aria-hidden="true"></span>
   </div>
-</nav>
-<p id="toast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 z-50 max-w-[20rem] -translate-x-1/2 rounded-2xl bg-slate-950 px-4 py-2.5 text-center text-[13px] font-medium leading-snug text-white shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200"></p>
+  <h2 id="sentTitle">Plus qu'un geste.</h2>
+  <p id="sentSub">Appuyez sur « Envoyer » dans WhatsApp. Amzil vous confirme le créneau.</p>
+  <span class="ref tnum" id="sentRef"></span>
+  <div class="acts">
+    <a class="cta" href="missions.html">Suivre ma demande<span class="ms" aria-hidden="true">arrow_forward</span></a>
+    <a class="cta ghost" id="resend" href="#" target="_blank" rel="noopener noreferrer">Rouvrir WhatsApp</a>
+  </div>
+</section>
+
 <script>
+/* What each kind of request asks. See DESIGN.md « Three flows ». */
+var FLOW_COPY = {
+  visite: { title: 'Où et quand passe-t-on ?', sub: 'Trois questions, puis votre demande part sur WhatsApp.', cta: 'Envoyer sur WhatsApp', where: 'Où est-elle garée ?', when: 'Quand ?', sent: 'Appuyez sur « Envoyer » dans WhatsApp. Amzil vous confirme le créneau.' },
+  sos: { title: 'Pas de panique.', sub: 'Dites-nous ce qui se passe et où est la voiture. On achète la bonne batterie et on vient la poser.', cta: 'Envoyer le SOS sur WhatsApp', where: 'Où est la voiture ?', when: '', sent: 'Appuyez sur « Envoyer » dans WhatsApp, puis ajoutez la photo de la carte grise. Amzil vous répond tout de suite.' },
+  devis: { title: 'Votre prix sur WhatsApp', sub: 'La voiture, le problème et quand vous la voulez. On vous répond au plus vite avec un prix, avant de passer.', cta: 'Demander mon prix', where: 'Où est-elle garée ?', when: 'Pour quand ?', sent: 'Appuyez sur « Envoyer » dans WhatsApp, puis ajoutez la photo de la carte grise. Amzil vous envoie le prix.' }
+};
+var QUESTIONS = {
+  'Plaquettes de frein': { title: 'Vos freins', qs: [
+    { key: 'where', label: 'Où ?', opts: ['Avant', 'Arrière', 'Les deux', 'Je ne sais pas'], required: true, error: 'Avant, arrière ? « Je ne sais pas » va très bien.' },
+    { key: 'feel', label: 'Ce que vous remarquez', opts: ['Ça grince', 'Ça vibre au freinage', 'Voyant allumé', 'Simple entretien'], required: false }
+  ] },
+  'Vitrage & Pare-brise': { title: 'Votre pare-brise', qs: [
+    { key: 'damage', label: 'Ce qui s’est passé', opts: ['Un impact', 'Une fissure', 'Il est cassé', 'Autre vitre'], required: true, error: 'Un impact, une fissure ?' },
+    { key: 'insurer', label: 'Votre assureur', input: 'ex. AXA, Wafa, RMA', required: false }
+  ] }
+};
+
 document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('bookingForm');
   var params = new URLSearchParams(window.location.search);
-  var saved = window.AmzilUX && AmzilUX.loadBooking();
+  var saved = AmzilUX.loadBooking();
   var service = params.get('service') || (saved && saved.service) || 'Visite Technique VIP';
   var price = params.get('price') || (saved && saved.price) || '350 MAD';
-  var plate = '67290 | \u200Eأ\u200E | 6';
-  document.getElementById('serviceName').textContent = service;
+  var flow = AmzilUX.flowFor(service);
+  var copy = FLOW_COPY[flow];
+  document.getElementById('serviceName').textContent = AmzilUX.labelFor(service);
   document.getElementById('servicePrice').textContent = price;
-  if (window.AmzilUX) AmzilUX.saveBooking(service, price);
-  var message = 'Bonjour Services Amzil, je confirme la mission ' + service + ' pour le Dacia Duster immatriculé ' + plate + ", aujourd'hui à 15h30.";
-  document.getElementById('waLink').href = 'https://wa.me/212600000000?text=' + encodeURIComponent(message);
+  document.getElementById('serviceIcon').innerHTML = AmzilArt.icon(AmzilUX.iconFor(service));
+  document.getElementById('flowTitle').textContent = copy.title;
+  document.getElementById('flowSub').textContent = copy.sub;
+  document.getElementById('ctaText').textContent = copy.cta;
+  document.getElementById('whereTitle').textContent = copy.where;
+  document.getElementById('whenTitle').textContent = copy.when;
+  document.getElementById('sentSub').textContent = copy.sent;
+  document.getElementById('ribbon').classList.toggle('sos-mode', flow === 'sos');
+  if (flow !== 'visite') form.car.placeholder = 'Marque, modèle et année, ex. Dacia Duster 2019';
+  if (flow === 'sos') form.address.placeholder = 'Rue, quartier, repère. Parking, devant chez vous…';
+  AmzilUX.saveBooking(service, price);
 
-  document.getElementById('editDetails').addEventListener('click', function () {
-    AmzilUX.showToast('Modification des détails de la mission...');
+  // Show only what this flow needs, then number the cards in order.
+  document.querySelectorAll('[data-flows]').forEach(function (el) {
+    el.classList.toggle('is-hidden', el.getAttribute('data-flows').split(' ').indexOf(flow) === -1);
   });
 
-  document.getElementById('waLink').addEventListener('click', function () {
-    var panel = document.getElementById('nextStep');
-    panel.hidden = false;
-    AmzilUX.showToast('WhatsApp ouvert — choisissez la suite ci-dessous');
-    setTimeout(function () {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 80);
+  // Service questions (quote flow)
+  var answers = {};
+  var q = QUESTIONS[service];
+  if (q) {
+    document.getElementById('qTitle').textContent = q.title;
+    var qBody = document.getElementById('qBody');
+    q.qs.forEach(function (item) {
+      var wrap = document.createElement('div');
+      wrap.className = 'f';
+      wrap.id = 'f-q-' + item.key;
+      var label = document.createElement('p');
+      label.className = 'f-q';
+      label.textContent = item.label + (item.required ? '' : ' · facultatif');
+      wrap.appendChild(label);
+      if (item.input) {
+        var input = document.createElement('input');
+        input.className = 'in';
+        input.placeholder = item.input;
+        input.addEventListener('input', function () { answers[item.key] = input.value.trim(); });
+        wrap.appendChild(input);
+      } else {
+        var grid = document.createElement('div');
+        grid.className = 'opts';
+        grid.setAttribute('role', 'group');
+        grid.setAttribute('aria-label', item.label);
+        item.opts.forEach(function (o) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt';
+          b.setAttribute('data-group', 'q-' + item.key);
+          b.setAttribute('data-value', o);
+          b.setAttribute('aria-pressed', 'false');
+          b.textContent = o;
+          grid.appendChild(b);
+        });
+        wrap.appendChild(grid);
+      }
+      if (item.error) {
+        var e = document.createElement('span');
+        e.className = 'f-e';
+        e.textContent = item.error;
+        wrap.appendChild(e);
+      }
+      qBody.appendChild(wrap);
+    });
+  } else {
+    document.getElementById('qPanel').classList.add('is-hidden');
+  }
+  var n = 0;
+  document.querySelectorAll('#bookingForm > .panel').forEach(function (p) {
+    if (!p.classList.contains('is-hidden')) p.querySelector('.num').textContent = ++n;
+  });
+
+  /* Live plate preview */
+  var face = document.getElementById('plateFace');
+  var preview = document.getElementById('platePreview');
+  function drawPlate() {
+    var raw = form.plate.value.replace(/‎/g, '').trim();
+    var parts = raw ? raw.split(/\s*[|\-\/]\s*/).filter(Boolean) : ['12345', 'أ', '6'];
+    face.innerHTML = '';
+    parts.forEach(function (part, i) {
+      if (i) { var sep = document.createElement('span'); sep.className = 'sep'; face.appendChild(sep); }
+      var el = document.createElement(/[؀-ۿ]/.test(part) ? 'bdi' : 'span');
+      el.textContent = part;
+      if (!raw) el.className = 'ghost';
+      face.appendChild(el);
+    });
+  }
+  form.plate.addEventListener('input', function () {
+    drawPlate();
+    preview.classList.remove('bump'); void preview.offsetWidth; preview.classList.add('bump');
+  });
+
+  /* Days: today + 7, default tomorrow */
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  var daysEl = document.getElementById('days');
+  var today = new Date();
+  for (var i = 0; i < 8; i++) {
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'day';
+    b.setAttribute('data-group', 'day');
+    b.setAttribute('data-value', iso(d));
+    b.setAttribute('aria-pressed', 'false');
+    var top = i === 0 ? 'auj.' : i === 1 ? 'demain' : d.toLocaleDateString('fr-FR', { weekday: 'short' });
+    b.innerHTML = '<small></small><b class="tnum"></b><span></span>';
+    b.querySelector('small').textContent = top;
+    b.querySelector('b').textContent = d.getDate();
+    b.querySelector('span').textContent = d.toLocaleDateString('fr-FR', { month: 'short' });
+    b.setAttribute('aria-label', d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+    daysEl.appendChild(b);
+  }
+
+  /* Choice buttons: one pressed per group */
+  var picked = { city: 'Casablanca', slot: '', day: '', fuel: '', symptom: '' };
+  document.querySelectorAll('[data-group]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.getAttribute('data-group');
+      document.querySelectorAll('[data-group="' + g + '"]').forEach(function (c) {
+        c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
+      });
+      var v = btn.getAttribute('data-value');
+      if (g.indexOf('q-') === 0) answers[g.slice(2)] = v; else picked[g] = v;
+      if (g === 'day') form.day.value = v;
+      var f = document.getElementById('f-' + g);
+      if (f) f.classList.remove('is-invalid');
+    });
+  });
+  function pick(group, value) {
+    var btn = document.querySelector('[data-group="' + group + '"][data-value="' + value + '"]');
+    if (btn) btn.click();
+  }
+  pick('day', iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)));
+
+  /* SOS: share the exact position */
+  var coords = null;
+  var locBtn = document.getElementById('locBtn');
+  locBtn.addEventListener('click', function () {
+    var label = locBtn.querySelector('span:last-child');
+    if (!navigator.geolocation) { AmzilUX.showToast('Position indisponible sur ce téléphone. L’adresse suffit.'); return; }
+    label.textContent = 'Recherche…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      coords = pos.coords.latitude.toFixed(5) + ',' + pos.coords.longitude.toFixed(5);
+      locBtn.classList.add('done');
+      label.textContent = 'Position ajoutée';
+      document.getElementById('f-address').classList.remove('is-invalid');
+    }, function () {
+      label.textContent = 'Ajouter ma position';
+      AmzilUX.showToast('Position refusée. L’adresse suffit.');
+    }, { enableHighAccuracy: true, timeout: 10000 });
+  });
+
+  /* Prefill from the last request */
+  var profile = AmzilUX.loadProfile();
+  if (profile) {
+    ['name', 'car', 'plate', 'address'].forEach(function (k) { if (profile[k]) form[k].value = k === 'plate' ? AmzilUX.plate(profile[k]) : profile[k]; });
+    if (profile.city) pick('city', profile.city);
+    if (profile.fuel) pick('fuel', profile.fuel);
+  }
+  drawPlate();
+
+  form.addEventListener('input', function (e) {
+    var field = e.target.closest('.f');
+    if (field) field.classList.remove('is-invalid');
+  });
+
+  function validate() {
+    var firstBad = null;
+    function check(id, ok) {
+      var el = document.getElementById(id);
+      if (!el || el.closest('.is-hidden')) return;
+      el.classList.remove('is-invalid');
+      if (!ok) { void el.offsetWidth; el.classList.add('is-invalid'); }
+      if (!ok && !firstBad) firstBad = el;
+    }
+    check('f-symptom', !!picked.symptom);
+    if (q) q.qs.forEach(function (item) { if (item.required) check('f-q-' + item.key, !!answers[item.key]); });
+    check('f-car', form.car.value.trim().length > 1);
+    check('f-name', form.name.value.trim().length > 1);
+    check('f-address', form.address.value.trim().length > 4 || (flow === 'sos' && !!coords));
+    check('f-day', !!picked.day);
+    check('f-slot', !!picked.slot);
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var input = firstBad.querySelector('input:not([type=hidden]), textarea, button');
+      if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 250);
+    }
+    return !firstBad;
+  }
+
+  function burst() {
+    var el = document.getElementById('burst');
+    el.innerHTML = '';
+    for (var k = 0; k < 18; k++) {
+      var i = document.createElement('i');
+      i.style.setProperty('--a', (k * 20) + 'deg');
+      i.style.setProperty('--k', k);
+      el.appendChild(i);
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+
+    var req = {
+      ref: 'AMZ-' + String(Date.now()).slice(-5),
+      flow: flow,
+      service: service,
+      price: price,
+      name: form.name.value.trim(),
+      car: form.car.value.trim(),
+      fuel: picked.fuel,
+      plate: form.plate.value.replace(/‎/g, '').trim(),
+      city: picked.city,
+      address: form.address.value.trim(),
+      coords: coords,
+      day: flow === 'sos' ? '' : picked.day,
+      slot: flow === 'sos' ? '' : picked.slot,
+      symptom: picked.symptom,
+      answers: answers,
+      note: form.note.value.trim(),
+      sentAt: Date.now()
+    };
+
+    var car = req.car + (req.fuel ? ' (' + req.fuel.toLowerCase() + ')' : '') + (req.plate ? ' · ' + AmzilUX.plate(req.plate) : '');
+    var lines;
+    if (flow === 'sos') {
+      lines = [
+        'SOS BATTERIE · ' + req.ref,
+        'Bonjour Amzil, ma voiture ne démarre pas.',
+        '• Quand je tourne la clé : ' + req.symptom,
+        '• Voiture : ' + car,
+        '• Où : ' + (req.address ? req.address + ', ' : '') + req.city
+      ];
+      if (coords) lines.push('• Position : https://maps.google.com/?q=' + coords);
+      lines.push('• Nom : ' + req.name);
+    } else {
+      lines = [
+        (flow === 'devis' ? 'Demande de prix ' : 'Bonjour Services Amzil, nouvelle demande ') + req.ref + ' :',
+        '• Mission : ' + AmzilUX.labelFor(req.service) + (flow === 'visite' ? ' (' + req.price + ')' : '')
+      ];
+      if (q) q.qs.forEach(function (item) { if (answers[item.key]) lines.push('• ' + item.label.replace(/\s*\?$/, '').replace(' ?', '') + ' : ' + answers[item.key]); });
+      lines.push('• Voiture : ' + car);
+      lines.push('• Nom : ' + req.name);
+      lines.push('• Adresse : ' + req.address + ', ' + req.city);
+      lines.push('• ' + (flow === 'devis' ? 'Souhaité' : 'Créneau') + ' : ' + AmzilUX.formatSlot(req));
+    }
+    if (req.note) lines.push('• Note : ' + req.note);
+    if (flow !== 'visite') lines.push('Je vous envoie la photo de la carte grise juste après.');
+    var url = AmzilUX.waLink(lines.join('\n'));
+
+    AmzilUX.saveProfile({ name: req.name, car: req.car, fuel: req.fuel, plate: req.plate, city: req.city, address: req.address || (profile && profile.address) || '' });
+    AmzilUX.addRequest(req);
+
+    document.getElementById('resend').href = url;
+    document.getElementById('sentRef').textContent = req.ref + ' · ' + AmzilUX.whenText(req);
+    document.getElementById('ctaBar').classList.add('is-hidden');
+    document.getElementById('sentState').classList.remove('is-hidden');
+    burst();
+    try { window.open(url, '_blank'); } catch (err) {}
   });
 });
 </script>
